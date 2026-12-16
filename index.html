@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>トレーニング記録</title>
+<style>
+:root{
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  --bg:#f4f2ee;
+  --surface:#ffffff;
+  --surface-muted:#ebe7e0;
+  --ink:#141b29;
+  --ink-sub:#5c6475;
+  --border:#dcd7cd;
+  --navy:#121b2e;
+  --navy-hover:#1c2944;
+  --gold:#9e7b3e;
+  --gold-soft:#f7f2e8;
+  --gold-border:#d9c59e;
+  --danger:#9f2d20;
+  color:var(--ink);
+  background:var(--bg);
+}
+*{box-sizing:border-box}
+body{margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:720px;margin-inline:auto;color:var(--ink);background:var(--bg)}
+header{padding:22px 4px 12px}
+h1{font-size:23px;margin:0;letter-spacing:.03em;color:var(--navy);font-weight:800}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 14px}
+.tab{border:1px solid var(--border);border-radius:12px;padding:11px 3px;background:var(--surface-muted);color:#3a4252;font-weight:700;font-size:12px;transition:all .15s ease}
+.tab.active{background:var(--navy);border-color:var(--navy);color:#f9f6f0;box-shadow:0 3px 10px rgba(18,27,46,.18)}
+.card{background:var(--surface);border:1px solid rgba(220,215,205,.7);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(18,27,46,.05)}
+label{display:block;font-size:13px;font-weight:700;color:#3d4656;margin:12px 0 6px}
+input,select,textarea{
+  display:block;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  font:inherit;
+  font-size:16px;
+  padding:11px 12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:#fcfbf9;
+  color:var(--ink);
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);background:#ffffff;box-shadow:0 0 0 3px rgba(158,123,62,.14)}
+/* iPhone Safari の type="date" はみ出し対策 */
+input[type="date"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  max-width:100%;
+  min-width:0;
+  min-height:46px;
+  line-height:1.3;
+  overflow:hidden;
+}
+input[type="date"]::-webkit-date-and-time-value{text-align:left}
+textarea{min-height:72px;resize:vertical}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.grid > div{min-width:0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.grid3 > div{min-width:0}
+.grid3 label{font-size:12px}
+.grid3 input{padding:10px 7px}
+.field-title{display:block;font-size:13px;font-weight:700;color:#3d4656;margin:14px 0 6px}
+.rpe-buttons{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.rpe-choice{min-width:0;padding:8px 0;border-radius:8px;font-size:13px;background:var(--surface-muted);border:1px solid transparent;color:#2c3545}
+.rpe-choice.selected{background:var(--navy);color:#f9f6f0;border-color:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
+button,.filebtn{border:0;border-radius:11px;padding:13px 14px;font:inherit;font-weight:700;background:var(--navy);color:#f9f6f0;cursor:pointer;text-align:center;transition:background .15s ease}
+button:active{background:var(--navy-hover)}
+button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c3545;border:1px solid var(--border)}
+.actions{display:flex;gap:8px;margin-top:16px}.actions>*{flex:1}
+/* 新しい種目を入力：控えめサイズ＆右寄せ */
+.sub-action-right{display:flex;justify-content:flex-end;margin-top:8px}
+.tiny-link-btn{
+  width:auto;
+  padding:6px 11px;
+  font-size:12px;
+  font-weight:600;
+  border-radius:8px;
+  background:var(--gold-soft);
+  color:#6e5324;
+  border:1px solid var(--gold-border);
+}
+/* データ管理のバックアップ系コンパクトボタン */
+.compact-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.compact-btn{
+  flex:1 1 0;
+  min-width:0;
+  padding:9px 10px;
+  font-size:12.5px;
+  border-radius:9px;
+}
+.previous{background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;padding:11px;color:#5c451e;font-size:13px;margin-top:10px}
+.record{border-top:1px solid var(--border);padding:12px 0}.record:first-child{border-top:0}.record strong{display:block;color:var(--navy)}.muted{color:var(--ink-sub);font-size:12px}.record .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.smallbtn{padding:7px 10px;font-size:12px;background:var(--surface-muted);color:#344054;border:1px solid var(--border)}.strength-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:end;margin:8px 0}.strength-row > div{min-width:0}.strength-row label{margin-top:4px}.strength-row .remove-row{width:42px;height:44px;padding:0;font-size:22px;line-height:1}
+.strength-row:not(:first-child) label{display:none}
+.hidden{display:none!important}.hint{font-size:12px;color:var(--ink-sub);line-height:1.6}.danger{color:var(--danger)}.count{font-variant-numeric:tabular-nums;color:var(--navy)}
+.status-badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface-muted);color:#4a5364;border:1px solid var(--border)}
+.status-badge.ok{background:#eef7f1;color:#1d643b;border-color:#b9dec6}
+.status-badge.err{background:#fdf0ee;color:var(--danger);border-color:#efc2bc}
+@media(min-width:600px){body{padding-inline:22px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>トレーニング記録</h1>
+  <div id="syncStatus" class="status-badge">GAS連携：未設定（データ管理タブで設定）</div>
+</header>
+<nav><button class="tab active" data-tab="strength">筋トレ</button><button class="tab" data-tab="running">ランニング</button><button class="tab" data-tab="group">グループレッスン</button><button class="tab" data-tab="history">履歴</button><button class="tab" data-tab="data">データ管理</button></nav>
+
+<div id="dateField"><div class="card"><label for="date">日付</label><input id="date" type="date"></div></div>
+
+<section id="strength">
+<div class="card">
+  <label for="exercisePreset">種目を選択</label>
+  <select id="exercisePreset"><option value="">部位から選択</option>
+    <optgroup label="胸"><option>ベンチプレス</option><option>インクラインチェストプレス</option><option>デクラインチェストプレス</option><option>ダンベルベンチプレス</option><option>チェストプレス</option></optgroup>
+    <optgroup label="背中"><option>ラットプルダウン</option><option>懸垂</option><option>ロウロウ</option><option>ロウイング</option><option>ベントオーバーロウ</option><option>シーテッドロウ</option></optgroup>
+    <optgroup label="脚"><option>バーベルスクワット</option><option>ボスウェイスクワット</option><option>ブルガリアンスクワット</option><option>ルーマニアンデッドリフト</option><option>レッグプレス</option></optgroup>
+    <optgroup label="肩"><option>サイドレイズ</option><option>リアレイズ</option><option>ミリタリープレス</option><option>ショルダープレス</option><option>ダンベルショルダープレス</option><option>スミスマシンショルダープレス</option></optgroup>
+    <optgroup label="臀部"><option>ヒップスラスト</option><option>ヒップアブダクション（外転）</option><option>ヒップアブダクション（内転）</option></optgroup>
+    <optgroup label="体幹"><option>アブローラー</option><option>パロフプレス</option></optgroup>
+  </select>
+  <div class="sub-action-right">
+    <button type="button" class="tiny-link-btn" id="showCustomExercise">＋ 新しい種目を入力</button>
+  </div>
+  <div id="customExerciseField" class="hidden"><label for="exercise">新しい種目名</label><input id="exercise" placeholder="種目名を入力"></div>
+  <div id="previous" class="previous hidden"></div>
+  <div id="strengthRows"></div>
+  <button type="button" class="secondary" id="addStrengthRow">＋ 重量・回数を追加</button>
+  <span class="field-title">RPE</span><div id="rpeButtons" class="rpe-buttons" role="group" aria-label="RPE 1から10を選択"></div><input id="rpe" type="hidden">
+  <label for="memoStrength">メモ</label><textarea id="memoStrength" placeholder="フォーム、体調、気づきなど"></textarea>
+  <div class="actions"><button id="saveStrength">この記録を保存</button><button class="secondary" id="clearStrength">入力クリア</button></div>
+  <p class="hint">複数セットを入力し、1回の保存で1つの記録としてまとめます。</p>
+</div>
+</section>
+
+<section id="running" class="hidden"><div class="card">
+  <div class="grid3"><div><label for="warmup">ウォーム (分)</label><input id="warmup" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="runDuration">ラン (分)</label><input id="runDuration" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="cooldown">クールダウン (分)</label><input id="cooldown" type="number" min="0" step="1" inputmode="numeric"></div></div>
+  <div class="grid3"><div><label for="distance">距離 (km)</label><input id="distance" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label for="speed">速度 (km/h)</label><input id="speed" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label for="incline">傾斜 (%)</label><input id="incline" type="number" step="0.1" inputmode="decimal"></div></div>
+  <div class="grid"><div><label for="avgHr">平均心拍数 (bpm)</label><input id="avgHr" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="maxHr">最大心拍数 (bpm)</label><input id="maxHr" type="number" min="0" step="1" inputmode="numeric"></div></div>
+  <label for="calories">消費カロリー (kcal)</label><input id="calories" type="number" min="0" step="1" inputmode="numeric">
+  <label for="memoRunning">メモ</label><textarea id="memoRunning" placeholder="ペース感、体調、気づきなど"></textarea>
+  <div class="actions"><button id="saveRunning">この記録を保存</button><button class="secondary" id="clearRunning">入力クリア</button></div>
+</div></section>
+
+<section id="group" class="hidden"><div class="card">
+  <label for="groupExercise">種目</label><select id="groupExercise"><option>GroupFight</option><option>UBOND</option></select>
+  <label for="groupDuration">時間</label><select id="groupDuration"><option value="30">30分</option><option value="45">45分</option></select>
+  <label for="groupCalories">消費カロリー (kcal)</label><input id="groupCalories" type="number" min="0" step="1" inputmode="numeric">
+  <div class="grid"><div><label for="groupAvgHr">平均心拍数 (bpm)</label><input id="groupAvgHr" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="groupMaxHr">最大心拍数 (bpm)</label><input id="groupMaxHr" type="number" min="0" step="1" inputmode="numeric"></div></div>
+  <span class="field-title">RPE</span><div id="groupRpeButtons" class="rpe-buttons" role="group" aria-label="RPE 1から10を選択"></div><input id="groupRpe" type="hidden">
+  <label for="memoGroup">メモ</label><textarea id="memoGroup" placeholder="強度、体調、気づきなど"></textarea>
+  <div class="actions"><button id="saveGroup">この記録を保存</button><button class="secondary" id="clearGroup">入力クリア</button></div>
+</div></section>
+
+<section id="history" class="hidden">
+<div class="card">
+  <div class="grid">
+    <div><label for="filterDate">日付で絞り込み</label><input id="filterDate" type="date"></div>
+    <div><label for="filterCategory">種別</label><select id="filterCategory"><option value="">すべて</option><option>筋トレ</option><option>ランニング</option><option>グループレッスン</option></select></div>
+  </div>
+  <div id="records"></div>
+</div>
+</section>
+
+<section id="data" class="hidden">
+<div class="card">
+  <strong>Google Apps Script（GAS）連携設定</strong>
+  <p class="hint">デプロイしたGASのウェブアプリURLと、Code.gsに設定した合言葉（トークン）を入力して保存してください。</p>
+  <label for="gasUrl">GAS ウェブアプリURL</label>
+  <input id="gasUrl" type="url" placeholder="https://script.google.com/macros/s/xxxxx/exec">
+  <label for="gasToken">合言葉（トークン）</label>
+  <input id="gasToken" type="password" autocomplete="off" placeholder="Code.gsのSECRET_TOKENと同じ文字列">
+  <div class="actions">
+    <button type="button" id="saveGasSettings">設定を保存</button>
+    <button type="button" class="secondary" id="syncAllGas">全記録を一括送信</button>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+  <strong>データのバックアップ</strong>
+  <p class="hint">記録はこの端末・このブラウザ内にも保存されます。ブラウザデータの消去や端末変更に備えて、JSONバックアップも併用できます。</p>
+  <div class="compact-actions">
+    <button id="backup" class="compact-btn">JSONバックアップ</button>
+    <label class="filebtn secondary compact-btn">JSONを復元<input id="restore" type="file" accept=".json,application/json" hidden></label>
+  </div>
+  <div class="compact-actions">
+    <button id="csv" class="compact-btn">Excel用CSVを書き出す</button>
+    <label class="filebtn secondary compact-btn">CSVを読み込む<input id="csvImport" type="file" accept=".csv,text/csv" hidden></label>
+  </div>
+  <hr style="border:0;border-top:1px solid var(--border);margin:16px 0">
+  <div class="row"><strong>保存件数</strong><strong id="total" class="count">0件</strong></div>
+  <p class="hint danger">「全記録を削除」は取り消せません（スプレッドシート側のデータは消えません）。</p>
+  <button id="deleteAll" class="secondary">全記録を削除</button>
+</div>
+</section>
+<script>
+(() => {
+const KEY='gymTrackerRecords_v1';
+const GAS_URL_KEY='gymTrackerGasUrl_v1';
+const GAS_TOKEN_KEY='gymTrackerGasToken_v1';
+const DEFAULT_GAS_URL='';
+const DEFAULT_GAS_TOKEN='';
+
+const $=id=>document.getElementById(id);
+let records=load();
+
+function getGasUrl(){
+  return (localStorage.getItem(GAS_URL_KEY)||DEFAULT_GAS_URL||'').trim();
+}
+function getGasToken(){
+  return (localStorage.getItem(GAS_TOKEN_KEY)||DEFAULT_GAS_TOKEN||'').trim();
+}
+function setStatus(text,type=''){
+  const el=$('syncStatus');
+  el.textContent=text;
+  el.className='status-badge'+(type?' '+type:'');
+}
+function initGasStatus(){
+  const url=getGasUrl();
+  const token=getGasToken();
+  $('gasUrl').value=url;
+  $('gasToken').value=token;
+  if(url && token){
+    setStatus('GAS連携：設定済み（合言葉あり）','ok');
+  }else if(url){
+    setStatus('GAS連携：URLのみ設定済み（合言葉未入力）','err');
+  }else{
+    setStatus('GAS連携：未設定（データ管理タブで設定）');
+  }
+}
+
+async function sendToGas(payload){
+  const url=getGasUrl();
+  if(!url) return;
+  setStatus('GASへ送信中...');
+  try{
+    await fetch(url,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({...payload,token:getGasToken()})
+    });
+    const now=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
+    setStatus(`GAS送信完了（${now}）`,'ok');
+  }catch(e){
+    setStatus('GAS送信エラー（端末内には保存済み）','err');
+  }
+}
+
+$('saveGasSettings').addEventListener('click',()=>{
+  const url=$('gasUrl').value.trim();
+  const token=$('gasToken').value.trim();
+  localStorage.setItem(GAS_URL_KEY,url);
+  localStorage.setItem(GAS_TOKEN_KEY,token);
+  initGasStatus();
+  alert(url?'GASのURLと合言葉を保存しました':'GAS設定をクリアしました');
+});
+
+$('syncAllGas').addEventListener('click',async()=>{
+  const url=getGasUrl();
+  if(!url){alert('先にGAS ウェブアプリURLを入力して保存してください');return}
+  if(!records.length){alert('送信する記録がありません');return}
+  if(!confirm(`現在の${records.length}件をすべてスプレッドシートへ送信しますか？`)){return}
+  await sendToGas({action:'appendBatch',records});
+  alert('一括送信を実行しました。スプレッドシートをご確認ください。');
+});
+
+function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||'[]'),out=[],groups=new Map();raw.forEach(r=>{if(r.category!=='筋トレ'||Array.isArray(r.sets)||!r.createdAt){out.push(r);return}const key=[r.date,r.createdAt,r.exercise,r.memo,r.rpe].join('|');let grouped=groups.get(key);if(!grouped){grouped={...r,weight:null,reps:null,sets:[]};groups.set(key,grouped);out.push(grouped)}grouped.sets.push({weight:r.weight??null,reps:r.reps??null})});return out}catch(e){return []}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(records))}catch(e){alert('この場所ではブラウザ内に保存できませんでした。Safariでページを開き直すか、JSONバックアップを保存してください。')}render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function today(){return new Date().toLocaleDateString('sv-SE')}
+function dateSuffix(){return today().replace(/-/g,'')}
+$('date').value=today();
+$('addStrengthRow').addEventListener('click',()=>addStrengthRow());
+function addStrengthRow(weight='',reps=''){
+ const row=document.createElement('div');row.className='strength-row';
+ row.innerHTML=`<div><label>重量 (kg)</label><input class="strength-weight" type="number" min="0" step="0.5" inputmode="decimal" placeholder="例：80" value="${esc(weight)}"></div><div><label>回数</label><input class="strength-reps" type="number" min="0" step="1" inputmode="numeric" placeholder="例：8" value="${esc(reps)}"></div><button type="button" class="smallbtn remove-row" aria-label="この行を削除">×</button>`;
+ row.querySelector('.remove-row').addEventListener('click',()=>{row.remove();if(!$('strengthRows').children.length)addStrengthRow()});$('strengthRows').append(row);
+}
+addStrengthRow();
+function switchTab(tab){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));['strength','running','group','history','data'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));$('dateField').classList.toggle('hidden',!['strength','running','group'].includes(tab));render()}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+function getExercise(){return $('exercise').value.trim()||$('exercisePreset').value.trim()}
+function updatePrevious(){
+ const name=getExercise();
+ const prev=records.filter(r=>r.exercise===name&&r.category==='筋トレ').sort((a,b)=>(b.date+b.createdAt).localeCompare(a.date+a.createdAt))[0];
+ if(!name||!prev){$('previous').classList.add('hidden');return}
+ let detail=Array.isArray(prev.sets)?prev.sets.map(s=>`${s.weight??'-'} kg × ${s.reps??'-'}回`).join('、'):`${prev.weight??'-'} kg × ${prev.reps??'-'}回`;
+ detail+=` / RPE ${prev.rpe??'-'}`;
+ $('previous').textContent=`前回（${prev.date}）：${detail}`;$('previous').classList.remove('hidden');
+}
+$('exercisePreset').addEventListener('change',()=>{if($('exercisePreset').value)$('exercise').value='';updatePrevious()});
+$('exercise').addEventListener('input',()=>{if($('exercise').value)$('exercisePreset').value='';updatePrevious()});
+$('showCustomExercise').addEventListener('click',()=>{$('exercisePreset').value='';$('customExerciseField').classList.remove('hidden');$('exercise').focus();updatePrevious()});
+function val(id){return $(id).value===''?null:Number($(id).value)}
+function setupRpeButtons(containerId,targetId){const holder=$(containerId);for(let n=1;n<=10;n++){const b=document.createElement('button');b.type='button';b.className='rpe-choice';b.textContent=String(n);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{ $(targetId).value=String(n);holder.querySelectorAll('.rpe-choice').forEach(x=>{const selected=x===b;x.classList.toggle('selected',selected);x.setAttribute('aria-pressed',String(selected))})});holder.append(b)}}
+function resetRpe(containerId,targetId){$(targetId).value='';$(containerId).querySelectorAll('.rpe-choice').forEach(b=>{b.classList.remove('selected');b.setAttribute('aria-pressed','false')})}
+setupRpeButtons('rpeButtons','rpe');setupRpeButtons('groupRpeButtons','groupRpe');
+function base(category,exercise,memoId){return {id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),date:$('date').value||today(),category,exercise,memo:$(memoId).value.trim(),createdAt:new Date().toISOString()}}
+
+$('saveStrength').addEventListener('click',()=>{
+ const exercise=getExercise();if(!exercise){alert('種目を選択するか、新しい種目を入力してください');return}
+ const entries=[...$('strengthRows').querySelectorAll('.strength-row')].map(row=>({weight:row.querySelector('.strength-weight').value===''?null:Number(row.querySelector('.strength-weight').value),reps:row.querySelector('.strength-reps').value===''?null:Number(row.querySelector('.strength-reps').value)})).filter(x=>x.weight!==null||x.reps!==null);
+ if(!entries.length){alert('重量または回数を1件以上入力してください');return}
+ const rec={...base('筋トレ',exercise,'memoStrength'),sets:entries,rpe:val('rpe')};
+ records.push(rec);persist();sendToGas({action:'append',record:rec});
+ $('strengthRows').innerHTML='';addStrengthRow();resetRpe('rpeButtons','rpe');$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');$('memoStrength').value='';
+});
+$('saveRunning').addEventListener('click',()=>{
+ const rec={...base('ランニング','','memoRunning'),warmup:val('warmup'),runDuration:val('runDuration'),cooldown:val('cooldown'),distance:val('distance'),speed:val('speed'),incline:val('incline'),avgHr:val('avgHr'),maxHr:val('maxHr'),calories:val('calories'),duration:[val('warmup'),val('runDuration'),val('cooldown')].reduce((a,b)=>a+(b||0),0),rpe:null};
+ records.push(rec);persist();sendToGas({action:'append',record:rec});
+ ['warmup','runDuration','cooldown','distance','speed','incline','avgHr','maxHr','calories'].forEach(id=>$(id).value='');$('memoRunning').value='';
+});
+$('saveGroup').addEventListener('click',()=>{
+ const rec={...base('グループレッスン',$('groupExercise').value,'memoGroup'),duration:Number($('groupDuration').value),calories:val('groupCalories'),avgHr:val('groupAvgHr'),maxHr:val('groupMaxHr'),rpe:val('groupRpe')};
+ records.push(rec);persist();sendToGas({action:'append',record:rec});
+ $('groupCalories').value='';$('groupAvgHr').value='';$('groupMaxHr').value='';resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value='';
+});
+
+$('clearStrength').addEventListener('click',()=>{$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');resetRpe('rpeButtons','rpe');$('strengthRows').innerHTML='';addStrengthRow();$('memoStrength').value='';updatePrevious()});
+$('clearRunning').addEventListener('click',()=>{['warmup','runDuration','cooldown','distance','speed','incline','avgHr','maxHr','calories'].forEach(id=>$(id).value='');$('memoRunning').value=''});
+$('clearGroup').addEventListener('click',()=>{$('groupExercise').selectedIndex=0;$('groupDuration').value='30';['groupCalories','groupAvgHr','groupMaxHr'].forEach(id=>$(id).value='');resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value=''});
+function render(){
+ $('total').textContent=records.length+'件';
+ const d=$('filterDate').value,c=$('filterCategory').value;
+ const arr=records.filter(r=>(!d||r.date===d)&&(!c||r.category===c)).sort((a,b)=>(b.date+b.createdAt).localeCompare(a.date+a.createdAt));
+ $('records').innerHTML=arr.length?arr.map(r=>{let detail=r.category==='筋トレ'?(Array.isArray(r.sets)?r.sets:[{weight:r.weight,reps:r.reps}]).map((s,i)=>`<div>セット${i+1}：${s.weight??'-'} kg × ${s.reps??'-'}回</div>`).join(''):r.category==='ランニング'?`WU ${r.warmup??0}分 / ラン ${r.runDuration??r.duration??0}分 / CD ${r.cooldown??0}分　${r.distance??'-'}km　${r.speed??'-'}km/h　傾斜 ${r.incline??'-'}%　心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'}　${r.calories??'-'}kcal`:`${r.duration??'-'}分　${r.calories??'-'}kcal　心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'}`;return `<div class="record"><div class="row"><strong>${esc(r.exercise||r.category)} <span class="muted">(${esc(r.category)})</span></strong><button class="smallbtn" data-del="${esc(r.id)}">削除</button></div><div>${detail}</div><div class="muted">${esc(r.date)}　${r.rpe==null?'':`RPE ${r.rpe}　`}${esc(r.memo)}</div></div>`}).join(''):'<p class="muted">記録はまだありません。</p>';
+ document.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{if(confirm('この記録を削除しますか？')){records=records.filter(r=>r.id!==b.dataset.del);persist()}}));
+}
+['filterDate','filterCategory'].forEach(id=>$(id).addEventListener('change',render));
+async function download(blob,name){const file=new File([blob],name,{type:blob.type||'application/octet-stream'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+function readFileText(file){if(file.text)return file.text();return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsText(file)})}
+$('backup').addEventListener('click',()=>download(new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'}),`gym-backup-${dateSuffix()}.json`));
+$('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await readFileText(f)),incoming=Array.isArray(obj)?obj:obj.records;if(!Array.isArray(incoming))throw Error();if(confirm(`${incoming.length}件を現在の記録に追加しますか？`)){const ids=new Set(records.map(r=>r.id));incoming.forEach(r=>{if(!ids.has(r.id))records.push(r)});persist();alert('復元しました')}}catch(err){alert('JSONファイルを読み込めませんでした')}e.target.value=''});
+const cols=['id','date','category','exercise','sets','weight','reps','duration','distance','speed','incline','avgHr','maxHr','calories','warmup','runDuration','cooldown','rpe','memo','createdAt'];
+const labels=['id','日付','種別','種目','セット内容(JSON)','重量kg','回数','時間分','距離km','速度kmh','傾斜%','平均心拍数','最大心拍数','消費カロリーkcal','ウォーミングアップ分','ラン分','クールダウン分','RPE','メモ','保存日時'];
+function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
+$('csv').addEventListener('click',()=>{const lines=[labels.join(','),...records.map(r=>cols.map(k=>csvCell(k==='sets'?JSON.stringify(r.sets??(r.category==='筋トレ'?[{weight:r.weight??null,reps:r.reps??null}]:[])):r[k])).join(','))];download(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),`record-${dateSuffix()}.csv`)});
+$('csvImport').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const txt=(await readFileText(f)).replace(/^\ufeff/,'');const rows=parseCSV(txt);const grouped=rows[0]?.includes('セット内容(JSON)'),latest=rows[0]?.includes('消費カロリーkcal'),modern=rows[0]?.includes('平均心拍数');const data=rows.slice(1).filter(x=>x.length>=4).map(x=>grouped?({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],sets:JSON.parse(x[4]||'[]'),weight:num(x[5]),reps:num(x[6]),duration:num(x[7]),distance:num(x[8]),speed:num(x[9]),incline:num(x[10]),avgHr:num(x[11]),maxHr:num(x[12]),calories:num(x[13]),warmup:num(x[14]),runDuration:num(x[15]),cooldown:num(x[16]),rpe:num(x[17]),memo:x[18]||'',createdAt:x[19]||new Date().toISOString()}):latest?({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],weight:num(x[4]),reps:num(x[5]),duration:num(x[6]),distance:num(x[7]),speed:num(x[8]),incline:num(x[9]),avgHr:num(x[10]),maxHr:num(x[11]),calories:num(x[12]),warmup:num(x[13]),runDuration:num(x[14]),cooldown:num(x[15]),rpe:num(x[16]),memo:x[17]||'',createdAt:x[18]||new Date().toISOString()}):modern?({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],weight:num(x[4]),reps:num(x[5]),duration:num(x[6]),distance:num(x[7]),speed:num(x[8]),incline:num(x[9]),avgHr:num(x[10]),maxHr:num(x[11]),warmup:num(x[12]),runDuration:num(x[13]),cooldown:num(x[14]),rpe:num(x[15]),memo:x[16]||'',createdAt:x[17]||new Date().toISOString()}):({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],setNo:num(x[4]),weight:num(x[5]),reps:num(x[6]),duration:num(x[7]),distance:num(x[8]),speed:num(x[9]),incline:num(x[10]),rpe:num(x[11]),memo:x[12]||'',createdAt:x[13]||new Date().toISOString()}));if(confirm(`${data.length}件を追加しますか？`)){records.push(...data);persist();alert('読み込みました')}}catch(err){alert('CSVを読み込めませんでした')}e.target.value=''});
+function num(x){return x===''||x==null?null:Number(x)}
+function parseCSV(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q&&c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"'){q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v);rows.push(row)}return rows}
+$('deleteAll').addEventListener('click',()=>{if(confirm('全記録を削除します。本当によろしいですか？')){records=[];persist()}});
+initGasStatus();
+switchTab('strength');render();
+})();
+</script>
+</body></html>
