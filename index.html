@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>トレーニング記録v24</title>
+<title>トレーニング記録</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
@@ -221,7 +221,15 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 .run-computed{margin-top:12px;background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;padding:10px 12px;font-size:13px;color:#5c451e}
 .zone-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:6px 0 4px;background:var(--surface-muted)}
 .zone-bar i{display:block;height:100%}
-.zone-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--ink-sub)}
+.zone-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--ink-sub)}
+.zone-legend span{display:inline-flex;align-items:center;gap:4px}
+.zone-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.hist-main{display:flex;gap:22px;margin:6px 0 2px}
+.hist-metric .hm-label{font-size:10.5px;color:var(--ink-sub);font-weight:700;letter-spacing:.04em}
+.hist-metric .hm-val{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.25}
+.hist-metric .hm-val small{font-size:11px;font-weight:700;color:var(--ink-sub)}
+.hist-sub{font-size:12.5px;color:#3d4656;margin:2px 0;font-variant-numeric:tabular-nums}
+.hist-sub b{color:var(--navy)}
 .run-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:12px;color:var(--ink-sub);margin-top:4px}
 @media(min-width:600px){body{padding-inline:22px}.tab{font-size:12px;padding:11px 4px}.subtab,.hsubtab{font-size:12px}}
 </style>
@@ -230,7 +238,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <header>
   <div class="header-row">
     <div>
-      <h1>トレーニング記録</h1>
+      <h1>トレーニング記録v25</h1>
       <div id="todayPlan" class="today-plan"></div>
     </div>
     <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
@@ -242,7 +250,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <nav>
   <button class="tab active" data-tab="strength">筋トレ</button>
   <button class="tab" data-tab="running">ラン</button>
-  <button class="tab" data-tab="group">グループ</button>
+  <button class="tab" data-tab="group">レッスン</button>
   <button class="tab" data-tab="analysis">分析</button>
   <button class="tab" data-tab="history">履歴</button>
 </nav>
@@ -369,8 +377,8 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div id="overallKpiElapsed" style="margin-top:8px"></div>
     <div class="subtabs">
       <button type="button" class="subtab active" data-asub="a-strength">筋トレ</button>
-      <button type="button" class="subtab" data-asub="a-running">ランニング</button>
-      <button type="button" class="subtab" data-asub="a-group">グループ</button>
+      <button type="button" class="subtab" data-asub="a-running">ラン</button>
+      <button type="button" class="subtab" data-asub="a-group">レッスン</button>
     </div>
   </div>
 
@@ -415,7 +423,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     </div>
   </div>
 
-  <!-- ランニング分析 -->
+  <!-- ラン分析 -->
   <div id="a-running" class="card hidden">
     <div class="row" style="gap:8px;align-items:center">
       <strong style="color:var(--navy);font-size:14px">心肺適応・ペース＆持久力分析</strong>
@@ -459,7 +467,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     </div>
   </div>
 
-  <!-- グループレッスン分析 -->
+  <!-- レッスン分析 -->
   <div id="a-group" class="card hidden">
     <div class="row" style="gap:8px;align-items:flex-end">
       <div style="flex:1;min-width:0">
@@ -509,8 +517,8 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div class="subtabs4">
       <button type="button" class="hsubtab active" data-hsub="common">共通</button>
       <button type="button" class="hsubtab" data-hsub="strength">筋トレ</button>
-      <button type="button" class="hsubtab" data-hsub="running">ランニング</button>
-      <button type="button" class="hsubtab" data-hsub="group">グループ</button>
+      <button type="button" class="hsubtab" data-hsub="running">ラン</button>
+      <button type="button" class="hsubtab" data-hsub="group">レッスン</button>
     </div>
   </div>
 
@@ -526,7 +534,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
       <div class="cal-legend">
         <span><i class="cal-dot s"></i>筋トレ</span>
         <span><i class="cal-dot r"></i>ラン</span>
-        <span><i class="cal-dot g"></i>グループ</span>
+        <span><i class="cal-dot g"></i>レッスン</span>
       </div>
     </div>
     <div class="card">
@@ -1005,8 +1013,7 @@ document.querySelectorAll('.hsubtab').forEach(b=>b.addEventListener('click',()=>
 function renderTodayPlan(){
   const now=new Date();
   const dow=['日','月','火','水','木','金','土'][now.getDay()];
-  const plan=['下半身筋トレ','ラン','完全休養','Group Fight','上半身筋トレ','Group Fight','上半身筋トレ'][now.getDay()];
-  $('todayPlan').textContent=(now.getMonth()+1)+'/'+now.getDate()+'（'+dow+'）・'+plan+'の日';
+  $('todayPlan').textContent=(now.getMonth()+1)+'/'+now.getDate()+'（'+dow+'）';
 }
 function updateDateWarn(){
   const v=$('date').value;
@@ -1056,59 +1063,6 @@ $('analysisToHistory').addEventListener('click',()=>{
   if(ex) goHistoryExercise(ex); else switchTab('history');
 });
 
-function setRpeValue(containerId,targetId,value){
-  $(targetId).value=value!=null?String(value):'';
-  $(containerId).querySelectorAll('.rpe-choice').forEach(b=>{
-    const selected=Number(b.textContent)===Number(value);
-    b.classList.toggle('selected',selected);
-    b.setAttribute('aria-pressed',String(selected));
-  });
-}
-function duplicateToInput(r){
-  $('date').value=today();updateDateWarn();
-  if(r.category==='筋トレ'){
-    const preset=$('exercisePreset');
-    if([...preset.options].some(o=>o.value===r.exercise)){
-      preset.value=r.exercise;$('exercise').value='';$('customExerciseField').classList.add('hidden');
-    }else{
-      preset.value='';$('exercise').value=r.exercise||'';$('customExerciseField').classList.remove('hidden');
-    }
-    const sets=Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];
-    $('strengthRows').innerHTML='';
-    sets.forEach(st=>addStrengthRow(st.weight??'',st.reps??''));
-    setRpeValue('rpeButtons','rpe',r.rpe);
-    $('memoStrength').value=r.memo||'';
-    updatePrevious();
-    switchTab('strength');
-  }else if(r.category==='ランニング'){
-    $('runType').value=['屋外ラン','トレッドミル'].includes(r.exercise)?r.exercise:'屋外ラン';
-    $('runStartTime').value=r.startTime||'';
-    const map={distance:'distance',runTotalDuration:'duration',movingDuration:'movingDuration',avgHr:'avgHr',maxHr:'maxHr',calories:'calories'};
-    Object.entries(map).forEach(([id,key])=>{$(id).value=r[key]??''});
-    RUN_DETAIL_IDS.forEach(id=>{$(id).value=r[id]??''});
-    $('trainingEffect').value=r.trainingEffect||'';
-    $('memoRunning').value=r.memo||'';
-    updateRunComputed();
-    switchTab('running');
-  }else{
-    const sel=$('groupExercise');
-    const exName=normalizeLessonExercise(r.exercise);
-    if([...sel.options].some(o=>o.value===exName)) sel.value=exName;
-    $('groupStartTime').value=r.startTime||'';
-    $('groupDuration').value=r.duration??'';
-    $('groupCalories').value=r.calories??'';
-    $('groupAvgHr').value=r.avgHr??'';
-    $('groupMaxHr').value=r.maxHr??'';
-    Object.entries(GROUP_DETAIL_MAP).forEach(([id,key])=>{$(id).value=r[key]??''});
-    $('groupTrainingEffect').value=r.trainingEffect||'';
-    setRpeValue('groupRpeButtons','groupRpe',r.rpe);
-    $('memoGroup').value=r.memo||'';
-    switchTab('group');
-  }
-  window.scrollTo({top:0});
-  showToast('入力フォームに複製しました（日付は今日）',today());
-}
-
 function getExercise(){return $('exercise').value.trim()||$('exercisePreset').value.trim()}
 function updatePrevious(){
  const name=getExercise();
@@ -1139,13 +1093,13 @@ function normalizeLessonExercise(v){
   return t||'Group Fight';
 }
 const GROUP_DETAIL_MAP={groupZone1:'zone1',groupZone2:'zone2',groupZone3:'zone3',groupZone4:'zone4',groupZone5:'zone5',groupModerateMin:'moderateMin',groupVigorousMin:'vigorousMin',groupSteps:'steps'};
+const ZONE_COLORS=['#c9d4e3','#8fb3a8','#d9c59e','#c98a4b','#9f2d20'];
 function zoneBarHtml(r){
   const zones=[r.zone1,r.zone2,r.zone3,r.zone4,r.zone5].map(v=>Number(v)||0);
   const total=zones.reduce((a,b)=>a+b,0);
   if(total<=0) return '';
-  const colors=['#b9c4d6','#1d643b','#e3c878','#d98a4b','#b44137'];
-  return `<div class="zone-bar">${zones.map((z,i)=>z>0?`<i style="width:${(z/total*100).toFixed(1)}%;background:${colors[i]}"></i>`:'').join('')}</div>
-    <div class="zone-legend">${zones.map((z,i)=>z>0?`<span>Z${i+1} ${Math.round(z)}分</span>`:'').join('')}</div>`;
+  return `<div class="zone-bar">${zones.map((z,i)=>z>0?`<i style="width:${(z/total*100).toFixed(1)}%;background:${ZONE_COLORS[i]}"></i>`:'').join('')}</div>
+    <div class="zone-legend">${zones.map((z,i)=>z>0?`<span><i class="zone-dot" style="background:${ZONE_COLORS[i]}"></i>Z${i+1} ${Math.round(z)}分</span>`:'').join('')}</div>`;
 }
 function normalizeStartTime(v){
   if(!v) return '';
@@ -1336,48 +1290,57 @@ function formatRecordCard(r,showCategoryBadge=true){
     const eff=getHrEfficiency(r);
     const zones=[r.zone1,r.zone2,r.zone3,r.zone4,r.zone5].map(v=>Number(v)||0);
     const zoneTotal=zones.reduce((a,b)=>a+b,0);
-    const zoneColors=['#b9c4d6','#1d643b','#e3c878','#d98a4b','#b44137'];
-    const zoneHtml=zoneTotal>0?`<div class="zone-bar">${zones.map((z,i)=>z>0?`<i style="width:${(z/zoneTotal*100).toFixed(1)}%;background:${zoneColors[i]}"></i>`:'').join('')}</div>
-      <div class="zone-legend">${zones.map((z,i)=>z>0?`<span>Z${i+1} ${Math.round(z)}分</span>`:'').join('')}</div>`:'';
     const detailItems=[
+      r.maxHr!=null?`最大心拍 ${r.maxHr}bpm`:'',
+      r.calories!=null?`消費 ${r.calories}kcal`:'',
       r.cadenceAvg!=null?`ケイデンス ${Math.round(r.cadenceAvg)}spm`:'',
       r.stride!=null?`ストライド ${Number(r.stride).toFixed(2)}m`:'',
       r.power!=null?`パワー ${Math.round(r.power)}W`:'',
       r.verticalOscillation!=null?`上下動 ${Number(r.verticalOscillation).toFixed(1)}cm`:'',
-      r.groundContactTime!=null?`接地 ${Math.round(r.groundContactTime)}ms`:'',
+      r.groundContactTime!=null?`接地時間 ${Math.round(r.groundContactTime)}ms`:'',
       r.verticalRatio!=null?`上下動比 ${Number(r.verticalRatio).toFixed(1)}%`:'',
-      r.moderateMin!=null||r.vigorousMin!=null?`中強度 ${r.moderateMin??'-'}分 / 高強度 ${r.vigorousMin??'-'}分`:'',
-      r.steps!=null?`歩数 ${Number(r.steps).toLocaleString()}`:'',
+      r.moderateMin!=null?`中強度 ${r.moderateMin}分`:'',
+      r.vigorousMin!=null?`高強度 ${r.vigorousMin}分`:'',
+      r.steps!=null?`歩数 ${Number(r.steps).toLocaleString()}歩`:'',
       r.inclineRate!=null?`傾斜 ${(Number(r.inclineRate)*100).toFixed(1)}%`:'',
       r.speedKmh!=null?`時速 ${Number(r.speedKmh).toFixed(1)}km/h`:'',
-      r.trainingEffect?`効果 ${esc(r.trainingEffect)}`:''
+      r.trainingEffect?`トレーニング効果 ${esc(r.trainingEffect)}`:''
     ].filter(Boolean);
     const legacy=(r.movingDuration==null && zoneTotal===0 && (r.warmup!=null||r.runDuration!=null||r.cooldown!=null))
-      ? `<div class="muted">（旧形式）WU ${r.warmup??0}分 / ラン ${r.runDuration??r.duration??0}分 / CD ${r.cooldown??0}分</div>`:'';
-    bodyHtml=`<div style="font-size:13px;margin:4px 0">${r.startTime?esc(r.startTime)+'　':''}${r.distance??'-'}km　移動 ${r.movingDuration??r.duration??'-'}分　ペース ${formatPace(pace)}/km</div>
-      <div class="muted">心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'} bpm　心拍効率 ${eff?eff.toFixed(3):'-'}　${r.calories??'-'} kcal</div>
-      ${zoneHtml}${legacy}
+      ? `<div class="muted">（旧形式）ウォームアップ ${r.warmup??0}分 / ラン ${r.runDuration??r.duration??0}分 / クールダウン ${r.cooldown??0}分</div>`:'';
+    const movMin=r.movingDuration??r.duration;
+    bodyHtml=`<div class="hist-main">
+        <div class="hist-metric"><div class="hm-label">距離</div><div class="hm-val">${r.distance??'-'}<small> km</small></div></div>
+        <div class="hist-metric"><div class="hm-label">ペース（移動時間）</div><div class="hm-val">${formatPace(pace)}<small> /km</small></div></div>
+      </div>
+      <div class="hist-sub">時間 <b>${movMin!=null?Math.round(movMin*10)/10:'-'}分</b>${r.duration!=null&&r.movingDuration!=null&&Math.round(r.duration*10)!==Math.round(r.movingDuration*10)?`（全体 ${Math.round(r.duration*10)/10}分）`:''}　平均心拍 <b>${r.avgHr??'-'} bpm</b>　心拍効率 <b>${eff?eff.toFixed(3):'-'}</b></div>
+      ${zoneBarHtml(r)}${legacy}
       ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }else{
     const z45=(Number(r.zone4)||0)+(Number(r.zone5)||0);
     const detailItems=[
-      z45>0?`ゾーン4+5 ${Math.round(z45)}分`:'',
-      r.moderateMin!=null||r.vigorousMin!=null?`中強度 ${r.moderateMin??'-'}分 / 高強度 ${r.vigorousMin??'-'}分`:'',
-      r.steps!=null?`歩数 ${Number(r.steps).toLocaleString()}`:'',
-      r.trainingEffect?`効果 ${esc(r.trainingEffect)}`:''
+      r.calories!=null?`消費 ${r.calories}kcal`:'',
+      r.moderateMin!=null?`中強度 ${r.moderateMin}分`:'',
+      r.steps!=null?`歩数 ${Number(r.steps).toLocaleString()}歩`:'',
+      r.trainingEffect?`トレーニング効果 ${esc(r.trainingEffect)}`:''
     ].filter(Boolean);
-    bodyHtml=`<div style="font-size:13px;margin:4px 0">${r.startTime?esc(r.startTime)+'　':''}${r.duration!=null?Math.round(r.duration*10)/10:'-'}分　${r.calories??'-'} kcal　心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'} bpm</div>
+    bodyHtml=`<div class="hist-main">
+        <div class="hist-metric"><div class="hm-label">時間</div><div class="hm-val">${r.duration!=null?Math.round(r.duration*10)/10:'-'}<small> 分</small></div></div>
+        <div class="hist-metric"><div class="hm-label">平均心拍</div><div class="hm-val">${r.avgHr??'-'}<small> bpm</small></div></div>
+      </div>
+      <div class="hist-sub">最大心拍 <b>${r.maxHr??'-'} bpm</b>　ゾーン4+5 <b>${z45>0?Math.round(z45)+'分':'-'}</b>　高強度 <b>${r.vigorousMin!=null?r.vigorousMin+'分':'-'}</b></div>
       ${zoneBarHtml(r)}
       ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }
-  const catLabel=showCategoryBadge?` <span class="muted">(${esc(r.category)})</span>`:'';
+  const catDisplay={'筋トレ':'筋トレ','ランニング':'ラン','グループレッスン':'レッスン'}[r.category]||r.category;
+  const catLabel=showCategoryBadge?` <span class="muted">(${esc(catDisplay)})</span>`:'';
+  const startLabel=r.startTime?` <span class="muted">${esc(r.startTime)}開始</span>`:'';
   const meta=[r.rpe!=null?`RPE ${r.rpe}`:'',esc(r.memo)].filter(Boolean).join('　');
   const isEditing=editingRecordId===r.id;
   return `<div class="record">
     <div class="row">
-      <strong>${esc(r.exercise||r.category)}${catLabel}</strong>
+      <strong>${esc(r.exercise||catDisplay)}${startLabel}${catLabel}</strong>
       <div class="btn-group">
-        <button type="button" class="smallbtn" data-dup="${esc(r.id)}">複製して入力</button>
         <button type="button" class="smallbtn" data-edit="${esc(r.id)}">${isEditing?'閉じる':'修正'}</button>
         <button type="button" class="smallbtn" data-del="${esc(r.id)}">削除</button>
       </div>
@@ -1414,11 +1377,6 @@ function bindDeleteButtons(scopeEl){
     records=records.filter(r=>r.id!==b.dataset.del);
     removePendingIds([b.dataset.del]);
     persist();
-  }));
-
-  scopeEl.querySelectorAll('[data-dup]').forEach(b=>b.addEventListener('click',()=>{
-    const rec=records.find(r=>r.id===b.dataset.dup);
-    if(rec) duplicateToInput(rec);
   }));
 
   scopeEl.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{
@@ -1874,7 +1832,7 @@ function renderAnalysis(){
       <div class="kpi-sublist">
         <div><span>筋トレ</span><b>${totStrength}回</b></div>
         <div><span>ラン</span><b>${totRun}回</b></div>
-        <div><span>グループ</span><b>${totGroup}回</b></div>
+        <div><span>レッスン</span><b>${totGroup}回</b></div>
       </div>
       <div class="kpi-diff diff-flat">記録日数 ${totalDays}日</div>
     </div>
@@ -1883,7 +1841,7 @@ function renderAnalysis(){
       <div class="kpi-sublist">
         <div><span>筋トレ</span><b>${mStrength}回</b><span>(${mStrength-pmStrength>=0?'+':''}${mStrength-pmStrength})</span></div>
         <div><span>ラン</span><b>${mRunMin}分</b><span>(${mRunMin-pmRunMin>=0?'+':''}${mRunMin-pmRunMin})</span></div>
-        <div><span>グループ</span><b>${mGroupMin}分</b><span>(${mGroupMin-pmGroupMin>=0?'+':''}${mGroupMin-pmGroupMin})</span></div>
+        <div><span>レッスン</span><b>${mGroupMin}分</b><span>(${mGroupMin-pmGroupMin>=0?'+':''}${mGroupMin-pmGroupMin})</span></div>
       </div>
       <div class="kpi-diff diff-flat">前月全体 ${prevMonthTotalCount}件</div>
     </div>
@@ -1895,7 +1853,7 @@ function renderAnalysis(){
       <div class="kpi-grid3" style="margin-top:6px">
         <div style="font-size:11.5px"><span class="muted" style="display:block">筋トレ</span><b style="color:var(--navy)">${latestByCat('筋トレ')}</b></div>
         <div style="font-size:11.5px"><span class="muted" style="display:block">ラン</span><b style="color:var(--navy)">${latestByCat('ランニング')}</b></div>
-        <div style="font-size:11.5px"><span class="muted" style="display:block">グループ</span><b style="color:var(--navy)">${latestByCat('グループレッスン')}</b></div>
+        <div style="font-size:11.5px"><span class="muted" style="display:block">レッスン</span><b style="color:var(--navy)">${latestByCat('グループレッスン')}</b></div>
       </div>
     </div>
   `;
@@ -2097,7 +2055,7 @@ function renderRunningAnalysis(d30,d60){
     formatPoint:v=>v.toFixed(3),
     formatAxis:v=>v.toFixed(2)
   });
-  drawLineChart('chartRunZone2',recent16.filter(x=>x.zone2!=null).map(x=>({label:x.label,val:x.zone2})),{color:'#1d643b',unit:'分',digits:0,floorZero:true});
+  drawLineChart('chartRunZone2',recent16.filter(x=>x.zone2!=null).map(x=>({label:x.label,val:x.zone2})),{color:'#5f8a7d',unit:'分',digits:0,floorZero:true});
   drawLineChart('chartRunDist',recent16.filter(x=>x.dist>0).map(x=>({label:x.label,val:x.dist})),{color:'#121b2e',unit:'km',digits:1});
 }
 
@@ -2144,7 +2102,7 @@ function renderGroupAnalysis(){
 
   drawDualHrChart('chartGroupHr',recent16);
   drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#9e7b3e',unit:'kcal',digits:0});
-  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#b44137',unit:'分',digits:0,floorZero:true});
+  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#9f2d20',unit:'分',digits:0,floorZero:true});
 
   const buckets=[
     {label:'Group Fight 30分クラス',ex:'Group Fight',short:true},
@@ -2174,7 +2132,7 @@ function renderGroupAnalysis(){
 
   $('groupCompTable').innerHTML=rows
     ? `<table class="comp-table"><thead><tr><th>クラス</th><th>平均カロリー</th><th>平均/最大心拍</th></tr></thead><tbody>${rows}</tbody></table>`
-    : '<p class="muted" style="margin:6px 0">グループレッスンの記録がまだありません。</p>';
+    : '<p class="muted" style="margin:6px 0">レッスンの記録がまだありません。</p>';
 }
 $('analysisGroupSelect').addEventListener('change',renderGroupAnalysis);
 
