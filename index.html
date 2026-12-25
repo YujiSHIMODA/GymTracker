@@ -239,7 +239,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <header>
   <div class="header-row">
     <div>
-      <h1>トレーニング記録v29</h1>
+      <h1>トレーニング記録v30</h1>
       <div id="todayPlan" class="today-plan"></div>
     </div>
     <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
@@ -1894,7 +1894,12 @@ function renderStrengthAnalysis(d30,d60){
     $('bodyPartBars').innerHTML='';
     return;
   }
-  sel.innerHTML=exercises.map(ex=>`<option value="${esc(ex)}">${esc(ex)}</option>`).join('');
+  const exPart={};
+  sRecs.forEach(r=>{if(r.exercise && !exPart[r.exercise]) exPart[r.exercise]=recordBodyPart(r)});
+  sel.innerHTML=BODY_PARTS.map(part=>{
+    const list=exercises.filter(ex=>(exPart[ex]||resolveBodyPart(ex))===part);
+    return list.length?`<optgroup label="${part}">${list.map(ex=>`<option value="${esc(ex)}">${esc(ex)}</option>`).join('')}</optgroup>`:'';
+  }).join('');
   if(exercises.includes(prevChoice)) sel.value=prevChoice;
 
   const target=sel.value;
