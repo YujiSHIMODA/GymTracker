@@ -26,9 +26,13 @@
 }
 *{box-sizing:border-box}
 body{margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);max-width:720px;margin-inline:auto;color:var(--ink);background:var(--bg)}
-header{padding:22px 4px 12px}
-h1{font-size:23px;margin:0;letter-spacing:.03em;color:var(--navy);font-weight:800}
-nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 14px}
+header{padding:16px 4px 8px}
+.header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.today-plan{font-size:12.5px;font-weight:700;color:var(--gold);margin-top:3px}
+.gear-btn{width:38px;height:38px;padding:0;border-radius:999px;background:var(--surface-muted);color:#3a4252;border:1px solid var(--border);font-size:18px;line-height:1;flex-shrink:0}
+.gear-btn.active{background:var(--navy);color:#f9f6f0;border-color:var(--navy)}
+h1{font-size:19px;margin:0;letter-spacing:.03em;color:var(--navy);font-weight:800}
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0 14px;position:sticky;top:0;z-index:50;background:var(--bg);padding:6px 0}
 .tab{border:1px solid var(--border);border-radius:11px;padding:10px 2px;background:var(--surface-muted);color:#3a4252;font-weight:700;font-size:11px;transition:all .15s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab.active{background:var(--navy);border-color:var(--navy);color:#f9f6f0;box-shadow:0 3px 10px rgba(18,27,46,.18)}
 .card{background:var(--surface);border:1px solid rgba(220,215,205,.7);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(18,27,46,.05)}
@@ -106,7 +110,13 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
 .status-badge{display:inline-block;padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;background:var(--surface-muted);color:#4a5364;border:1px solid var(--border)}
 .status-badge.ok{background:#eef7f1;color:var(--ok);border-color:#b9dec6}
 .status-badge.err{background:#fdf0ee;color:var(--danger);border-color:#efc2bc}
-.sync-mini-btn{padding:4px 10px;font-size:11px;border-radius:999px;background:var(--gold-soft);color:#6e5324;border:1px solid var(--gold-border)}
+.status-badge{cursor:pointer;font:inherit}
+.date-warn{display:flex;align-items:center;gap:8px;margin-top:8px}
+.date-warn .status-badge{cursor:default}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:100;display:flex;align-items:center;gap:10px;background:var(--navy);color:#f9f6f0;border-radius:12px;padding:11px 14px;box-shadow:0 8px 24px rgba(18,27,46,.35);opacity:0;pointer-events:none;transition:all .2s ease;max-width:calc(100vw - 28px);font-size:13px;font-weight:700}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{padding:6px 10px;font-size:12px;border-radius:8px;background:var(--gold);color:#fff;white-space:nowrap}
+.toast button.toast-close{background:transparent;color:#cfd6e4;padding:6px 4px}
 
 /* サブタブ（分析・履歴共通） */
 .subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0 4px}
@@ -218,10 +228,15 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 </head>
 <body>
 <header>
-  <h1>トレーニング記録</h1>
+  <div class="header-row">
+    <div>
+      <h1>トレーニング記録</h1>
+      <div id="todayPlan" class="today-plan"></div>
+    </div>
+    <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
+  </div>
   <div class="status-row">
-    <div id="syncStatus" class="status-badge">GAS連携：未設定（管理タブで設定）</div>
-    <button type="button" id="manualPullBtn" class="sync-mini-btn hidden">シートから最新化</button>
+    <button type="button" id="syncStatus" class="status-badge" title="タップでシートから最新化">GAS連携：未設定（タップで設定）</button>
   </div>
 </header>
 <nav>
@@ -230,10 +245,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <button class="tab" data-tab="group">グループ</button>
   <button class="tab" data-tab="analysis">分析</button>
   <button class="tab" data-tab="history">履歴</button>
-  <button class="tab" data-tab="data">管理</button>
 </nav>
 
-<div id="dateField"><div class="card"><label for="date">日付</label><input id="date" type="date"></div></div>
+<div id="dateField"><div class="card"><label for="date">日付</label><input id="date" type="date"><div id="dateWarn" class="date-warn hidden"><span id="dateWarnBadge" class="status-badge err">過去の日付</span><button type="button" id="dateBackToday" class="tiny-link-btn">今日に戻す</button></div></div></div>
 
 <section id="strength">
 <div class="card">
@@ -261,7 +275,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 </section>
 
 <section id="running" class="hidden"><div class="card">
-  <p class="hint" style="margin-top:0">ランデータはGarminシートが正です。通常はGarmin形式データをシートへ貼り付けて「シートから最新化」してください。ここは手入力フォールバック用です。</p>
+  <p class="hint" style="margin-top:0">ランデータはGarminシートが正です。通常はGarmin形式データをシートへ貼り付けて上部の同期バッジをタップしてください。ここは手入力フォールバック用です。</p>
   <div class="grid">
     <div><label for="runType">種別</label><select id="runType"><option>屋外ラン</option><option>トレッドミル</option></select></div>
     <div><label for="runStartTime">開始時刻</label><input id="runStartTime" type="time"></div>
@@ -345,6 +359,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
       </div>
       <div id="strengthLastBadge" class="status-badge" style="margin-bottom:2px">最終: -</div>
     </div>
+    <div class="sub-action-right"><button type="button" class="tiny-link-btn" id="analysisToHistory">この種目を履歴で見る</button></div>
     <div id="strengthKpi" class="kpi-grid"></div>
     <div class="chart-box">
       <div class="chart-title">
@@ -536,6 +551,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <button id="deleteAll" class="secondary">全記録を削除</button>
 </div>
 </section>
+<div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
 const KEY='gymTrackerRecords_v1';
@@ -558,6 +574,11 @@ const BODY_PART_MAP={
 const $=id=>document.getElementById(id);
 let records=load();
 let isSyncing=false;
+let lastSyncError='';
+let lastSyncAt=null;
+let lastSyncCount=null;
+let currentTab='strength';
+const TAB_KEY='gymTrackerLastTab_v1';
 
 // 履歴タブの状態管理
 let historySubTab='common';
@@ -589,20 +610,33 @@ function setStatus(text,type=''){
   el.textContent=text;
   el.className='status-badge'+(type?' '+type:'');
 }
+function relativeSyncText(){
+  if(!lastSyncAt) return '';
+  const min=Math.floor((Date.now()-lastSyncAt)/60000);
+  if(min<1) return 'たった今同期';
+  if(min<60) return min+'分前に同期';
+  const h=Math.floor(min/60);
+  if(h<24) return h+'時間前に同期';
+  return Math.floor(h/24)+'日前に同期';
+}
+function refreshSyncBadge(){
+  if(lastSyncAt && !lastSyncError && !isSyncing){
+    setStatus('同期完了：'+lastSyncCount+'件（'+relativeSyncText()+'）','ok');
+  }
+}
+setInterval(refreshSyncBadge,60000);
 function initGasStatus(){
   const url=getGasUrl();
   const token=getGasToken();
   $('gasUrl').value=url;
   $('gasToken').value=token;
   if(url && token){
-    setStatus('GAS連携：設定済み（合言葉あり）','ok');
-    $('manualPullBtn').classList.remove('hidden');
+    if(lastSyncAt) refreshSyncBadge();
+    else setStatus('GAS連携：設定済み（タップで最新化）','ok');
   }else if(url){
     setStatus('GAS連携：URLのみ設定済み（合言葉未入力）','err');
-    $('manualPullBtn').classList.add('hidden');
   }else{
-    setStatus('GAS連携：未設定（管理タブで設定）');
-    $('manualPullBtn').classList.add('hidden');
+    setStatus('GAS連携：未設定（タップで設定）');
   }
 }
 
@@ -620,9 +654,10 @@ async function sendToGas(payload){
     });
     if(payload.record?.id) removePendingIds([payload.record.id]);
     if(Array.isArray(payload.records)) removePendingIds(payload.records.map(r=>r.id));
-    const now=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
-    setStatus(`GAS送信完了（${now}）`,'ok');
+    lastSyncAt=Date.now();lastSyncCount=records.length;lastSyncError='';
+    setStatus('GAS送信完了（'+relativeSyncText()+'）','ok');
   }catch(e){
+    lastSyncError='GAS送信エラー（端末内には保存済み）';
     setStatus('GAS送信エラー（端末内には保存済み）','err');
   }
 }
@@ -643,8 +678,8 @@ async function deleteFromGas(record){
   try{json=JSON.parse(text)}catch(e){throw new Error('GAS応答がJSONではありません: '+text.slice(0,80))}
   if(json.status==='unauthorized') throw new Error('合言葉が一致しません（GAS認証エラー）');
   if(json.status!=='ok') throw new Error(json.message||'delete failed');
-  const now=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
-  setStatus(`GAS削除完了（${now}）`,'ok');
+  lastSyncAt=Date.now();lastSyncCount=records.length;lastSyncError='';
+  setStatus('GAS削除完了（'+relativeSyncText()+'）','ok');
   return json.deleted ?? 0;
 }
 
@@ -652,7 +687,7 @@ async function pullFromGas(silent=false){
   const url=getGasUrl();
   const token=getGasToken();
   if(!url || !token){
-    if(!silent) alert('管理タブでGASのURLと合言葉を先に設定してください');
+    if(!silent) alert('管理画面（歯車）でGASのURLと合言葉を先に設定してください');
     return false;
   }
   if(isSyncing) return false;
@@ -673,6 +708,7 @@ async function pullFromGas(silent=false){
       throw new Error('GAS応答がJSONではありません（アクセス権限または新バージョン未デプロイの可能性）: '+text.slice(0,80));
     }
     if(json.status==='unauthorized'){
+      lastSyncError='合言葉（トークン）がCode.gsと一致していません。';
       setStatus('合言葉が一致しません（GAS認証エラー）','err');
       if(!silent) alert('合言葉（トークン）がCode.gsと一致していません。');
       return false;
@@ -686,11 +722,12 @@ async function pullFromGas(silent=false){
     const unsentLocal=records.filter(r=>pendingIds.has(r.id) && !remoteIds.has(r.id));
     records=[...remoteRecords,...unsentLocal];
     persist();
-    const now=new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
-    setStatus(`同期完了：${records.length}件（${now}）`,'ok');
+    lastSyncAt=Date.now();lastSyncCount=records.length;lastSyncError='';
+    refreshSyncBadge();
     return true;
   }catch(e){
     const msg=String(e && e.message ? e.message : e);
+    lastSyncError=msg;
     setStatus('シート同期エラー（端末内データを表示中）','err');
     if(!silent) alert('スプレッドシートからの取得に失敗しました。\n詳細: '+msg);
     return false;
@@ -699,7 +736,14 @@ async function pullFromGas(silent=false){
   }
 }
 
-$('manualPullBtn').addEventListener('click',()=>pullFromGas(false));
+$('syncStatus').addEventListener('click',()=>{
+  if(!getGasUrl() || !getGasToken()){switchTab('data');return}
+  if(lastSyncError && !isSyncing){
+    const msg=lastSyncError;lastSyncError='';
+    alert('直近の同期エラー:\n'+msg+'\n\n再同期します。');
+  }
+  pullFromGas(false);
+});
 $('syncFromSheetBtn').addEventListener('click',async()=>{
   const ok=await pullFromGas(false);
   if(ok) alert(`スプレッドシートと同期しました（全${records.length}件）`);
@@ -885,7 +929,11 @@ function addStrengthRow(weight='',reps=''){
 addStrengthRow();
 
 function switchTab(tab){
+  currentTab=tab;
+  if(tab!=='data'){try{localStorage.setItem(TAB_KEY,tab)}catch(e){}}
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  $('gearBtn').classList.toggle('active',tab==='data');
+  updateDateWarn();
   ['strength','running','group','analysis','history','data'].forEach(x=>$(x).classList.toggle('hidden',x!==tab));
   $('dateField').classList.toggle('hidden',!['strength','running','group'].includes(tab));
   render();
@@ -898,6 +946,7 @@ function switchTab(tab){
   }
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('gearBtn').addEventListener('click',()=>switchTab(currentTab==='data'?'strength':'data'));
 
 document.querySelectorAll('.subtab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));
@@ -912,6 +961,111 @@ document.querySelectorAll('.hsubtab').forEach(b=>b.addEventListener('click',()=>
   $('historyExerciseFilter').value='';
   renderHistory();
 }));
+
+// --- ヘッダー・動線ヘルパー ---
+function renderTodayPlan(){
+  const now=new Date();
+  const dow=['日','月','火','水','木','金','土'][now.getDay()];
+  const plan=['下半身筋トレ','ラン','完全休養','Group Fight','上半身筋トレ','Group Fight','上半身筋トレ'][now.getDay()];
+  $('todayPlan').textContent=(now.getMonth()+1)+'/'+now.getDate()+'（'+dow+'）・'+plan+'の日';
+}
+function updateDateWarn(){
+  const v=$('date').value;
+  const warn=$('dateWarn');
+  if(!v || v===today()){warn.classList.add('hidden');return}
+  $('dateWarnBadge').textContent=v<today()?'過去の日付':'未来の日付';
+  warn.classList.remove('hidden');
+}
+$('date').addEventListener('change',updateDateWarn);
+$('dateBackToday').addEventListener('click',()=>{$('date').value=today();updateDateWarn()});
+
+let toastTimer=null;
+let toastDate=null;
+function showToast(msg,dateStr){
+  toastDate=dateStr||today();
+  $('toastMsg').textContent=msg;
+  $('toast').classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(hideToast,6000);
+}
+function hideToast(){$('toast').classList.remove('show');clearTimeout(toastTimer)}
+$('toastClose').addEventListener('click',hideToast);
+$('toastHistory').addEventListener('click',()=>{
+  hideToast();
+  goHistoryDate(toastDate);
+});
+function goHistoryDate(dateStr){
+  const norm=normalizeDateStr(dateStr||today());
+  const parts=norm.split('-');
+  if(parts.length===3){calYear=Number(parts[0]);calMonth=Number(parts[1])-1;}
+  selectedCalDate=norm;
+  historySubTab='common';
+  document.querySelectorAll('.hsubtab').forEach(x=>x.classList.toggle('active',x.dataset.hsub==='common'));
+  switchTab('history');
+  window.scrollTo({top:0});
+}
+function goHistoryExercise(exercise){
+  historySubTab='strength';
+  document.querySelectorAll('.hsubtab').forEach(x=>x.classList.toggle('active',x.dataset.hsub==='strength'));
+  switchTab('history');
+  const sel=$('historyExerciseFilter');
+  if([...sel.options].some(o=>o.value===exercise)){sel.value=exercise;renderCategoryHistory();}
+  window.scrollTo({top:0});
+}
+$('analysisToHistory').addEventListener('click',()=>{
+  const ex=$('analysisExercise').value;
+  if(ex) goHistoryExercise(ex); else switchTab('history');
+});
+
+function setRpeValue(containerId,targetId,value){
+  $(targetId).value=value!=null?String(value):'';
+  $(containerId).querySelectorAll('.rpe-choice').forEach(b=>{
+    const selected=Number(b.textContent)===Number(value);
+    b.classList.toggle('selected',selected);
+    b.setAttribute('aria-pressed',String(selected));
+  });
+}
+function duplicateToInput(r){
+  $('date').value=today();updateDateWarn();
+  if(r.category==='筋トレ'){
+    const preset=$('exercisePreset');
+    if([...preset.options].some(o=>o.value===r.exercise)){
+      preset.value=r.exercise;$('exercise').value='';$('customExerciseField').classList.add('hidden');
+    }else{
+      preset.value='';$('exercise').value=r.exercise||'';$('customExerciseField').classList.remove('hidden');
+    }
+    const sets=Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];
+    $('strengthRows').innerHTML='';
+    sets.forEach(st=>addStrengthRow(st.weight??'',st.reps??''));
+    setRpeValue('rpeButtons','rpe',r.rpe);
+    $('memoStrength').value=r.memo||'';
+    updatePrevious();
+    switchTab('strength');
+  }else if(r.category==='ランニング'){
+    $('runType').value=['屋外ラン','トレッドミル'].includes(r.exercise)?r.exercise:'屋外ラン';
+    $('runStartTime').value=r.startTime||'';
+    const map={distance:'distance',runTotalDuration:'duration',movingDuration:'movingDuration',avgHr:'avgHr',maxHr:'maxHr',calories:'calories'};
+    Object.entries(map).forEach(([id,key])=>{$(id).value=r[key]??''});
+    RUN_DETAIL_IDS.forEach(id=>{$(id).value=r[id]??''});
+    $('trainingEffect').value=r.trainingEffect||'';
+    $('memoRunning').value=r.memo||'';
+    updateRunComputed();
+    switchTab('running');
+  }else{
+    const sel=$('groupExercise');
+    if([...sel.options].some(o=>o.value===r.exercise)) sel.value=r.exercise;
+    const durSel=$('groupDuration');
+    if([...durSel.options].some(o=>Number(o.value)===Number(r.duration))) durSel.value=String(r.duration);
+    $('groupCalories').value=r.calories??'';
+    $('groupAvgHr').value=r.avgHr??'';
+    $('groupMaxHr').value=r.maxHr??'';
+    setRpeValue('groupRpeButtons','groupRpe',r.rpe);
+    $('memoGroup').value=r.memo||'';
+    switchTab('group');
+  }
+  window.scrollTo({top:0});
+  showToast('入力フォームに複製しました（日付は今日）',today());
+}
 
 function getExercise(){return $('exercise').value.trim()||$('exercisePreset').value.trim()}
 function updatePrevious(){
@@ -985,6 +1139,7 @@ $('saveStrength').addEventListener('click',()=>{
    sendToGas({action:'append',record:targetRec});
  }
  $('strengthRows').innerHTML='';addStrengthRow();resetRpe('rpeButtons','rpe');$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');$('memoStrength').value='';
+ showToast('保存しました：'+targetRec.exercise,targetRec.date);
 });
 $('saveRunning').addEventListener('click',()=>{
  const distance=val('distance');
@@ -1006,6 +1161,7 @@ $('saveRunning').addEventListener('click',()=>{
  rec.incline=rec.inclineRate!=null?Math.round(rec.inclineRate*1000)/10:null;
  records.push(rec);persist();sendToGas({action:'append',record:rec});
  clearRunningForm();
+ showToast('保存しました：'+rec.exercise,rec.date);
 });
 function clearRunningForm(){
  ['runStartTime','distance','runTotalDuration','movingDuration','avgHr','maxHr','calories','trainingEffect',...RUN_DETAIL_IDS].forEach(id=>$(id).value='');
@@ -1015,6 +1171,7 @@ $('saveGroup').addEventListener('click',()=>{
  const rec={...base('グループレッスン',$('groupExercise').value,'memoGroup'),duration:Number($('groupDuration').value),calories:val('groupCalories'),avgHr:val('groupAvgHr'),maxHr:val('groupMaxHr'),rpe:val('groupRpe')};
  records.push(rec);persist();sendToGas({action:'append',record:rec});
  $('groupCalories').value='';$('groupAvgHr').value='';$('groupMaxHr').value='';resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value='';
+ showToast('保存しました：'+rec.exercise,rec.date);
 });
 
 $('clearStrength').addEventListener('click',()=>{$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');resetRpe('rpeButtons','rpe');$('strengthRows').innerHTML='';addStrengthRow();$('memoStrength').value='';updatePrevious()});
@@ -1134,6 +1291,7 @@ function formatRecordCard(r,showCategoryBadge=true){
     <div class="row">
       <strong>${esc(r.exercise||r.category)}${catLabel}</strong>
       <div class="btn-group">
+        <button type="button" class="smallbtn" data-dup="${esc(r.id)}">複製して入力</button>
         <button type="button" class="smallbtn" data-edit="${esc(r.id)}">${isEditing?'閉じる':'修正'}</button>
         <button type="button" class="smallbtn" data-del="${esc(r.id)}">削除</button>
       </div>
@@ -1170,6 +1328,11 @@ function bindDeleteButtons(scopeEl){
     records=records.filter(r=>r.id!==b.dataset.del);
     removePendingIds([b.dataset.del]);
     persist();
+  }));
+
+  scopeEl.querySelectorAll('[data-dup]').forEach(b=>b.addEventListener('click',()=>{
+    const rec=records.find(r=>r.id===b.dataset.dup);
+    if(rec) duplicateToInput(rec);
   }));
 
   scopeEl.querySelectorAll('[data-edit]').forEach(b=>b.addEventListener('click',()=>{
@@ -2012,7 +2175,9 @@ function parseCSV(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++)
 $('deleteAll').addEventListener('click',()=>{if(confirm('全記録を削除します。本当によろしいですか？')){records=[];persist()}});
 
 initGasStatus();
-switchTab('strength');
+renderTodayPlan();
+updateDateWarn();
+switchTab(['strength','running','group','analysis','history'].includes(localStorage.getItem(TAB_KEY))?localStorage.getItem(TAB_KEY):'strength');
 render();
 if(getGasUrl() && getGasToken()){
   pullFromGas(true);
