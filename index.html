@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101827">
-<title>トレーニング記録|v23</title>
+<title>トレーニング記録v24</title>
 <style>
 :root{
   font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
@@ -329,10 +329,34 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 </div></section>
 
 <section id="group" class="hidden"><div class="card">
-  <label for="groupExercise">種目</label><select id="groupExercise"><option>GroupFight</option><option>UBOND</option></select>
-  <label for="groupDuration">時間</label><select id="groupDuration"><option value="30">30分</option><option value="45" selected>45分</option></select>
-  <label for="groupCalories">消費カロリー (kcal)</label><input id="groupCalories" type="number" min="0" step="1" inputmode="numeric">
-  <div class="grid"><div><label for="groupAvgHr">平均心拍数 (bpm)</label><input id="groupAvgHr" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="groupMaxHr">最大心拍数 (bpm)</label><input id="groupMaxHr" type="number" min="0" step="1" inputmode="numeric"></div></div>
+  <div class="grid">
+    <div><label for="groupExercise">種別</label><select id="groupExercise"><option>Group Fight</option><option>UBOUND</option></select></div>
+    <div><label for="groupStartTime">開始時刻</label><input id="groupStartTime" type="time"></div>
+  </div>
+  <div class="grid3">
+    <div><label for="groupDuration">時間 (分)</label><input id="groupDuration" type="number" min="0" step="0.1" inputmode="decimal" placeholder="例：45"></div>
+    <div><label for="groupAvgHr">平均心拍 (bpm)</label><input id="groupAvgHr" type="number" min="0" step="1" inputmode="numeric"></div>
+    <div><label for="groupMaxHr">最大心拍 (bpm)</label><input id="groupMaxHr" type="number" min="0" step="1" inputmode="numeric"></div>
+  </div>
+  <label for="groupCalories">カロリー (kcal)</label><input id="groupCalories" type="number" min="0" step="1" inputmode="numeric">
+  <details class="run-details">
+    <summary>詳細項目（Garminレッスン項目）</summary>
+    <div class="grid3">
+      <div><label for="groupZone1">ゾーン1 (分)</label><input id="groupZone1" type="number" min="0" step="0.1" inputmode="decimal"></div>
+      <div><label for="groupZone2">ゾーン2 (分)</label><input id="groupZone2" type="number" min="0" step="0.1" inputmode="decimal"></div>
+      <div><label for="groupZone3">ゾーン3 (分)</label><input id="groupZone3" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    </div>
+    <div class="grid">
+      <div><label for="groupZone4">ゾーン4 (分)</label><input id="groupZone4" type="number" min="0" step="0.1" inputmode="decimal"></div>
+      <div><label for="groupZone5">ゾーン5 (分)</label><input id="groupZone5" type="number" min="0" step="0.1" inputmode="decimal"></div>
+    </div>
+    <div class="grid3">
+      <div><label for="groupModerateMin">中強度 (分)</label><input id="groupModerateMin" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div><label for="groupVigorousMin">高強度 (分)</label><input id="groupVigorousMin" type="number" min="0" step="1" inputmode="numeric"></div>
+      <div><label for="groupSteps">歩数</label><input id="groupSteps" type="number" min="0" step="1" inputmode="numeric"></div>
+    </div>
+    <label for="groupTrainingEffect">トレーニング効果</label><input id="groupTrainingEffect" type="text" placeholder="例：VO2MAX">
+  </details>
   <span class="field-title">RPE</span><div id="groupRpeButtons" class="rpe-buttons" role="group" aria-label="RPE 1から10を選択"></div><input id="groupRpe" type="hidden">
   <label for="memoGroup">メモ</label><textarea id="memoGroup" placeholder="強度、体調、気づきなど"></textarea>
   <div class="actions"><button id="saveGroup">この記録を保存</button><button class="secondary" id="clearGroup">入力クリア</button></div>
@@ -441,9 +465,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
       <div style="flex:1;min-width:0">
         <label for="analysisGroupSelect" style="margin-top:0">プログラム（瞬発・敏捷・心肺）</label>
         <select id="analysisGroupSelect">
-          <option value="ALL">すべて（GroupFight / UBOND）</option>
-          <option value="GroupFight">GroupFight（敏捷・瞬発・全身連動）</option>
-          <option value="UBOND">UBOND（高テンポ・心肺持久・リズム）</option>
+          <option value="ALL">すべて（Group Fight / UBOUND）</option>
+          <option value="Group Fight">Group Fight（敏捷・瞬発・全身連動）</option>
+          <option value="UBOUND">UBOUND（高テンポ・心肺持久・リズム）</option>
         </select>
       </div>
       <span id="groupLastBadge" class="status-badge" style="margin-bottom:2px">最終: -</span>
@@ -455,6 +479,13 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
         <span class="chart-sub"><span style="color:#9e7b3e;font-weight:700">●最大</span> / <span style="color:#121b2e;font-weight:700">●平均</span>（直近16回）</span>
       </div>
       <div id="chartGroupHr" class="svg-wrap"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">
+        <span>ゾーン4+5時間 推移 (分)</span>
+        <span class="chart-sub">高心拍滞在時間（直近16回）</span>
+      </div>
+      <div id="chartGroupZone45" class="svg-wrap"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
@@ -852,6 +883,13 @@ function normalizeRecords(raw){
         if((rec.inclineRate==null||rec.inclineRate==='') && rec.incline!=null && rec.incline!=='') rec.inclineRate=Number(rec.incline)/100;
         if(!rec.exercise) rec.exercise='屋外ラン';
       }
+      if(rec.category==='グループレッスン'){
+        ['duration','avgHr','maxHr','zone1','zone2','zone3','zone4','zone5','calories','moderateMin','vigorousMin','steps'].forEach(k=>{
+          if(rec[k]!==undefined && rec[k]!==null && rec[k]!=='') rec[k]=Number(rec[k]);
+        });
+        rec.startTime=normalizeStartTime(rec.startTime);
+        rec.exercise=normalizeLessonExercise(rec.exercise);
+      }
       out.push(rec);
       return;
     }
@@ -1054,12 +1092,15 @@ function duplicateToInput(r){
     switchTab('running');
   }else{
     const sel=$('groupExercise');
-    if([...sel.options].some(o=>o.value===r.exercise)) sel.value=r.exercise;
-    const durSel=$('groupDuration');
-    if([...durSel.options].some(o=>Number(o.value)===Number(r.duration))) durSel.value=String(r.duration);
+    const exName=normalizeLessonExercise(r.exercise);
+    if([...sel.options].some(o=>o.value===exName)) sel.value=exName;
+    $('groupStartTime').value=r.startTime||'';
+    $('groupDuration').value=r.duration??'';
     $('groupCalories').value=r.calories??'';
     $('groupAvgHr').value=r.avgHr??'';
     $('groupMaxHr').value=r.maxHr??'';
+    Object.entries(GROUP_DETAIL_MAP).forEach(([id,key])=>{$(id).value=r[key]??''});
+    $('groupTrainingEffect').value=r.trainingEffect||'';
     setRpeValue('groupRpeButtons','groupRpe',r.rpe);
     $('memoGroup').value=r.memo||'';
     switchTab('group');
@@ -1089,6 +1130,22 @@ function calcRunDerived(distance,movingDuration,duration,avgHr){
   const hrEfficiency=(distance&&baseMin&&avgHr)?(distance*1000/baseMin)/avgHr:null;
   const speedKmh=(distance&&baseMin)?distance/(baseMin/60):null;
   return {pace,hrEfficiency,speedKmh};
+}
+function normalizeLessonExercise(v){
+  const t=String(v||'').trim();
+  const key=t.normalize('NFKC').replace(/\s+/g,'').toLowerCase();
+  if(key==='groupfight') return 'Group Fight';
+  if(key==='ubound'||key==='ubond') return 'UBOUND';
+  return t||'Group Fight';
+}
+const GROUP_DETAIL_MAP={groupZone1:'zone1',groupZone2:'zone2',groupZone3:'zone3',groupZone4:'zone4',groupZone5:'zone5',groupModerateMin:'moderateMin',groupVigorousMin:'vigorousMin',groupSteps:'steps'};
+function zoneBarHtml(r){
+  const zones=[r.zone1,r.zone2,r.zone3,r.zone4,r.zone5].map(v=>Number(v)||0);
+  const total=zones.reduce((a,b)=>a+b,0);
+  if(total<=0) return '';
+  const colors=['#b9c4d6','#1d643b','#e3c878','#d98a4b','#b44137'];
+  return `<div class="zone-bar">${zones.map((z,i)=>z>0?`<i style="width:${(z/total*100).toFixed(1)}%;background:${colors[i]}"></i>`:'').join('')}</div>
+    <div class="zone-legend">${zones.map((z,i)=>z>0?`<span>Z${i+1} ${Math.round(z)}分</span>`:'').join('')}</div>`;
 }
 function normalizeStartTime(v){
   if(!v) return '';
@@ -1169,22 +1226,32 @@ function clearRunningForm(){
  $('memoRunning').value='';updateRunComputed();
 }
 $('saveGroup').addEventListener('click',()=>{
- const rec={...base('グループレッスン',$('groupExercise').value,'memoGroup'),duration:Number($('groupDuration').value),calories:val('groupCalories'),avgHr:val('groupAvgHr'),maxHr:val('groupMaxHr'),rpe:val('groupRpe')};
+ const rec={...base('グループレッスン',$('groupExercise').value,'memoGroup'),
+   startTime:$('groupStartTime').value||'',
+   duration:val('groupDuration'),calories:val('groupCalories'),avgHr:val('groupAvgHr'),maxHr:val('groupMaxHr'),
+   trainingEffect:$('groupTrainingEffect').value.trim(),rpe:val('groupRpe')};
+ Object.entries(GROUP_DETAIL_MAP).forEach(([id,key])=>{rec[key]=val(id)});
  records.push(rec);persist();sendToGas({action:'append',record:rec});
- $('groupCalories').value='';$('groupAvgHr').value='';$('groupMaxHr').value='';resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value='';
+ clearGroupForm();
  showToast('保存しました：'+rec.exercise,rec.date);
 });
+function clearGroupForm(){
+ ['groupStartTime','groupDuration','groupCalories','groupAvgHr','groupMaxHr','groupTrainingEffect',...Object.keys(GROUP_DETAIL_MAP)].forEach(id=>$(id).value='');
+ resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value='';
+}
 
 $('clearStrength').addEventListener('click',()=>{$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');resetRpe('rpeButtons','rpe');$('strengthRows').innerHTML='';addStrengthRow();$('memoStrength').value='';updatePrevious()});
 $('clearRunning').addEventListener('click',clearRunningForm);
-$('clearGroup').addEventListener('click',()=>{$('groupExercise').selectedIndex=0;$('groupDuration').value='45';['groupCalories','groupAvgHr','groupMaxHr'].forEach(id=>$(id).value='');resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value=''});
+$('clearGroup').addEventListener('click',()=>{$('groupExercise').selectedIndex=0;clearGroupForm()});
 
 // --- 履歴描画（共通カレンダー＋カテゴリ別セットグルーピング） ---
 let editingRecordId=null;
 
 function buildEditFormHtml(r){
-  const exField=r.category==='ランニング'
-    ? `<select id="ed_ex_${esc(r.id)}">${['屋外ラン','トレッドミル'].concat(['屋外ラン','トレッドミル'].includes(r.exercise)?[]:[r.exercise||'']).map(x=>`<option ${x===r.exercise?'selected':''}>${esc(x)}</option>`).join('')}</select>`
+  const exOptions=r.category==='ランニング'?['屋外ラン','トレッドミル']
+    :r.category==='グループレッスン'?['Group Fight','UBOUND']:null;
+  const exField=exOptions
+    ? `<select id="ed_ex_${esc(r.id)}">${exOptions.concat(exOptions.includes(r.exercise)?[]:[r.exercise||'']).map(x=>`<option ${x===r.exercise?'selected':''}>${esc(x)}</option>`).join('')}</select>`
     : `<input type="text" id="ed_ex_${esc(r.id)}" value="${esc(r.exercise||'')}">`;
   let fieldsHtml=`<div class="grid">
     <div><label style="margin-top:0">日付</label><input type="date" id="ed_date_${esc(r.id)}" value="${esc(r.date||'')}"></div>
@@ -1229,14 +1296,23 @@ function buildEditFormHtml(r){
     </details>
     <p class="hint">ペースと心拍効率は保存時に自動計算されます。</p>`;
   }else{
+    const edNum=(label,key,step)=>`<div><label>${label}</label><input type="number" min="0" step="${step}" inputmode="decimal" id="ed_${key}_${esc(r.id)}" value="${r[key]??''}"></div>`;
     fieldsHtml+=`<div class="grid">
-      <div><label>時間 (分)</label><input type="number" min="0" step="1" id="ed_dur_${esc(r.id)}" value="${r.duration??''}"></div>
-      <div><label>消費カロリー (kcal)</label><input type="number" min="0" step="1" id="ed_cal_${esc(r.id)}" value="${r.calories??''}"></div>
+      <div><label>開始時刻</label><input type="time" id="ed_startTime_${esc(r.id)}" value="${esc(r.startTime||'')}"></div>
+      ${edNum('時間 (分)','duration','0.1')}
     </div>
-    <div class="grid">
-      <div><label>平均心拍</label><input type="number" min="0" step="1" id="ed_ahr_${esc(r.id)}" value="${r.avgHr??''}"></div>
-      <div><label>最大心拍</label><input type="number" min="0" step="1" id="ed_mhr_${esc(r.id)}" value="${r.maxHr??''}"></div>
+    <div class="grid3">
+      ${edNum('平均心拍','avgHr','1')}
+      ${edNum('最大心拍','maxHr','1')}
+      ${edNum('カロリー','calories','1')}
     </div>
+    <details class="run-details">
+      <summary>詳細項目（Garminレッスン項目）</summary>
+      <div class="grid3">${edNum('ゾーン1 (分)','zone1','0.1')}${edNum('ゾーン2 (分)','zone2','0.1')}${edNum('ゾーン3 (分)','zone3','0.1')}</div>
+      <div class="grid">${edNum('ゾーン4 (分)','zone4','0.1')}${edNum('ゾーン5 (分)','zone5','0.1')}</div>
+      <div class="grid3">${edNum('中強度 (分)','moderateMin','1')}${edNum('高強度 (分)','vigorousMin','1')}${edNum('歩数','steps','1')}</div>
+      <div><label>トレーニング効果</label><input type="text" id="ed_trainingEffect_${esc(r.id)}" value="${esc(r.trainingEffect||'')}"></div>
+    </details>
     <div><label>RPE (1〜10)</label><input type="number" min="1" max="10" step="1" id="ed_rpe_${esc(r.id)}" value="${r.rpe??''}"></div>`;
   }
 
@@ -1283,7 +1359,16 @@ function formatRecordCard(r,showCategoryBadge=true){
       ${zoneHtml}${legacy}
       ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }else{
-    bodyHtml=`<div style="font-size:13px;margin:4px 0">${r.duration??'-'}分　${r.calories??'-'} kcal　心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'} bpm</div>`;
+    const z45=(Number(r.zone4)||0)+(Number(r.zone5)||0);
+    const detailItems=[
+      z45>0?`ゾーン4+5 ${Math.round(z45)}分`:'',
+      r.moderateMin!=null||r.vigorousMin!=null?`中強度 ${r.moderateMin??'-'}分 / 高強度 ${r.vigorousMin??'-'}分`:'',
+      r.steps!=null?`歩数 ${Number(r.steps).toLocaleString()}`:'',
+      r.trainingEffect?`効果 ${esc(r.trainingEffect)}`:''
+    ].filter(Boolean);
+    bodyHtml=`<div style="font-size:13px;margin:4px 0">${r.startTime?esc(r.startTime)+'　':''}${r.duration!=null?Math.round(r.duration*10)/10:'-'}分　${r.calories??'-'} kcal　心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'} bpm</div>
+      ${zoneBarHtml(r)}
+      ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }
   const catLabel=showCategoryBadge?` <span class="muted">(${esc(r.category)})</span>`:'';
   const meta=[r.rpe!=null?`RPE ${r.rpe}`:'',esc(r.memo)].filter(Boolean).join('　');
@@ -1403,10 +1488,11 @@ function bindDeleteButtons(scopeEl){
             updated.trainingEffect=$(`ed_trainingEffect_${rec.id}`)?.value.trim()||'';
             updated.warmup=null;updated.runDuration=null;updated.cooldown=null;
           }else{
-            updated.duration=numOrNull($(`ed_dur_${rec.id}`)?.value);
-            updated.calories=numOrNull($(`ed_cal_${rec.id}`)?.value);
-            updated.avgHr=numOrNull($(`ed_ahr_${rec.id}`)?.value);
-            updated.maxHr=numOrNull($(`ed_mhr_${rec.id}`)?.value);
+            updated.startTime=$(`ed_startTime_${rec.id}`)?.value||'';
+            ['duration','avgHr','maxHr','calories','zone1','zone2','zone3','zone4','zone5','moderateMin','vigorousMin','steps'].forEach(k=>{
+              updated[k]=numOrNull($(`ed_${k}_${rec.id}`)?.value);
+            });
+            updated.trainingEffect=$(`ed_trainingEffect_${rec.id}`)?.value.trim()||'';
             updated.rpe=numOrNull($(`ed_rpe_${rec.id}`)?.value);
           }
 
@@ -2031,12 +2117,18 @@ function renderGroupAnalysis(){
   const hrRecent=avg(recent3,r=>r.avgHr),hrPast=avg(past,r=>r.avgHr);
   const maxHrRecent=avg(recent3,r=>r.maxHr),maxHrPast=avg(past,r=>r.maxHr);
   const rpeRecent=avg(recent3,r=>r.rpe),rpePast=avg(past,r=>r.rpe);
+  const z45Of=r=>{const z=(Number(r.zone4)||0)+(Number(r.zone5)||0);return z>0?z:null};
+  const z45Recent=avg(recent3,z45Of),z45Past=avg(past,z45Of);
+  const z45RatioOf=r=>{const z=z45Of(r);const tot=[r.zone1,r.zone2,r.zone3,r.zone4,r.zone5].reduce((a,v)=>a+(Number(v)||0),0);return (z!=null&&tot>0)?z/tot*100:null};
+  const z45RatioRecent=avg(recent3,z45RatioOf),z45RatioPast=avg(past,z45RatioOf);
 
   $('groupKpi').innerHTML=`
     <div class="kpi"><div class="kpi-label">直近3回 平均カロリー</div><div class="kpi-val">${calRecent?Math.round(calRecent):'-'}<span style="font-size:12px"> kcal</span></div>${diffBadge(calRecent,calPast,'kcal',0,false,'過去平均比')}</div>
     <div class="kpi"><div class="kpi-label">直近3回 平均心拍数</div><div class="kpi-val">${hrRecent?Math.round(hrRecent):'-'}<span style="font-size:12px"> bpm</span></div>${diffBadge(hrRecent,hrPast,'bpm',0,false,'過去平均比')}</div>
     <div class="kpi"><div class="kpi-label">直近3回 最大心拍数</div><div class="kpi-val">${maxHrRecent?Math.round(maxHrRecent):'-'}<span style="font-size:12px"> bpm</span></div>${diffBadge(maxHrRecent,maxHrPast,'bpm',0,false,'過去平均比')}</div>
     <div class="kpi"><div class="kpi-label">直近3回 平均RPE</div><div class="kpi-val">${rpeRecent?Math.round(rpeRecent):'-'}</div>${diffBadge(rpeRecent,rpePast,'',1,false,'過去平均比')}</div>
+    <div class="kpi"><div class="kpi-label">直近3回 ゾーン4+5時間</div><div class="kpi-val">${z45Recent?Math.round(z45Recent):'-'}<span style="font-size:12px"> 分</span></div>${diffBadge(z45Recent,z45Past,'分',0,false,'過去平均比')}</div>
+    <div class="kpi"><div class="kpi-label">直近3回 ゾーン4+5割合</div><div class="kpi-val">${z45RatioRecent?Math.round(z45RatioRecent):'-'}<span style="font-size:12px"> %</span></div>${diffBadge(z45RatioRecent,z45RatioPast,'%',0,false,'過去平均比')}</div>
   `;
 
   const recent16=list.slice(-16).map(r=>{
@@ -2045,22 +2137,24 @@ function renderGroupAnalysis(){
       label:d.slice(5).replace('-','/'),
       avgHr:Number(r.avgHr)||0,
       maxHr:Number(r.maxHr)||0,
-      cal:Number(r.calories)||0
+      cal:Number(r.calories)||0,
+      zone45:(Number(r.zone4)||0)+(Number(r.zone5)||0)
     };
   });
 
   drawDualHrChart('chartGroupHr',recent16);
   drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#9e7b3e',unit:'kcal',digits:0});
+  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#b44137',unit:'分',digits:0,floorZero:true});
 
   const buckets=[
-    {label:'GroupFight 30分',ex:'GroupFight',dur:30},
-    {label:'GroupFight 45分',ex:'GroupFight',dur:45},
-    {label:'UBOND 30分',ex:'UBOND',dur:30},
-    {label:'UBOND 45分',ex:'UBOND',dur:45}
+    {label:'Group Fight 30分クラス',ex:'Group Fight',short:true},
+    {label:'Group Fight 45分クラス',ex:'Group Fight',short:false},
+    {label:'UBOUND 30分クラス',ex:'UBOUND',short:true},
+    {label:'UBOUND 45分クラス',ex:'UBOUND',short:false}
   ].filter(b=>filter==='ALL' || b.ex===filter);
 
   const rows=buckets.map(b=>{
-    const sub=gRecs.filter(r=>r.exercise===b.ex && Number(r.duration)===b.dur);
+    const sub=gRecs.filter(r=>r.exercise===b.ex && Number(r.duration)>0 && (b.short?Number(r.duration)<37.5:Number(r.duration)>=37.5));
     if(!sub.length) return '';
     const r3=sub.slice(-3);
     const old=sub.slice(0,-3);
@@ -2106,7 +2200,7 @@ $('csv').addEventListener('click',()=>{
   const head=[...labels,...GARMIN_CSV_COLS.map(c=>c[0])];
   const lines=[head.join(','),...records.map(r=>{
     const base=cols.map(k=>csvCell(k==='sets'?JSON.stringify(r.sets??(r.category==='筋トレ'?[{weight:r.weight??null,reps:r.reps??null}]:[])):r[k]));
-    const garmin=GARMIN_CSV_COLS.map(c=>csvCell(r.category==='ランニング'?r[c[1]]:''));
+    const garmin=GARMIN_CSV_COLS.map(c=>csvCell((r.category==='ランニング'||r.category==='グループレッスン')?r[c[1]]:''));
     return [...base,...garmin].join(',');
   })];
   download(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),`record-${dateSuffix()}.csv`);
@@ -2119,19 +2213,44 @@ $('csvImport').addEventListener('change',async e=>{
     const header=(rows[0]||[]).map(h=>String(h).trim());
     const hIdx=name=>header.indexOf(name);
     const isGarminSheet=hIdx('心拍効率(速度/心拍)')>=0 && hIdx('id')<0;
+    const isLessonSheet=!isGarminSheet && hIdx('高強度(分)')>=0 && hIdx('時間(分)')>=0 && hIdx('id')<0;
     const isExtended=hIdx('id')>=0 && hIdx('ゾーン1(分)')>=0;
     let data=[];
-    if(isGarminSheet || isExtended){
+    if(isLessonSheet){
+      const get=(x,name)=>{const i=hIdx(name);return i>=0?x[i]:''};
+      data=rows.slice(1).map(x=>{
+        const date=normalizeDateStr(get(x,'日付'));
+        const startTime=normalizeStartTime(get(x,'開始時刻'));
+        const exercise=normalizeLessonExercise(get(x,'種別'));
+        return {id:`garmin-lesson-${date}-${startTime?startTime.replace(':',''):'0000'}-${exercise}`,
+          date,startTime,category:'グループレッスン',exercise,
+          duration:num(get(x,'時間(分)')),avgHr:num(get(x,'平均心拍')),maxHr:num(get(x,'最大心拍')),
+          zone1:num(get(x,'ゾーン1(分)')),zone2:num(get(x,'ゾーン2(分)')),zone3:num(get(x,'ゾーン3(分)')),
+          zone4:num(get(x,'ゾーン4(分)')),zone5:num(get(x,'ゾーン5(分)')),
+          calories:num(get(x,'カロリー')),moderateMin:num(get(x,'中強度(分)')),vigorousMin:num(get(x,'高強度(分)')),
+          steps:num(get(x,'歩数')),trainingEffect:get(x,'トレーニング効果')||'',memo:get(x,'メモ')||'',rpe:null};
+      }).filter(r=>r.date);
+    }else if(isGarminSheet || isExtended){
       // ヘッダー名で列を解決する（Garminシート形式 / 本アプリ書き出し拡張形式）
       const get=(x,name)=>{const i=hIdx(name);return i>=0?x[i]:''};
       data=rows.slice(1).map(x=>{
         if(isExtended && get(x,'種別')!=='ランニング'){
           let sets=[];try{sets=JSON.parse(get(x,'セット内容(JSON)')||'[]')}catch(err){}
-          return {id:get(x,'id')||String(Date.now())+Math.random(),date:get(x,'日付'),category:get(x,'種別'),exercise:get(x,'種目'),sets,
+          const rec={id:get(x,'id')||String(Date.now())+Math.random(),date:get(x,'日付'),category:get(x,'種別'),exercise:get(x,'種目'),sets,
             weight:num(get(x,'重量kg')),reps:num(get(x,'回数')),duration:num(get(x,'時間分')),distance:num(get(x,'距離km')),
             speed:num(get(x,'速度kmh')),incline:num(get(x,'傾斜%')),avgHr:num(get(x,'平均心拍数')),maxHr:num(get(x,'最大心拍数')),
             calories:num(get(x,'消費カロリーkcal')),warmup:num(get(x,'ウォーミングアップ分')),runDuration:num(get(x,'ラン分')),
             cooldown:num(get(x,'クールダウン分')),rpe:num(get(x,'RPE')),memo:get(x,'メモ')||''};
+          if(rec.category==='グループレッスン'){
+            rec.startTime=normalizeStartTime(get(x,'開始時刻'));
+            rec.exercise=normalizeLessonExercise(rec.exercise);
+            ['zone1','zone2','zone3','zone4','zone5','moderateMin','vigorousMin','steps'].forEach(k=>{
+              const label=GARMIN_CSV_COLS.find(c=>c[1]===k)[0];
+              rec[k]=num(get(x,label));
+            });
+            rec.trainingEffect=get(x,'トレーニング効果')||'';
+          }
+          return rec;
         }
         const date=normalizeDateStr(get(x,'日付'));
         const startTime=normalizeStartTime(get(x,'開始時刻'));
@@ -2163,7 +2282,7 @@ $('csvImport').addEventListener('change',async e=>{
     // Garmin形式は同一idの重複取り込みを避ける
     const existingIds=new Set(records.map(r=>r.id));
     const seenIds=new Set(existingIds);
-    const fresh=(isGarminSheet||isExtended)?data.filter(r=>{if(seenIds.has(r.id))return false;seenIds.add(r.id);return true}):data;
+    const fresh=(isGarminSheet||isLessonSheet||isExtended)?data.filter(r=>{if(seenIds.has(r.id))return false;seenIds.add(r.id);return true}):data;
     if(!fresh.length){alert('追加できる新規記録がありませんでした（重複を除く）');e.target.value='';return}
     if(confirm(`${fresh.length}件を追加しますか？`)){
       records.push(...fresh);records=normalizeRecords(records);persist();alert('読み込みました');
