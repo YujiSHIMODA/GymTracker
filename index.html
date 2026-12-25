@@ -29,7 +29,7 @@ body{margin:0;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);
 header{padding:22px 4px 12px}
 h1{font-size:23px;margin:0;letter-spacing:.03em;color:var(--navy);font-weight:800}
 nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:10px 0 14px}
-.tab{border:1px solid var(--border);border-radius:11px;padding:10px 1px;background:var(--surface-muted);color:#3a4252;font-weight:700;font-size:10.5px;transition:all .15s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab{border:1px solid var(--border);border-radius:11px;padding:10px 2px;background:var(--surface-muted);color:#3a4252;font-weight:700;font-size:11px;transition:all .15s ease;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab.active{background:var(--navy);border-color:var(--navy);color:#f9f6f0;box-shadow:0 3px 10px rgba(18,27,46,.18)}
 .card{background:var(--surface);border:1px solid rgba(220,215,205,.7);border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 4px 16px rgba(18,27,46,.05)}
 label{display:block;font-size:13px;font-weight:700;color:#3d4656;margin:12px 0 6px}
@@ -206,16 +206,6 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
 .comp-table th:first-child,.comp-table td:first-child{text-align:left;font-weight:700;color:var(--navy)}
 .comp-table th{color:var(--ink-sub);font-size:11px}
 
-
-
-/* Heart Rate Zone Bar */
-.hz-bar{display:flex;width:100%;height:10px;border-radius:999px;overflow:hidden;background:var(--surface-muted);margin:6px 0 4px}
-.hz-seg{height:100%}
-.hz-z1{background:#94a3b8}.hz-z2{background:#38bdf8}.hz-z3{background:#22c55e}.hz-z4{background:#f59e0b}.hz-z5{background:#ef4444}
-.hz-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:var(--ink-sub);margin-top:2px}
-.hz-legend span{display:inline-flex;align-items:center;gap:3px}
-.hz-dot{display:inline-block;width:7px;height:7px;border-radius:50%}
-.tsv-box{background:var(--gold-soft);border:1px dashed var(--gold-border);border-radius:12px;padding:12px;margin-top:12px}
 @media(min-width:600px){body{padding-inline:22px}.tab{font-size:12px;padding:11px 4px}.subtab,.hsubtab{font-size:12px}}
 </style>
 </head>
@@ -264,65 +254,12 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
 </section>
 
 <section id="running" class="hidden"><div class="card">
-  <div class="grid3">
-    <div><label for="runStartTime">開始時刻</label><input id="runStartTime" type="text" placeholder="19:54"></div>
-    <div><label for="runType">種別</label><input id="runType" type="text" value="屋外ラン" placeholder="屋外ラン"></div>
-    <div><label for="distance">距離 (km)</label><input id="distance" type="number" min="0" step="0.01" inputmode="decimal" placeholder="5.8"></div>
-  </div>
-  <div class="grid3">
-    <div><label for="runDuration">時間 (分)</label><input id="runDuration" type="number" min="0" step="0.1" inputmode="decimal" placeholder="40.1"></div>
-    <div><label for="movingTime">移動時間 (分)</label><input id="movingTime" type="number" min="0" step="0.1" inputmode="decimal" placeholder="39"></div>
-    <div><label for="pace">ペース (分/km)</label><input id="pace" type="number" min="0" step="0.01" inputmode="decimal" placeholder="6.91"></div>
-  </div>
-  <div class="grid3">
-    <div><label for="hrEfficiency">心拍効率</label><input id="hrEfficiency" type="number" step="0.001" inputmode="decimal" placeholder="1.096"></div>
-    <div><label for="avgHr">平均心拍 (bpm)</label><input id="avgHr" type="number" min="0" step="1" inputmode="numeric" placeholder="132"></div>
-    <div><label for="maxHr">最大心拍 (bpm)</label><input id="maxHr" type="number" min="0" step="1" inputmode="numeric" placeholder="149"></div>
-  </div>
-
-  <span class="field-title">心拍ゾーン滞在時間 (分・小数可)</span>
-  <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px">
-    <div><label for="z1" style="margin-top:2px;font-size:11px;text-align:center">Z1</label><input id="z1" type="number" step="0.1" inputmode="decimal" placeholder="2.2" style="padding:9px 4px;text-align:center"></div>
-    <div><label for="z2" style="margin-top:2px;font-size:11px;text-align:center">Z2</label><input id="z2" type="number" step="0.1" inputmode="decimal" placeholder="17.2" style="padding:9px 4px;text-align:center"></div>
-    <div><label for="z3" style="margin-top:2px;font-size:11px;text-align:center">Z3</label><input id="z3" type="number" step="0.1" inputmode="decimal" placeholder="20.3" style="padding:9px 4px;text-align:center"></div>
-    <div><label for="z4" style="margin-top:2px;font-size:11px;text-align:center">Z4</label><input id="z4" type="number" step="0.1" inputmode="decimal" placeholder="0" style="padding:9px 4px;text-align:center"></div>
-    <div><label for="z5" style="margin-top:2px;font-size:11px;text-align:center">Z5</label><input id="z5" type="number" step="0.1" inputmode="decimal" placeholder="0" style="padding:9px 4px;text-align:center"></div>
-  </div>
-
-  <div class="grid3">
-    <div><label for="calories">カロリー (kcal)</label><input id="calories" type="number" min="0" step="1" inputmode="numeric" placeholder="308"></div>
-    <div><label for="avgCadence">平均ケイデンス</label><input id="avgCadence" type="number" min="0" step="1" inputmode="numeric" placeholder="170"></div>
-    <div><label for="maxCadence">最大ケイデンス</label><input id="maxCadence" type="number" min="0" step="1" inputmode="numeric" placeholder="200"></div>
-  </div>
-  <div class="grid3">
-    <div><label for="avgStride">平均ストライド(m)</label><input id="avgStride" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0.85"></div>
-    <div><label for="avgPower">平均パワー(W)</label><input id="avgPower" type="number" min="0" step="1" inputmode="numeric" placeholder="227"></div>
-    <div><label for="verticalOscillation">上下動 (cm)</label><input id="verticalOscillation" type="number" min="0" step="0.1" inputmode="decimal" placeholder="7.9"></div>
-  </div>
-  <div class="grid3">
-    <div><label for="groundContactTime">接地時間 (ms)</label><input id="groundContactTime" type="number" min="0" step="1" inputmode="numeric" placeholder="264"></div>
-    <div><label for="verticalRatio">上下動比 (%)</label><input id="verticalRatio" type="number" min="0" step="0.1" inputmode="decimal" placeholder="9.4"></div>
-    <div><label for="steps">歩数</label><input id="steps" type="number" min="0" step="1" inputmode="numeric" placeholder="6826"></div>
-  </div>
-  <div class="grid3">
-    <div><label for="trainingEffect">トレーニング効果</label><input id="trainingEffect" type="text" placeholder="AEROBIC_BASE"></div>
-    <div><label for="moderateMinutes">中強度 (分)</label><input id="moderateMinutes" type="number" min="0" step="1" inputmode="numeric" placeholder="20"></div>
-    <div><label for="vigorousMinutes">高強度 (分)</label><input id="vigorousMinutes" type="number" min="0" step="1" inputmode="numeric" placeholder="19"></div>
-  </div>
-  <div class="grid">
-    <div><label for="incline">傾斜率</label><input id="incline" type="text" placeholder="1%"></div>
-    <div><label for="speed">時速</label><input id="speed" type="text" placeholder="8km"></div>
-  </div>
+  <div class="grid3"><div><label for="warmup">ウォーム (分)</label><input id="warmup" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="runDuration">ラン (分)</label><input id="runDuration" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="cooldown">クールダウン (分)</label><input id="cooldown" type="number" min="0" step="1" inputmode="numeric"></div></div>
+  <div class="grid3"><div><label for="distance">距離 (km)</label><input id="distance" type="number" min="0" step="0.01" inputmode="decimal"></div><div><label for="speed">速度 (km/h)</label><input id="speed" type="number" min="0" step="0.1" inputmode="decimal"></div><div><label for="incline">傾斜 (%)</label><input id="incline" type="number" step="0.1" inputmode="decimal"></div></div>
+  <div class="grid"><div><label for="avgHr">平均心拍数 (bpm)</label><input id="avgHr" type="number" min="0" step="1" inputmode="numeric"></div><div><label for="maxHr">最大心拍数 (bpm)</label><input id="maxHr" type="number" min="0" step="1" inputmode="numeric"></div></div>
+  <label for="calories">消費カロリー (kcal)</label><input id="calories" type="number" min="0" step="1" inputmode="numeric">
   <label for="memoRunning">メモ</label><textarea id="memoRunning" placeholder="ペース感、体調、気づきなど"></textarea>
   <div class="actions"><button id="saveRunning">この記録を保存</button><button class="secondary" id="clearRunning">入力クリア</button></div>
-
-  <div class="tsv-box">
-    <strong style="color:var(--navy);font-size:13px">シート行（30列・タブ区切り）をそのまま貼付して登録</strong>
-    <textarea id="runTsvInput" style="font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;min-height:60px;margin-top:6px" placeholder="2026-12-21&#9;19:54&#9;屋外ラン&#9;5.8&#9;40.1&#9;39&#9;6.91&#9;1.096&#9;132&#9;149&#9;2.2&#9;17.2&#9;20.3&#9;0&#9;0&#9;308&#9;170&#9;200&#9;0.85&#9;227&#9;7.9&#9;264&#9;9.4&#9;AEROBIC_BASE&#9;20&#9;19&#9;6826&#9;&#9;1%&#9;8km"></textarea>
-    <div class="compact-actions">
-      <button type="button" id="runTsvImportBtn" class="compact-btn">TSV行をラン履歴に取り込む</button>
-    </div>
-  </div>
 </div></section>
 
 <section id="group" class="hidden"><div class="card">
@@ -414,13 +351,6 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
         <span class="chart-sub">直近16回</span>
       </div>
       <div id="chartRunDist" class="svg-wrap"></div>
-    </div>
-    <div class="chart-box">
-      <div class="chart-title">
-        <span>累計 心拍ゾーン滞在時間</span>
-        <span class="chart-sub">Z1〜Z5 合計（分）</span>
-      </div>
-      <div id="runTotalZones"></div>
     </div>
   </div>
 
@@ -692,7 +622,7 @@ $('saveGasSettings').addEventListener('click',async()=>{
   const token=$('gasToken').value.trim();
   localStorage.setItem(GAS_URL_KEY,url);
   localStorage.setItem(GAS_TOKEN_KEY,token);
-initGasStatus();
+  initGasStatus();
   if(url && token){
     await pullFromGas(true);
     alert('GASのURLと合言葉を保存し、シートと同期しました');
@@ -939,114 +869,9 @@ $('saveStrength').addEventListener('click',()=>{
  }
  $('strengthRows').innerHTML='';addStrengthRow();resetRpe('rpeButtons','rpe');$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');$('memoStrength').value='';
 });
-const RUN_FIELD_IDS=['runStartTime','runType','distance','runDuration','movingTime','pace','hrEfficiency','avgHr','maxHr','z1','z2','z3','z4','z5','calories','avgCadence','maxCadence','avgStride','avgPower','verticalOscillation','groundContactTime','verticalRatio','trainingEffect','moderateMinutes','vigorousMinutes','steps','incline','speed'];
-function strVal(id){const el=$(id);return el?String(el.value||'').trim():''}
-function parseRunTsvLine(line){
-  const c=line.split('	').map(s=>s.trim());
-  if(c.length<4) return null;
-  const toN=i=>c[i]===''||c[i]===undefined||isNaN(Number(c[i]))?null:Number(c[i]);
-  return {
-    id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),
-    date:normalizeDateStr(c[0]||today()),
-    category:'ランニング',
-    startTime:c[1]||'',
-    exercise:c[2]||'屋外ラン',
-    distance:toN(3),
-    duration:toN(4),
-    runDuration:toN(4),
-    movingTime:toN(5),
-    pace:toN(6),
-    hrEfficiency:toN(7),
-    avgHr:toN(8),
-    maxHr:toN(9),
-    hrZones:{z1:toN(10)??0,z2:toN(11)??0,z3:toN(12)??0,z4:toN(13)??0,z5:toN(14)??0},
-    calories:toN(15),
-    avgCadence:toN(16),
-    maxCadence:toN(17),
-    avgStride:toN(18),
-    avgPower:toN(19),
-    verticalOscillation:toN(20),
-    groundContactTime:toN(21),
-    verticalRatio:toN(22),
-    trainingEffect:c[23]||'',
-    moderateMinutes:toN(24),
-    vigorousMinutes:toN(25),
-    steps:toN(26),
-    memo:c[27]||'',
-    incline:c[28]||'',
-    speed:c[29]||'',
-    rpe:null
-  };
-}
-function renderZoneBarHtml(zones){
-  const z={
-    z1:Number(zones?.z1)||0,
-    z2:Number(zones?.z2)||0,
-    z3:Number(zones?.z3)||0,
-    z4:Number(zones?.z4)||0,
-    z5:Number(zones?.z5)||0
-  };
-  const total=z.z1+z.z2+z.z3+z.z4+z.z5;
-  if(!total) return '';
-  const segs=['z1','z2','z3','z4','z5'].map(k=>{
-    const pct=(z[k]/total)*100;
-    return pct>0?`<div class="hz-seg hz-${k}" style="width:${pct.toFixed(1)}%"></div>`:'';
-  }).join('');
-  const fmt=v=>Number.isInteger(v)?String(v):v.toFixed(1).replace(/\.0$/,'');
-  const labels=[['z1','Z1'],['z2','Z2'],['z3','Z3'],['z4','Z4'],['z5','Z5']]
-    .map(([k,n])=>`<span><i class="hz-dot hz-${k}"></i>${n} <b>${fmt(z[k])}分</b></span>`).join('');
-  return `<div class="hz-bar">${segs}</div><div class="hz-legend">${labels}</div>`;
-}
-
 $('saveRunning').addEventListener('click',()=>{
- const dur=val('runDuration');
- const rec={
-   ...base('ランニング',strVal('runType')||'屋外ラン','memoRunning'),
-   startTime:strVal('runStartTime'),
-   distance:val('distance'),
-   duration:dur,
-   runDuration:dur,
-   movingTime:val('movingTime'),
-   pace:val('pace'),
-   hrEfficiency:val('hrEfficiency'),
-   avgHr:val('avgHr'),
-   maxHr:val('maxHr'),
-   hrZones:{z1:val('z1')??0,z2:val('z2')??0,z3:val('z3')??0,z4:val('z4')??0,z5:val('z5')??0},
-   calories:val('calories'),
-   avgCadence:val('avgCadence'),
-   maxCadence:val('maxCadence'),
-   avgStride:val('avgStride'),
-   avgPower:val('avgPower'),
-   verticalOscillation:val('verticalOscillation'),
-   groundContactTime:val('groundContactTime'),
-   verticalRatio:val('verticalRatio'),
-   trainingEffect:strVal('trainingEffect'),
-   moderateMinutes:val('moderateMinutes'),
-   vigorousMinutes:val('vigorousMinutes'),
-   steps:val('steps'),
-   incline:strVal('incline'),
-   speed:strVal('speed'),
-   rpe:null
- };
+ const rec={...base('ランニング','','memoRunning'),warmup:val('warmup'),runDuration:val('runDuration'),cooldown:val('cooldown'),distance:val('distance'),speed:val('speed'),incline:val('incline'),avgHr:val('avgHr'),maxHr:val('maxHr'),calories:val('calories'),duration:[val('warmup'),val('runDuration'),val('cooldown')].reduce((a,b)=>a+(b||0),0),rpe:null};
  records.push(rec);persist();sendToGas({action:'append',record:rec});
- RUN_FIELD_IDS.forEach(id=>{if($(id)) $(id).value=id==='runType'?'屋外ラン':''});$('memoRunning').value='';
-});
-$('runTsvImportBtn').addEventListener('click',()=>{
-  const raw=$('runTsvInput').value.trim();
-  if(!raw){alert('TSV行を貼り付けてください');return}
-  const lines=raw.split(/?
-/).map(l=>l.trim()).filter(Boolean);
-  let added=0;
-  lines.forEach(line=>{
-    if(line.startsWith('日付	')) return;
-    const rec=parseRunTsvLine(line);
-    if(rec){ records.push(rec); sendToGas({action:'append',record:rec}); added++; }
-  });
-  if(!added){alert('取り込める行がありませんでした');return}
-  $('runTsvInput').value='';
-  persist();
-  alert(`${added}件をラン履歴に取り込みました`);
-});
  ['warmup','runDuration','cooldown','distance','speed','incline','avgHr','maxHr','calories'].forEach(id=>$(id).value='');$('memoRunning').value='';
 });
 $('saveGroup').addEventListener('click',()=>{
@@ -1056,7 +881,7 @@ $('saveGroup').addEventListener('click',()=>{
 });
 
 $('clearStrength').addEventListener('click',()=>{$('exercise').value='';$('exercisePreset').value='';$('customExerciseField').classList.add('hidden');resetRpe('rpeButtons','rpe');$('strengthRows').innerHTML='';addStrengthRow();$('memoStrength').value='';updatePrevious()});
-$('clearRunning').addEventListener('click',()=>{RUN_FIELD_IDS.forEach(id=>{if($(id)) $(id).value=id==='runType'?'屋外ラン':''});$('memoRunning').value=''});
+$('clearRunning').addEventListener('click',()=>{['warmup','runDuration','cooldown','distance','speed','incline','avgHr','maxHr','calories'].forEach(id=>$(id).value='');$('memoRunning').value=''});
 $('clearGroup').addEventListener('click',()=>{$('groupExercise').selectedIndex=0;$('groupDuration').value='45';['groupCalories','groupAvgHr','groupMaxHr'].forEach(id=>$(id).value='');resetRpe('groupRpeButtons','groupRpe');$('memoGroup').value=''});
 
 // --- 履歴描画（共通カレンダー＋カテゴリ別セットグルーピング） ---
@@ -1123,12 +948,8 @@ function formatRecordCard(r,showCategoryBadge=true){
     const chips=sets.map((s,i)=>`<span class="set-chip"><b>S${i+1}</b>${s.weight??'-'}kg × ${s.reps??'-'}回</span>`).join('');
     bodyHtml=`<div class="set-chips">${chips}</div>`;
   }else if(r.category==='ランニング'){
-    const hasGarmin=r.hrEfficiency!=null || r.avgCadence!=null || r.avgPower!=null || (r.hrZones && (r.hrZones.z1||r.hrZones.z2||r.hrZones.z3||r.hrZones.z4||r.hrZones.z5));
-    const headLine=`${r.startTime?esc(r.startTime)+'　':''}${r.distance!=null?r.distance+'km':'-'} / ${r.runDuration??r.duration??'-'}分${r.movingTime!=null?'（移動'+r.movingTime+'分）':''}${r.pace!=null?'　ペース '+r.pace:''}　${r.calories!=null?r.calories+'kcal':'-'}`;
-    const subLine=`心拍 ${r.avgHr??'-'}/${r.maxHr??'-'} bpm${r.hrEfficiency!=null?'　心拍効率 '+r.hrEfficiency:''}${r.trainingEffect?'　'+esc(r.trainingEffect):''}${r.incline?'　'+esc(r.incline):''}${r.speed?'　'+esc(r.speed):''}`;
-    const dynLine=hasGarmin?`<div class="muted" style="margin-top:2px">ケイデンス ${r.avgCadence??'-'}/${r.maxCadence??'-'}　ストライド ${r.avgStride??'-'}m　パワー ${r.avgPower??'-'}W　上下動 ${r.verticalOscillation??'-'}cm　接地 ${r.groundContactTime??'-'}ms　上下動比 ${r.verticalRatio??'-'}%　歩数 ${r.steps??'-'}</div>`:'';
-    bodyHtml=`<div style="font-size:13px;margin:4px 0">${headLine}</div>
-      <div class="muted">${subLine}</div>${dynLine}${renderZoneBarHtml(r.hrZones)}`;
+    bodyHtml=`<div style="font-size:13px;margin:4px 0">WU ${r.warmup??0}分 / ラン ${r.runDuration??r.duration??0}分 / CD ${r.cooldown??0}分　${r.distance??'-'}km　${r.speed??'-'}km/h　傾斜 ${r.incline??'-'}%</div>
+      <div class="muted">心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'} bpm　${r.calories??'-'} kcal</div>`;
   }else{
     bodyHtml=`<div style="font-size:13px;margin:4px 0">${r.duration??'-'}分　${r.calories??'-'} kcal　心拍 ${r.avgHr??'-'} / ${r.maxHr??'-'} bpm</div>`;
   }
@@ -1795,16 +1616,6 @@ function renderRunningAnalysis(d30,d60){
     formatAxis:v=>String(Math.round(v))
   });
   drawLineChart('chartRunDist',recent16.filter(x=>x.dist>0).map(x=>({label:x.label,val:x.dist})),{color:'#121b2e',unit:'km',digits:1});
-
-  const totals={z1:0,z2:0,z3:0,z4:0,z5:0};
-  rRecs.forEach(r=>{
-    if(!r.hrZones) return;
-    ['z1','z2','z3','z4','z5'].forEach(k=>{ totals[k]+=Number(r.hrZones[k])||0; });
-  });
-  const zoneEl=$('runTotalZones');
-  if(zoneEl){
-    zoneEl.innerHTML=renderZoneBarHtml(totals)||'<p class="muted" style="margin:6px 0">心拍ゾーンデータがあるラン記録はまだありません。</p>';
-  }
 }
 
 function renderGroupAnalysis(){
@@ -1888,8 +1699,6 @@ $('csvImport').addEventListener('change',async e=>{const f=e.target.files[0];if(
 function num(x){return x===''||x==null?null:Number(x)}
 function parseCSV(s){let rows=[],row=[],v='',q=false;for(let i=0;i<s.length;i++){let c=s[i];if(q&&c==='"'&&s[i+1]==='"'){v+='"';i++}else if(c==='"'){q=!q}else if(c===','&&!q){row.push(v);v=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&s[i+1]==='\n')i++;row.push(v);rows.push(row);row=[];v=''}else v+=c}if(v.length||row.length){row.push(v);rows.push(row)}return rows}
 $('deleteAll').addEventListener('click',()=>{if(confirm('全記録を削除します。本当によろしいですか？')){records=[];persist()}});
-
-
 
 initGasStatus();
 switchTab('strength');
