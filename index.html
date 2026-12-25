@@ -239,7 +239,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <header>
   <div class="header-row">
     <div>
-      <h1>トレーニング記録v28</h1>
+      <h1>トレーニング記録v29</h1>
       <div id="todayPlan" class="today-plan"></div>
     </div>
     <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
@@ -1296,7 +1296,7 @@ function formatRecordCard(r,showCategoryBadge=true){
   if(r.category==='筋トレ'){
     const sets=Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];
     const chips=sets.map((s,i)=>`<span class="set-chip"><b>S${i+1}</b>${s.weight??'-'}kg × ${s.reps??'-'}回</span>`).join('');
-    bodyHtml=`<div><span class="part-badge">${esc(recordBodyPart(r))}</span></div><div class="set-chips">${chips}</div>`;
+    bodyHtml=`<div class="set-chips">${chips}</div>`;
   }else if(r.category==='ランニング'){
     const pace=getPaceMinPerKm(r);
     const eff=getHrEfficiency(r);
@@ -1344,7 +1344,7 @@ function formatRecordCard(r,showCategoryBadge=true){
       ${zoneBarHtml(r)}
       ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }
-  const catDisplay={'筋トレ':'筋トレ','ランニング':'ラン','グループレッスン':'レッスン'}[r.category]||r.category;
+  const catDisplay=r.category==='筋トレ'?recordBodyPart(r):({'ランニング':'ラン','グループレッスン':'レッスン'}[r.category]||r.category);
   const catLabel=showCategoryBadge?` <span class="muted">(${esc(catDisplay)})</span>`:'';
   const startLabel=r.startTime?` <span class="muted">${esc(r.startTime)}開始</span>`:'';
   const meta=[r.rpe!=null?`RPE ${r.rpe}`:'',esc(r.memo)].filter(Boolean).join('　');
