@@ -219,11 +219,12 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
 details.run-details{margin-top:12px;border:1px solid var(--border);border-radius:12px;padding:10px 12px;background:#fcfbf9}
 details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cursor:pointer}
 .run-computed{margin-top:12px;background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;padding:10px 12px;font-size:13px;color:#5c451e}
-.zone-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;margin:6px 0 4px;background:var(--surface-muted)}
+.zone-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;margin:6px 0 4px;background:var(--surface-muted)}
 .zone-bar i{display:block;height:100%}
 .zone-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--ink-sub)}
 .zone-legend span{display:inline-flex;align-items:center;gap:4px}
-.zone-dot{width:8px;height:8px;border-radius:2px;display:inline-block}
+.zone-dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+.part-badge{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--gold-border);color:#6e5324;font-size:11px;font-weight:700;vertical-align:2px;margin-left:6px}
 .hist-main{display:flex;gap:22px;margin:6px 0 2px}
 .hist-metric .hm-label{font-size:10.5px;color:var(--ink-sub);font-weight:700;letter-spacing:.04em}
 .hist-metric .hm-val{font-size:20px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;line-height:1.25}
@@ -238,7 +239,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <header>
   <div class="header-row">
     <div>
-      <h1>トレーニング記録v25</h1>
+      <h1>トレーニング記録v28</h1>
       <div id="todayPlan" class="today-plan"></div>
     </div>
     <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
@@ -248,25 +249,25 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   </div>
 </header>
 <nav>
-  <button class="tab active" data-tab="strength">筋トレ</button>
+  <button class="tab active" data-tab="history">履歴</button>
+  <button class="tab" data-tab="analysis">分析</button>
+  <button class="tab" data-tab="strength">筋トレ</button>
   <button class="tab" data-tab="running">ラン</button>
   <button class="tab" data-tab="group">レッスン</button>
-  <button class="tab" data-tab="analysis">分析</button>
-  <button class="tab" data-tab="history">履歴</button>
 </nav>
 
 <div id="dateField"><div class="card"><label for="date">日付</label><input id="date" type="date"><div id="dateWarn" class="date-warn hidden"><span id="dateWarnBadge" class="status-badge err">過去の日付</span><button type="button" id="dateBackToday" class="tiny-link-btn">今日に戻す</button></div></div></div>
 
-<section id="strength">
+<section id="strength" class="hidden">
 <div class="card">
   <label for="exercisePreset">種目を選択</label>
   <select id="exercisePreset"><option value="">部位から選択</option>
-    <optgroup label="胸"><option>ベンチプレス</option><option>インクラインチェストプレス</option><option>デクラインチェストプレス</option><option>ダンベルベンチプレス</option><option>チェストプレス</option></optgroup>
-    <optgroup label="背中"><option>ラットプルダウン</option><option>懸垂</option><option>ロウロウ</option><option>ロウイング</option><option>ベントオーバーロウ</option><option>シーテッドロウ</option></optgroup>
+    <optgroup label="胸"><option>ベンチプレス</option><option>インクラインチェストプレス</option><option>デクラインチェストプレス</option><option>ダンベルベンチプレス</option><option>チェストプレス</option><option>マシンチェストプレス</option></optgroup>
+    <optgroup label="背中"><option>ラットプルダウン</option><option>懸垂</option><option>ロウロウ</option><option>ロウイング</option><option>ベントオーバーロウ</option><option>シーテッドロウ</option><option>ビハインドネックラットプルダウン</option><option>ワイドラットプルダウン</option></optgroup>
     <optgroup label="脚"><option>バーベルスクワット</option><option>ボスウェイスクワット</option><option>ブルガリアンスクワット</option><option>ルーマニアンデッドリフト</option><option>レッグプレス</option></optgroup>
-    <optgroup label="肩"><option>サイドレイズ</option><option>リアレイズ</option><option>ミリタリープレス</option><option>ショルダープレス</option><option>ダンベルショルダープレス</option><option>スミスマシンショルダープレス</option></optgroup>
+    <optgroup label="肩"><option>サイドレイズ</option><option>リアレイズ</option><option>ミリタリープレス</option><option>ショルダープレス</option><option>ダンベルショルダープレス</option><option>スミスマシンショルダープレス</option><option>ビハインドネックプレス</option><option>フェイスプル</option><option>リアデルト</option></optgroup>
     <optgroup label="臀部"><option>ヒップスラスト</option><option>ヒップアブダクション（外転）</option><option>ヒップアブダクション（内転）</option></optgroup>
-    <optgroup label="体幹"><option>アブローラー</option><option>パロフプレス</option></optgroup>
+    <optgroup label="体幹"><option>アブローラー</option><option>パロフプレス</option><option>ハンギングレッグレイズ</option></optgroup>
   </select>
   <div class="sub-action-right">
     <button type="button" class="tiny-link-btn" id="showCustomExercise">＋ 新しい種目を入力</button>
@@ -416,8 +417,8 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     </div>
     <div class="chart-box">
       <div class="chart-title">
-        <span>部位別セット数バランス</span>
-        <span class="chart-sub">直近30日 vs 前30日</span>
+        <span>部位別バランス（セット・回数・ボリューム）</span>
+        <span class="chart-sub">直近30日・割合はセット数比（前30日比はセット数）</span>
       </div>
       <div id="bodyPartBars" class="bar-list"></div>
     </div>
@@ -512,7 +513,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   </div>
 </section>
 
-<section id="history" class="hidden">
+<section id="history">
   <div class="card" style="padding-bottom:12px">
     <div class="subtabs4">
       <button type="button" class="hsubtab active" data-hsub="common">共通</button>
@@ -602,13 +603,19 @@ const DEFAULT_GAS_TOKEN='';
 const RUN_NUM_FIELDS=['distance','duration','movingDuration','pace','hrEfficiency','avgHr','maxHr','zone1','zone2','zone3','zone4','zone5','calories','cadenceAvg','cadenceMax','stride','power','verticalOscillation','groundContactTime','verticalRatio','moderateMin','vigorousMin','steps','inclineRate','speedKmh'];
 
 const BODY_PART_MAP={
-  'ベンチプレス':'胸','インクラインチェストプレス':'胸','デクラインチェストプレス':'胸','ダンベルベンチプレス':'胸','チェストプレス':'胸',
-  'ラットプルダウン':'背中','懸垂':'背中','ロウロウ':'背中','ロウイング':'背中','ベントオーバーロウ':'背中','シーテッドロウ':'背中',
+  'ベンチプレス':'胸','インクラインチェストプレス':'胸','デクラインチェストプレス':'胸','ダンベルベンチプレス':'胸','チェストプレス':'胸','マシンチェストプレス':'胸',
+  'ラットプルダウン':'背中','懸垂':'背中','ロウロウ':'背中','ロウイング':'背中','ベントオーバーロウ':'背中','シーテッドロウ':'背中','ビハインドネックラットプルダウン':'背中','ワイドラットプルダウン':'背中',
   'バーベルスクワット':'脚','ボスウェイスクワット':'脚','ブルガリアンスクワット':'脚','ルーマニアンデッドリフト':'脚','レッグプレス':'脚',
-  'サイドレイズ':'肩','リアレイズ':'肩','ミリタリープレス':'肩','ショルダープレス':'肩','ダンベルショルダープレス':'肩','スミスマシンショルダープレス':'肩',
+  'サイドレイズ':'肩','リアレイズ':'肩','ミリタリープレス':'肩','ショルダープレス':'肩','ダンベルショルダープレス':'肩','スミスマシンショルダープレス':'肩','ビハインドネックプレス':'肩','フェイスプル':'肩','リアデルト':'肩',
   'ヒップスラスト':'臀部','ヒップアブダクション（外転）':'臀部','ヒップアブダクション（内転）':'臀部',
-  'アブローラー':'体幹','パロフプレス':'体幹'
+  'アブローラー':'体幹','パロフプレス':'体幹','ハンギングレッグレイズ':'体幹'
 };
+const BODY_PARTS=['胸','背中','肩','脚','臀部','体幹','その他'];
+function resolveBodyPart(exercise,part){
+  if(BODY_PARTS.includes(part)) return part;
+  return BODY_PART_MAP[String(exercise||'').trim()]||'その他';
+}
+function recordBodyPart(r){return resolveBodyPart(r&&r.exercise,r&&r.bodyPart)}
 
 const $=id=>document.getElementById(id);
 let records=load();
@@ -616,7 +623,7 @@ let isSyncing=false;
 let lastSyncError='';
 let lastSyncAt=null;
 let lastSyncCount=null;
-let currentTab='strength';
+let currentTab='history';
 const TAB_KEY='gymTrackerLastTab_v1';
 
 // 履歴タブの状態管理
@@ -860,11 +867,13 @@ function normalizeRecords(raw){
     const rawSetNo = getFieldByAliases(rec, ['setNo','set','セット','セット番号']);
     const rawMemo = getFieldByAliases(rec, ['memo','メモ']);
     const rawRpe = getFieldByAliases(rec, ['rpe','RPE']);
+    const rawBodyPart = getFieldByAliases(rec, ['bodyPart','部位']);
 
     if(rawCat !== undefined) rec.category = String(rawCat).trim();
     if(rawEx !== undefined) rec.exercise = String(rawEx).trim();
     if(rawMemo !== undefined) rec.memo = String(rawMemo).trim();
     if(rawRpe !== undefined && !isNaN(Number(rawRpe))) rec.rpe = Number(rawRpe);
+    if(rawBodyPart !== undefined && String(rawBodyPart).trim()) rec.bodyPart = String(rawBodyPart).trim();
 
     const rawSets = getFieldByAliases(rec, ['sets','セット内容(JSON)','セット内容']);
     if(typeof rawSets==='string' && rawSets.trim().startsWith('[')){
@@ -909,11 +918,12 @@ function normalizeRecords(raw){
 
     let grouped=groups.get(key);
     if(!grouped){
-      grouped={...rec,exercise:exName,weight:null,reps:null,sets:[]};
+      grouped={...rec,exercise:exName,bodyPart:resolveBodyPart(exName,rec.bodyPart),weight:null,reps:null,sets:[]};
       groups.set(key,grouped);
       out.push(grouped);
     }else{
       if(!grouped.memo && rec.memo) grouped.memo=rec.memo;
+      if((!grouped.bodyPart || grouped.bodyPart==='その他') && rec.bodyPart) grouped.bodyPart=resolveBodyPart(exName,rec.bodyPart);
       if((grouped.rpe==null || grouped.rpe==='') && rec.rpe!=null && rec.rpe!=='') grouped.rpe=rec.rpe;
     }
 
@@ -993,7 +1003,7 @@ function switchTab(tab){
   }
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
-$('gearBtn').addEventListener('click',()=>switchTab(currentTab==='data'?'strength':'data'));
+$('gearBtn').addEventListener('click',()=>switchTab(currentTab==='data'?'history':'data'));
 
 document.querySelectorAll('.subtab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));
@@ -1072,8 +1082,8 @@ function updatePrevious(){
  detail+=` / RPE ${prev.rpe??'-'}`;
  $('previous').textContent=`前回（${prev.date}）：${detail}`;$('previous').classList.remove('hidden');
 }
-$('exercisePreset').addEventListener('change',()=>{if($('exercisePreset').value)$('exercise').value='';updatePrevious()});
-$('exercise').addEventListener('input',()=>{if($('exercise').value)$('exercisePreset').value='';updatePrevious()});
+$('exercisePreset').addEventListener('change',()=>{if($('exercisePreset').value){$('exercise').value=''}updatePrevious()});
+$('exercise').addEventListener('input',()=>{if($('exercise').value){$('exercisePreset').value=''}updatePrevious()});
 $('showCustomExercise').addEventListener('click',()=>{$('exercisePreset').value='';$('customExerciseField').classList.remove('hidden');$('exercise').focus();updatePrevious()});
 function val(id){return $(id).value===''?null:Number($(id).value)}
 // --- Garminラン項目ヘルパー ---
@@ -1093,7 +1103,7 @@ function normalizeLessonExercise(v){
   return t||'Group Fight';
 }
 const GROUP_DETAIL_MAP={groupZone1:'zone1',groupZone2:'zone2',groupZone3:'zone3',groupZone4:'zone4',groupZone5:'zone5',groupModerateMin:'moderateMin',groupVigorousMin:'vigorousMin',groupSteps:'steps'};
-const ZONE_COLORS=['#c9d4e3','#8fb3a8','#d9c59e','#c98a4b','#9f2d20'];
+const ZONE_COLORS=['#7ea6d8','#3fa08a','#e0b64f','#e07b39','#c0392b'];
 function zoneBarHtml(r){
   const zones=[r.zone1,r.zone2,r.zone3,r.zone4,r.zone5].map(v=>Number(v)||0);
   const total=zones.reduce((a,b)=>a+b,0);
@@ -1135,6 +1145,7 @@ $('saveStrength').addEventListener('click',()=>{
      ...cur,
      date:recDate,
      exercise:exercise.trim(),
+     bodyPart:BODY_PART_MAP[exercise.trim()]||resolveBodyPart(exercise,cur.bodyPart),
      sets:mergedSets,
      weight:null,
      reps:null,
@@ -1145,7 +1156,7 @@ $('saveStrength').addEventListener('click',()=>{
    persist();
    sendToGas({action:'update',record:targetRec});
  }else{
-   targetRec={...base('筋トレ',exercise.trim(),'memoStrength'),sets:entries.map((s,i)=>({...s,setNo:i+1})),rpe:newRpe};
+   targetRec={...base('筋トレ',exercise.trim(),'memoStrength'),bodyPart:resolveBodyPart(exercise),sets:entries.map((s,i)=>({...s,setNo:i+1})),rpe:newRpe};
    records.push(targetRec);
    persist();
    sendToGas({action:'append',record:targetRec});
@@ -1219,7 +1230,8 @@ function buildEditFormHtml(r){
       <input type="number" step="1" min="0" inputmode="numeric" placeholder="回数" class="ed-r" value="${s.reps??''}">
       <button type="button" class="smallbtn ed-del-set">×</button>
     </div>`).join('');
-    fieldsHtml+=`<div style="margin-top:8px;font-size:12px;font-weight:700;color:#3d4656">セット内容（重量kg / 回数）</div>
+    fieldsHtml+=`<div style="margin-top:8px"><label style="margin-top:0">部位</label><select id="ed_bodyPart_${esc(r.id)}">${BODY_PARTS.map(p=>`<option ${p===recordBodyPart(r)?'selected':''}>${p}</option>`).join('')}</select></div>
+      <div style="margin-top:8px;font-size:12px;font-weight:700;color:#3d4656">セット内容（重量kg / 回数）</div>
       <div id="ed_sets_${esc(r.id)}">${rowsHtml}</div>
       <button type="button" class="smallbtn" id="ed_add_set_${esc(r.id)}" style="margin-top:6px">＋ セット追加</button>
       <div style="margin-top:8px"><label style="margin-top:0">RPE (1〜10)</label><input type="number" min="1" max="10" step="1" inputmode="numeric" id="ed_rpe_${esc(r.id)}" value="${r.rpe??''}"></div>`;
@@ -1284,7 +1296,7 @@ function formatRecordCard(r,showCategoryBadge=true){
   if(r.category==='筋トレ'){
     const sets=Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];
     const chips=sets.map((s,i)=>`<span class="set-chip"><b>S${i+1}</b>${s.weight??'-'}kg × ${s.reps??'-'}回</span>`).join('');
-    bodyHtml=`<div class="set-chips">${chips}</div>`;
+    bodyHtml=`<div><span class="part-badge">${esc(recordBodyPart(r))}</span></div><div class="set-chips">${chips}</div>`;
   }else if(r.category==='ランニング'){
     const pace=getPaceMinPerKm(r);
     const eff=getHrEfficiency(r);
@@ -1430,6 +1442,7 @@ function bindDeleteButtons(scopeEl){
             updated.weight=null;
             updated.reps=null;
             updated.rpe=numOrNull($(`ed_rpe_${rec.id}`)?.value);
+            updated.bodyPart=$(`ed_bodyPart_${rec.id}`)?.value||recordBodyPart(rec);
           }else if(rec.category==='ランニング'){
             updated.startTime=$(`ed_startTime_${rec.id}`)?.value||'';
             ['distance','duration','movingDuration','avgHr','maxHr','calories',...RUN_DETAIL_IDS].forEach(k=>{
@@ -1941,11 +1954,16 @@ function renderStrengthAnalysis(d30,d60){
     </div>
   `;
 
-  const parts=['胸','背中','脚','肩','臀部','体幹','その他'];
-  const countSets=(arr,part)=>arr.filter(r=>(BODY_PART_MAP[r.exercise]||'その他')===part)
-    .reduce((sum,r)=>sum+(Array.isArray(r.sets)?r.sets.length:1),0);
+  const parts=BODY_PARTS;
+  const setsOf=r=>Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];
+  const partStats=(arr,part)=>{
+    const matched=arr.filter(r=>recordBodyPart(r)===part);
+    let sets=0,reps=0,vol=0;
+    matched.forEach(r=>setsOf(r).forEach(st=>{sets++;reps+=Number(st.reps)||0;vol+=(Number(st.weight)||0)*(Number(st.reps)||0)}));
+    return {sets,reps,vol};
+  };
   const lastDateByPart=(part)=>{
-    const matched=sRecs.filter(r=>(BODY_PART_MAP[r.exercise]||'その他')===part && r.date);
+    const matched=sRecs.filter(r=>recordBodyPart(r)===part && r.date);
     if(!matched.length) return null;
     return normalizeDateStr(matched[matched.length-1].date);
   };
@@ -1956,18 +1974,22 @@ function renderStrengthAnalysis(d30,d60){
     if(diffDays===1) return '昨日';
     return `${diffDays}日前`;
   };
+  const currRecs=sRecs.filter(r=>normalizeDateStr(r.date)>=d30);
+  const prevRecs=sRecs.filter(r=>{const d=normalizeDateStr(r.date);return d>=d60 && d<d30;});
   const currCounts=parts.map(p=>({
     part:p,
-    curr:countSets(sRecs.filter(r=>normalizeDateStr(r.date)>=d30),p),
-    prev:countSets(sRecs.filter(r=>{const d=normalizeDateStr(r.date);return d>=d60 && d<d30;}),p),
+    ...partStats(currRecs,p),
+    prevSets:partStats(prevRecs,p).sets,
     lastDate:lastDateByPart(p)
-  })).filter(x=>x.curr>0 || x.prev>0 || x.lastDate);
-  const maxSet=Math.max(1,...currCounts.map(x=>x.curr));
+  })).filter(x=>x.sets>0 || x.prevSets>0 || x.lastDate);
+  const totalSets=currCounts.reduce((sum,x)=>sum+x.sets,0);
+  const maxSet=Math.max(1,...currCounts.map(x=>x.sets));
   $('bodyPartBars').innerHTML=currCounts.length?currCounts.map(x=>{
-    const diff=x.curr-x.prev;
+    const diff=x.sets-x.prevSets;
     const diffTxt=diff===0?'±0':(diff>0?`+${diff}`:`${diff}`);
+    const share=totalSets?Math.round(x.sets/totalSets*100):0;
     const relTxt=formatRelDay(x.lastDate);
-    return `<div class="bar-item"><div class="bar-head"><span>${x.part} <span class="muted">(${relTxt})</span></span><span>${x.curr}セット <span class="muted">(前30日比 ${diffTxt})</span></span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.curr/maxSet)*100)}%"></div></div></div>`;
+    return `<div class="bar-item"><div class="bar-head"><span>${x.part} <span class="muted">(${relTxt})</span></span><span>${x.sets}セット (${share}%) <span class="muted">前30日比 ${diffTxt}</span></span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.sets/maxSet)*100)}%"></div></div><div class="muted" style="margin-top:2px">総回数 ${x.reps.toLocaleString()}回　ボリューム ${Math.round(x.vol).toLocaleString()}kg</div></div>`;
   }).join(''):'<p class="muted">筋トレ記録がありません。</p>';
 }
 $('analysisExercise').addEventListener('change',()=>renderStrengthAnalysis(daysAgoStr(30),daysAgoStr(60)));
@@ -2055,7 +2077,7 @@ function renderRunningAnalysis(d30,d60){
     formatPoint:v=>v.toFixed(3),
     formatAxis:v=>v.toFixed(2)
   });
-  drawLineChart('chartRunZone2',recent16.filter(x=>x.zone2!=null).map(x=>({label:x.label,val:x.zone2})),{color:'#5f8a7d',unit:'分',digits:0,floorZero:true});
+  drawLineChart('chartRunZone2',recent16.filter(x=>x.zone2!=null).map(x=>({label:x.label,val:x.zone2})),{color:'#3fa08a',unit:'分',digits:0,floorZero:true});
   drawLineChart('chartRunDist',recent16.filter(x=>x.dist>0).map(x=>({label:x.label,val:x.dist})),{color:'#121b2e',unit:'km',digits:1});
 }
 
@@ -2102,7 +2124,7 @@ function renderGroupAnalysis(){
 
   drawDualHrChart('chartGroupHr',recent16);
   drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#9e7b3e',unit:'kcal',digits:0});
-  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#9f2d20',unit:'分',digits:0,floorZero:true});
+  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#c0392b',unit:'分',digits:0,floorZero:true});
 
   const buckets=[
     {label:'Group Fight 30分クラス',ex:'Group Fight',short:true},
@@ -2140,8 +2162,8 @@ async function download(blob,name){const file=new File([blob],name,{type:blob.ty
 function readFileText(file){if(file.text)return file.text();return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsText(file)})}
 $('backup').addEventListener('click',()=>download(new Blob([JSON.stringify({version:1,exportedAt:new Date().toISOString(),records},null,2)],{type:'application/json'}),`gym-backup-${dateSuffix()}.json`));
 $('restore').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const obj=JSON.parse(await readFileText(f)),incoming=Array.isArray(obj)?obj:obj.records;if(!Array.isArray(incoming))throw Error();if(confirm(`${incoming.length}件を現在の記録に追加しますか？`)){const ids=new Set(records.map(r=>r.id));incoming.forEach(r=>{if(!ids.has(r.id))records.push(r)});records=normalizeRecords(records);persist();alert('復元しました')}}catch(err){alert('JSONファイルを読み込めませんでした')}e.target.value=''});
-const cols=['id','date','category','exercise','sets','weight','reps','duration','distance','speed','incline','avgHr','maxHr','calories','warmup','runDuration','cooldown','rpe','memo'];
-const labels=['id','日付','種別','種目','セット内容(JSON)','重量kg','回数','時間分','距離km','速度kmh','傾斜%','平均心拍数','最大心拍数','消費カロリーkcal','ウォーミングアップ分','ラン分','クールダウン分','RPE','メモ'];
+const cols=['id','date','category','exercise','bodyPart','sets','weight','reps','duration','distance','speed','incline','avgHr','maxHr','calories','warmup','runDuration','cooldown','rpe','memo'];
+const labels=['id','日付','種別','種目','部位','セット内容(JSON)','重量kg','回数','時間分','距離km','速度kmh','傾斜%','平均心拍数','最大心拍数','消費カロリーkcal','ウォーミングアップ分','ラン分','クールダウン分','RPE','メモ'];
 // Garminシート形式の列（ラン分）。書き出しでは既存列の後ろに追加する
 const GARMIN_CSV_COLS=[
   ['開始時刻','startTime'],['移動時間(分)','movingDuration'],['ペース(分/km)','pace'],
@@ -2157,7 +2179,7 @@ function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 $('csv').addEventListener('click',()=>{
   const head=[...labels,...GARMIN_CSV_COLS.map(c=>c[0])];
   const lines=[head.join(','),...records.map(r=>{
-    const base=cols.map(k=>csvCell(k==='sets'?JSON.stringify(r.sets??(r.category==='筋トレ'?[{weight:r.weight??null,reps:r.reps??null}]:[])):r[k]));
+    const base=cols.map(k=>csvCell(k==='sets'?JSON.stringify(r.sets??(r.category==='筋トレ'?[{weight:r.weight??null,reps:r.reps??null}]:[])):k==='bodyPart'?(r.category==='筋トレ'?recordBodyPart(r):''):r[k]));
     const garmin=GARMIN_CSV_COLS.map(c=>csvCell((r.category==='ランニング'||r.category==='グループレッスン')?r[c[1]]:''));
     return [...base,...garmin].join(',');
   })];
@@ -2194,7 +2216,7 @@ $('csvImport').addEventListener('change',async e=>{
       data=rows.slice(1).map(x=>{
         if(isExtended && get(x,'種別')!=='ランニング'){
           let sets=[];try{sets=JSON.parse(get(x,'セット内容(JSON)')||'[]')}catch(err){}
-          const rec={id:get(x,'id')||String(Date.now())+Math.random(),date:get(x,'日付'),category:get(x,'種別'),exercise:get(x,'種目'),sets,
+          const rec={id:get(x,'id')||String(Date.now())+Math.random(),date:get(x,'日付'),category:get(x,'種別'),exercise:get(x,'種目'),bodyPart:get(x,'部位')||'',sets,
             weight:num(get(x,'重量kg')),reps:num(get(x,'回数')),duration:num(get(x,'時間分')),distance:num(get(x,'距離km')),
             speed:num(get(x,'速度kmh')),incline:num(get(x,'傾斜%')),avgHr:num(get(x,'平均心拍数')),maxHr:num(get(x,'最大心拍数')),
             calories:num(get(x,'消費カロリーkcal')),warmup:num(get(x,'ウォーミングアップ分')),runDuration:num(get(x,'ラン分')),
@@ -2237,6 +2259,9 @@ $('csvImport').addEventListener('change',async e=>{
       const grouped=header.includes('セット内容(JSON)'),latest=header.includes('消費カロリーkcal'),modern=header.includes('平均心拍数');
       data=rows.slice(1).filter(x=>x.length>=4).map(x=>grouped?({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],sets:JSON.parse(x[4]||'[]'),weight:num(x[5]),reps:num(x[6]),duration:num(x[7]),distance:num(x[8]),speed:num(x[9]),incline:num(x[10]),avgHr:num(x[11]),maxHr:num(x[12]),calories:num(x[13]),warmup:num(x[14]),runDuration:num(x[15]),cooldown:num(x[16]),rpe:num(x[17]),memo:x[18]||''}):latest?({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],weight:num(x[4]),reps:num(x[5]),duration:num(x[6]),distance:num(x[7]),speed:num(x[8]),incline:num(x[9]),avgHr:num(x[10]),maxHr:num(x[11]),calories:num(x[12]),warmup:num(x[13]),runDuration:num(x[14]),cooldown:num(x[15]),rpe:num(x[16]),memo:x[17]||''}):modern?({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],weight:num(x[4]),reps:num(x[5]),duration:num(x[6]),distance:num(x[7]),speed:num(x[8]),incline:num(x[9]),avgHr:num(x[10]),maxHr:num(x[11]),warmup:num(x[12]),runDuration:num(x[13]),cooldown:num(x[14]),rpe:num(x[15]),memo:x[16]||''}):({id:x[0]||String(Date.now())+Math.random(),date:x[1],category:x[2],exercise:x[3],setNo:num(x[4]),weight:num(x[5]),reps:num(x[6]),duration:num(x[7]),distance:num(x[8]),speed:num(x[9]),incline:num(x[10]),rpe:num(x[11]),memo:x[12]||''}));
     }
+    if(hIdx('部位')>=0 && !isGarminSheet && !isLessonSheet){
+      data.forEach((r,i)=>{const v=rows[i+1]&&rows[i+1][hIdx('部位')];if(v&&!r.bodyPart)r.bodyPart=String(v).trim()});
+    }
     // Garmin形式は同一idの重複取り込みを避ける
     const existingIds=new Set(records.map(r=>r.id));
     const seenIds=new Set(existingIds);
@@ -2255,7 +2280,7 @@ $('deleteAll').addEventListener('click',()=>{if(confirm('全記録を削除し�
 initGasStatus();
 renderTodayPlan();
 updateDateWarn();
-switchTab(['strength','running','group','analysis','history'].includes(localStorage.getItem(TAB_KEY))?localStorage.getItem(TAB_KEY):'strength');
+switchTab(['history','analysis','strength','running','group'].includes(localStorage.getItem(TAB_KEY))?localStorage.getItem(TAB_KEY):'history');
 render();
 if(getGasUrl() && getGasToken()){
   pullFromGas(true);
