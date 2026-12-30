@@ -123,7 +123,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
   border-radius:9px;
 }
 .previous{background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;padding:11px;color:#8A5E14;font-size:13px;margin-top:10px}
-.record{border-top:1px solid var(--border);padding:13px 0}.record:first-child{border-top:0}.record strong{display:block;color:var(--navy);font-weight:700}.muted{color:var(--ink-sub);font-size:12px}.record .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.smallbtn{padding:6px 10px;font-size:12px;background:var(--surface-muted);color:#3C5169;border:1px solid var(--border)}
+.record{position:relative;border-top:1px solid var(--border);padding:13px 0 13px 14px}.record:first-child{border-top:0}.record strong{display:block;color:var(--navy);font-weight:700}.muted{color:var(--ink-sub);font-size:12px}.record .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.smallbtn{padding:6px 10px;font-size:12px;background:var(--surface-muted);color:#3C5169;border:1px solid var(--border)}
 .btn-group{display:flex;gap:6px;flex-shrink:0}
 .edit-panel{margin-top:10px;padding:12px;border-radius:12px;background:#FFFFFF;border:1px solid var(--gold-border)}
 .edit-set-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px}
@@ -213,7 +213,8 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
   align-items:center;
 }
 .date-group-count{background:#EFEFEF;color:#28334A;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500;letter-spacing:0}
-.date-group .record{padding:12px 14px;border-top:1px solid #EEE7DA}
+.date-group .record{padding:12px 14px 12px 26px;border-top:1px solid #EEE7DA}
+.date-group .record.cat-strength::before,.date-group .record.cat-run::before,.date-group .record.cat-lesson::before{left:12px;top:12px;bottom:12px}
 .date-group .record:first-of-type{border-top:0}
 
 /* 分析タブ共通概要 */
@@ -233,7 +234,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-num-line{display:flex;align-items:baseline;justify-content:flex-end;gap:14px;flex-wrap:wrap}
 .ov-num{font-size:20px;line-height:1.15;font-weight:700;letter-spacing:.01em}
 .ov-unit{font-size:11px;color:var(--ink-sub)}
-.ov-date{display:block;text-align:right;font-size:12px;color:var(--ink-sub)}
+.ov-date{display:inline;font-size:12px;color:var(--ink-sub);white-space:nowrap;margin-left:-8px}
 .ov-vol{font-size:13px;color:var(--ink-sub);white-space:nowrap}
 .ov-vol b{color:var(--navy);font-weight:700}
 .ov-sub-vol{font-size:12px;color:var(--ink-sub);white-space:nowrap}
@@ -244,7 +245,16 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-block.open .ov-detail{max-height:480px}
 .ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:3px 0;font-size:13px;color:var(--ink-sub)}
 .ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap}
-.ov-sub-date{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub)}
+.ov-sub-date{font-size:11px;color:var(--ink-sub);white-space:nowrap}
+.ov-sub-last{white-space:nowrap}
+/* 今週・今月カードは数字を左揃え（種目名の右側に固定位置から） */
+.ov-align-left .ov-row{justify-content:flex-start}
+.ov-align-left .ov-row-top{flex:0 0 82px}
+.ov-align-left .ov-right{align-items:flex-start}
+.ov-align-left .ov-num-line{justify-content:flex-start}
+.ov-align-left .ov-sub{justify-content:flex-start}
+.ov-align-left .ov-sub>span:first-child{flex:0 0 82px}
+.ov-align-left .ov-sub-right{margin-left:0;justify-content:flex-start}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
 .history-filter-card{border-color:var(--gold-border);background:var(--gold-soft);padding:10px;margin:8px 0}
 .history-filter-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px}
@@ -326,9 +336,10 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 #summaryGroup .insight{border-left-color:var(--cat-lesson)}
 #a-running .kpi-val{color:var(--cat-run)}
 #a-group .kpi-val{color:var(--cat-lesson)}
-.record.cat-strength{box-shadow:inset 3px 0 0 var(--cat-strength)}
-.record.cat-run{box-shadow:inset 3px 0 0 var(--cat-run)}
-.record.cat-lesson{box-shadow:inset 3px 0 0 var(--cat-lesson)}
+.record.cat-strength::before,.record.cat-run::before,.record.cat-lesson::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px}
+.record.cat-strength::before{background:var(--cat-strength)}
+.record.cat-run::before{background:var(--cat-run)}
+.record.cat-lesson::before{background:var(--cat-lesson)}
 .record.cat-run .hist-metric .hm-val{color:var(--cat-run)}
 .record.cat-lesson .hist-metric .hm-val{color:var(--cat-lesson)}
 .cat-dot{display:inline-block;width:7px;height:7px;border-radius:999px;margin-right:5px;vertical-align:1px}
@@ -733,7 +744,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v46';
+const APP_VERSION='v47';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1877,7 +1888,7 @@ function renderAnalysisOverview(){
   const mdFmt=dateStr=>dateStr?`(${Number(dateStr.slice(5,7))}/${Number(dateStr.slice(8,10))})`:'';
   const subHtml=(st,mode)=>st.subs.map(sub=>{
     if(mode==='last'){
-      return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${agoFmt(sub.lastDate)}</b>${sub.lastDate?`<span class="ov-sub-date">${mdFmt(sub.lastDate)}</span>`:''}</div>`;
+      return `<div class="ov-sub"><span>${esc(sub.label)}</span><span class="ov-sub-last"><b>${agoFmt(sub.lastDate)}</b>${sub.lastDate?` <span class="ov-sub-date">${mdFmt(sub.lastDate)}</span>`:''}</span></div>`;
     }
     const v=mode==='cur'?sub.cur:(mode==='week'?sub.week:sub.total);
     if(st.key==='筋トレ'){
@@ -1891,7 +1902,7 @@ function renderAnalysisOverview(){
   const blockHtml=(st,mode)=>{
     let numLine;
     if(mode==='last'){
-      numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${agoFmt(st.lastDate)}</span></span>${st.lastDate?`<span class="ov-date">${mdFmt(st.lastDate)}</span>`:''}</span>`;
+      numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${agoFmt(st.lastDate)}</span>${st.lastDate?`<span class="ov-date">${mdFmt(st.lastDate)}</span>`:''}</span></span>`;
     }else{
       const val=mode==='cur'?st.cur:(mode==='week'?st.week:st.total);
       const diff=mode==='cur'?diffFmt(st.cur-st.prevSame):(mode==='week'?diffFmt(st.week-st.prevWeekSame):'');
@@ -1908,7 +1919,7 @@ function renderAnalysisOverview(){
       ${numLine}</button>
       <div class="ov-detail">${subHtml(st,mode)}</div></div>`;
   };
-  const cardHtml=(label,mode)=>`<div class="analysis-overview-card"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
+  const cardHtml=(label,mode)=>`<div class="analysis-overview-card${(mode==='week'||mode==='cur')?' ov-align-left':''}"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
   box.innerHTML=cardHtml('今週','week')+cardHtml('今月','cur')+cardHtml('最終実施日','last')+cardHtml('累計','total');
   box.querySelectorAll('.ov-row').forEach(btn=>{
     btn.addEventListener('click',()=>{
