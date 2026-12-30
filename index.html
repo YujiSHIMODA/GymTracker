@@ -177,7 +177,8 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .cal-day.empty{background:transparent;border-color:transparent;pointer-events:none}
 .cal-day.today{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .cal-day.has-workout{background:var(--gold-soft);border-color:var(--gold-border);color:var(--navy);font-weight:800}
-.cal-day.selected{background:var(--navy)!important;border-color:var(--navy)!important;color:#EFEFEF!important}
+.cal-day.selected{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important;font-weight:800}
+.cal-day.selected .cal-dot{box-shadow:0 0 0 1px rgba(255,255,255,.65)}
 .cal-dots{display:flex;gap:2px;height:5px;align-items:center}
 .cal-dot{width:5px;height:5px;border-radius:50%}
 .cal-dot.s{background:var(--cat-strength)}
@@ -212,7 +213,12 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
   justify-content:space-between;
   align-items:center;
 }
+.date-group-head.cat-strength{background:var(--cat-strength)}
+.date-group-head.cat-run{background:var(--cat-run)}
+.date-group-head.cat-lesson{background:var(--cat-lesson)}
 .date-group-count{background:#EFEFEF;color:#28334A;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500;letter-spacing:0}
+.date-group-head.cat-run .date-group-count{color:var(--cat-run)}
+.date-group-head.cat-lesson .date-group-count{color:var(--cat-lesson)}
 .date-group .record{padding:12px 14px 12px 26px;border-top:1px solid #EEE7DA}
 .date-group .record.cat-strength::before,.date-group .record.cat-run::before,.date-group .record.cat-lesson::before{left:12px;top:12px;bottom:12px}
 .date-group .record:first-of-type{border-top:0}
@@ -235,17 +241,20 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-num{font-size:20px;line-height:1.15;font-weight:700;letter-spacing:.01em}
 .ov-unit{font-size:11px;color:var(--ink-sub)}
 .ov-date{display:inline;font-size:12px;color:var(--ink-sub);white-space:nowrap;margin-left:-8px}
-.ov-vol{font-size:13px;color:var(--ink-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-vol{flex:0 0 66px;font-size:13px;color:var(--ink-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ov-vol b{color:var(--navy);font-weight:700}
-.ov-sub-vol{font-size:12px;color:var(--ink-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-sub-vol{flex:0 0 66px;font-size:12px;color:var(--ink-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ov-sub-vol .diff{font-size:11px}
-.ov-count-col{flex:0 0 102px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-count-col{flex:0 0 76px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-diff-col{flex:0 0 40px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-vol-diff{flex:1 1 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ov-sub-vol b{color:var(--navy);font-weight:700}
 .ov-sub-right{display:flex;align-items:baseline;gap:14px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .analysis-overview-lines .diff{font-size:12px;color:var(--ink-sub);font-weight:400}
 .ov-detail{margin-left:10px;border-left:2px solid #E6D9C4;padding-left:8px;overflow:hidden;max-height:0;transition:max-height .35s ease}
 .ov-block.open .ov-detail{max-height:480px}
 .ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:3px 0;font-size:13px;color:var(--ink-sub)}
+.ov-sub>span:first-child{white-space:nowrap}
 .ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap}
 .ov-sub-date{font-size:11px;color:var(--ink-sub);white-space:nowrap}
 .ov-sub-last{white-space:nowrap}
@@ -253,11 +262,11 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-align-left .ov-row{justify-content:flex-start}
 .ov-align-left .ov-row-top{flex:0 0 76px}
 .ov-align-left .ov-right{align-items:flex-start}
-.ov-align-left .ov-num-line{justify-content:flex-start;gap:8px;flex-wrap:nowrap}
+.ov-align-left .ov-num-line{justify-content:flex-start;gap:0;flex-wrap:nowrap}
 .ov-align-left .ov-sub{justify-content:flex-start;flex-wrap:nowrap}
-.ov-align-left .ov-sub>span:first-child{flex:0 0 82px}
-.ov-align-left .ov-sub>span.ov-sub-label-strength{flex:0 0 60px}
-.ov-align-left .ov-sub-right{margin-left:0;justify-content:flex-start;gap:8px;flex-wrap:nowrap}
+.ov-align-left .ov-sub>span:first-child{flex:0 0 96px;white-space:nowrap}
+.ov-align-left .ov-sub>span.ov-sub-label-strength{flex:0 0 64px;white-space:nowrap}
+.ov-align-left .ov-sub-right{margin-left:0;justify-content:flex-start;gap:0;flex-wrap:nowrap}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
 .history-filter-card{border-color:var(--gold-border);background:var(--gold-soft);padding:10px;margin:8px 0}
 .history-filter-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px}
@@ -520,7 +529,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div class="chart-box">
       <div class="chart-title">
         <span>最大MAX重量 推移 (kg)</span>
-        <span class="chart-sub">セッション最高挙上重量・直近24回</span>
+        <span class="chart-sub">その日の最高挙上重量・直近24回</span>
       </div>
       <div id="chartMaxWeight" class="svg-wrap"></div><div id="chartMaxWeightTip" class="chart-tip"></div>
     </div>
@@ -730,7 +739,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v48';
+const APP_VERSION='v49';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1512,14 +1521,14 @@ function formatRecordCard(r,showCategoryBadge=true){
       ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }
   const catDisplay=r.category==='筋トレ'?recordBodyPart(r):r.category==='ランニング'?('ラン・'+recordRunClass(r)):({'グループレッスン':'レッスン'}[r.category]||r.category);
-  const catLabel=showCategoryBadge?` <span class="muted">(${esc(catDisplay)})</span>`:'';
+  const catLabel=(showCategoryBadge&&r.category!=='筋トレ')?` <span class="muted">(${esc(catDisplay)})</span>`:'';
   const startLabel=r.startTime?` <span class="muted">${esc(r.startTime)}開始</span>`:'';
   const meta=[r.rpe!=null?`RPE ${r.rpe}`:'',esc(r.memo)].filter(Boolean).join('　');
   const isEditing=editingRecordId===r.id;
   const catClass=r.category==='筋トレ'?'cat-strength':r.category==='ランニング'?'cat-run':r.category==='グループレッスン'?'cat-lesson':'';
   return `<div class="record ${catClass}">
     <div class="row">
-      <strong>${esc(r.exercise||catDisplay)}${startLabel}${catLabel}</strong>
+      <strong>${esc(r.exercise||catDisplay)}${r.category==='筋トレ'?`（${esc(recordBodyPart(r))}）`:''}${startLabel}${catLabel}</strong>
       <div class="btn-group">
         <button type="button" class="smallbtn" data-edit="${esc(r.id)}">${isEditing?'閉じる':'修正'}</button>
         <button type="button" class="smallbtn" data-del="${esc(r.id)}">削除</button>
@@ -1796,7 +1805,8 @@ function renderCategoryHistory(){
     const dateStr=normalizeDateStr(rawDateStr);
     const [y,m,d]=dateStr.split('-');
     const dow=(y&&m&&d)?dowNames[new Date(Number(y),Number(m)-1,Number(d)).getDay()]:'';
-    html+=`<div class="date-group"><div class="date-group-head"><span>${esc(dateStr)}${dow?`（${dow}）`:''}</span><span class="date-group-count">${items.length}件</span></div>`;
+    const headClass=targetCat==='筋トレ'?'cat-strength':targetCat==='ランニング'?'cat-run':'cat-lesson';
+    html+=`<div class="date-group"><div class="date-group-head ${headClass}"><span>${esc(dateStr)}${dow?`（${dow}）`:''}</span><span class="date-group-count">${items.length}件</span></div>`;
     html+=items.map(r=>formatRecordCard(r,false)).join('');
     html+='</div>';
   });
@@ -1881,7 +1891,7 @@ function renderAnalysisOverview(){
       const vol=mode==='cur'?sub.volCur:(mode==='week'?sub.volWeek:sub.volTotal);
       const sDiff=mode==='cur'?diffFmt(sub.cur-sub.prevSame):(mode==='week'?diffFmt(sub.week-sub.prevWeekSame):'');
       const vDiff=mode==='cur'?volDiffFmt(sub.volCur-sub.volPrevSame):(mode==='week'?volDiffFmt(sub.volWeek-sub.volPrevWeekSame):'');
-      return `<div class="ov-sub"><span class="ov-sub-label-strength">${esc(sub.label)}</span><span class="ov-sub-right"><span class="ov-count-col"><b>${v.toLocaleString()}</b> <span class="ov-unit">セット${sDiff}</span></span><span class="ov-sub-vol"><b>${volFmt(vol)}</b>${vDiff}</span></span></div>`;
+      return `<div class="ov-sub"><span class="ov-sub-label-strength">${esc(sub.label)}</span><span class="ov-sub-right"><span class="ov-count-col"><b>${v.toLocaleString()}</b> <span class="ov-unit">セット</span></span><span class="ov-diff-col">${sDiff}</span><span class="ov-sub-vol"><b>${volFmt(vol)}</b></span><span class="ov-vol-diff">${vDiff}</span></span></div>`;
     }
     return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}</b></div>`;
   }).join('');
@@ -1896,9 +1906,10 @@ function renderAnalysisOverview(){
       if(st.key==='筋トレ'){
         const vol=mode==='cur'?st.volCur:(mode==='week'?st.volWeek:st.volTotal);
         const vDiff=mode==='cur'?volDiffFmt(st.volCur-st.volPrevSame):(mode==='week'?volDiffFmt(st.volWeek-st.volPrevWeekSame):'');
-        volHtml=`<span class="ov-vol"><b>${volFmt(vol)}</b>${vDiff}</span>`;
+        volHtml=`<span class="ov-diff-col">${diff}</span><span class="ov-vol"><b>${volFmt(vol)}</b></span><span class="ov-vol-diff">${vDiff}</span>`;
       }
-      numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-count-col"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>${volHtml}</span></span>`;
+      if(!volHtml) volHtml=`<span class="ov-diff-col">${diff}</span>`;
+      numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-count-col"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}</span></span>${volHtml}</span></span>`;
     }
     return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
       <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
@@ -1948,13 +1959,18 @@ function daysBetweenToday(dateStr){
   const todayMidnight=new Date(now.getFullYear(),now.getMonth(),now.getDate());
   return Math.max(0,Math.round((todayMidnight-target)/(1000*60*60*24)));
 }
+function formatMonthDay(dateStr){
+  const norm=normalizeDateStr(dateStr);
+  const m=norm.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m?`${Number(m[2])}/${Number(m[3])}`:norm;
+}
 function formatElapsedBadge(dateStr){
   const days=daysBetweenToday(dateStr);
   if(days===null) return '最終: 記録なし';
-  if(days===0) return `最終: 今日 (${normalizeDateStr(dateStr).slice(5)})`;
-  return `最終: ${days}日前 (${normalizeDateStr(dateStr).slice(5)})`;
+  if(days===0) return `最終: 今日 (${formatMonthDay(dateStr)})`;
+  return `最終: ${days}日前 (${formatMonthDay(dateStr)})`;
 }
-function diffBadge(curr,prev,unit='',digits=1,invert=false,label='前期比'){
+function diffBadge(curr,prev,unit='',digits=1,invert=false,label='前回比'){
   if(curr==null || prev==null || isNaN(curr) || isNaN(prev) || prev===0){
     return `<div class="kpi-diff diff-flat">比較データ蓄積中</div>`;
   }
@@ -2053,6 +2069,18 @@ function chartGridLines(tickVals,minV,maxV,padL,padT,plotH,W,padR,formatAxis){
 function chartXLabels(coords,baseY){
   return coords.map(c=>`<text x="${c.x.toFixed(1)}" y="${baseY}" text-anchor="end" font-size="8" fill="#999999" transform="rotate(-45 ${c.x.toFixed(1)} ${baseY})">${c.label}</text>`).join('');
 }
+function axisRange20(vals){
+  let lo=Math.min(...vals),hi=Math.max(...vals);
+  if(lo===hi){ if(lo===0){lo=-1;hi=1;} }
+  const minV=lo>=0?lo*0.8:lo*1.2;
+  const maxV=hi>=0?hi*1.2:hi*0.8;
+  return {minV,maxV:Math.max(maxV,minV+1e-9)};
+}
+function axisTicks20(minV,maxV){
+  const nt=niceTicks(minV,maxV,8);
+  const ticks=nt.ticks.filter(v=>v>=minV-1e-9&&v<=maxV+1e-9);
+  return ticks.length>=2?ticks:[minV,maxV];
+}
 function drawLineChart(containerId,points,options={}){
   const el=$(containerId);
   if(!points.length){
@@ -2065,11 +2093,8 @@ function drawLineChart(containerId,points,options={}){
   const digits=options.digits??1;
   const W=340,H=190,padL=42,padR=14,padT=22,padB=44;
   const vals=points.map(p=>p.val);
-  let rawMin=Math.min(...vals),rawMax=Math.max(...vals);
-  if(options.floorZero) rawMin=Math.min(0,rawMin);
-  const nt=niceTicks(rawMin,rawMax,8);
-  let minV=options.floorZero?0:nt.lo, maxV=nt.hi;
-  const tickVals=nt.ticks.filter(v=>v>=minV&&v<=maxV);
+  const {minV,maxV}=axisRange20(vals);
+  const tickVals=axisTicks20(minV,maxV);
   const plotW=W-padL-padR,plotH=H-padT-padB;
   const coords=points.map((p,i)=>{
     const x=points.length===1?padL+plotW/2:padL+(plotW*(i/(points.length-1)));
@@ -2090,7 +2115,7 @@ function drawLineChart(containerId,points,options={}){
       (showLabel?`<text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${valLabel}</text>`:'');
   }).join('');
   const xLabels=chartXLabels(coords,padT+plotH+10);
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${areaD?`<path class="chart-area" d="${areaD}" fill="${highlight}" fill-opacity="0.12"/>`:''}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${areaD?`<path class="chart-area" d="${areaD}" fill="${color}" fill-opacity="0.12"/>`:''}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
   attachChartTips(containerId);
 }
 
@@ -2102,8 +2127,8 @@ function drawDualHrChart(containerId,points,avgColor,maxColor){
     return;
   }
   const allVals=valid.flatMap(p=>[p.avgHr,p.maxHr].filter(v=>v!=null && v>0));
-  const nt=niceTicks(Math.min(...allVals),Math.max(...allVals),8);
-  let minV=nt.lo, maxV=nt.hi; const tickVals=nt.ticks;
+  const {minV,maxV}=axisRange20(allVals);
+  const tickVals=axisTicks20(minV,maxV);
 
   const W=340,H=195,padL=42,padR=14,padT=22,padB=44;
   const plotW=W-padL-padR,plotH=H-padT-padB;
@@ -2126,7 +2151,7 @@ function drawDualHrChart(containerId,points,avgColor,maxColor){
         `<circle class="chart-point" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" data-r="2.8" data-fill="#FFFFFF" data-stroke="${color}" fill="#FFFFFF" stroke="${color}" stroke-width="1.5" pointer-events="none"/></g>`+
         (show?`<text x="${c.x.toFixed(1)}" y="${(c.y-(key==='maxHr'?7:-12)).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${Math.round(c.val)}</text>`:'');
     }).join('');
-    const area=key==='avgHr'&&pts.length>1?`<path class="chart-area" d="${d} L${pts[pts.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z" fill="${highlight}" fill-opacity="0.12"/>`:'';
+    const area=key==='avgHr'&&pts.length>1?`<path class="chart-area" d="${d} L${pts[pts.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z" fill="${color}" fill-opacity="0.12"/>`:'';
     return `${area}<path d="${d}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
   };
 
@@ -2177,7 +2202,7 @@ function renderStrengthAnalysis(d30,d60){
     const best1RM=Math.max(0,...sets.map(s=>calc1RM(Number(s.weight),Number(s.reps))));
     const maxW=Math.max(0,...sets.map(s=>Number(s.weight)||0));
     const vol=sets.reduce((sum,s)=>sum+(Number(s.weight)||0)*(Number(s.reps)||0),0);
-    return {date:normD,label:normD.slice(5).replace('-','/'),val:best1RM,maxW,vol};
+    return {date:normD,label:formatMonthDay(normD),val:best1RM,maxW,vol};
   }).filter(x=>x.val>0 || x.maxW>0);
 
   const recent24=series.slice(-24);
@@ -2193,7 +2218,7 @@ function renderStrengthAnalysis(d30,d60){
     const v=sets.reduce((sum,s)=>sum+(Number(s.weight)||0)*(Number(s.reps)||0),0);
     monthVolMap.set(ym,(monthVolMap.get(ym)||0)+v);
   });
-  const monthVolPoints=[...monthVolMap.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([ym,v])=>({label:ym.slice(2),val:v}));
+  const monthVolPoints=[...monthVolMap.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([ym,v])=>({label:ym.replace('-','/'),val:v}));
   drawLineChart('chartStrengthVol',monthVolPoints,{color:'#28334A',unit:'kg',digits:0,floorZero:true});
 
   const latest=series[series.length-1];
@@ -2215,7 +2240,7 @@ function renderStrengthAnalysis(d30,d60){
       ${latest&&prevSession?diffBadge(Math.round(latest.maxW),Math.round(prevSession.maxW),'kg',0):'<div class="kpi-diff diff-flat">初回記録</div>'}
     </div>
     <div class="kpi">
-      <div class="kpi-label">直近セッション 総負荷量</div>
+      <div class="kpi-label">直近の総負荷量</div>
       <div class="kpi-val">${latest?Math.round(latest.vol).toLocaleString():'-'}<span style="font-size:12px"> kg</span></div>
       ${latest&&prevSession?diffBadge(Math.round(latest.vol),Math.round(prevSession.vol),'kg',0):'<div class="kpi-diff diff-flat">重量×回数合計</div>'}
     </div>
@@ -2237,7 +2262,7 @@ function renderRunningAnalysis(d30,d60){
   $('runningLastBadge').textContent=lastRun?formatElapsedBadge(lastRun.date):'最終: ラン未記録';
   const avg=(arr,fn)=>{const vals=arr.map(fn).filter(v=>v!=null && !isNaN(v) && v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null};
   const sum=(arr,fn)=>arr.reduce((s,r)=>s+(Number(fn(r))||0),0);
-  const labelOf=r=>normalizeDateStr(r.date).slice(5).replace('-','/');
+  const labelOf=r=>formatMonthDay(r.date);
   const past=rRecs.slice(0,-1);
   const clsName=runClassFilter==='ALL'?'ラン全体':runClassFilter;
 
@@ -2398,7 +2423,7 @@ function renderGroupAnalysis(){
   const recent16=list.slice(-16).map(r=>{
     const d=normalizeDateStr(r.date);
     return {
-      label:d.slice(5).replace('-','/'),
+      label:formatMonthDay(d),
       avgHr:Number(r.avgHr)||0,
       maxHr:Number(r.maxHr)||0,
       cal:Number(r.calories)||0,
