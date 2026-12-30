@@ -230,8 +230,12 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .history-overview-card:nth-child(3) .ov-row{border-top:0;padding:2px 0;flex:1 1 auto}
 .history-overview-note{font-size:11px;color:var(--ink-sub);margin-top:8px;line-height:1.45;font-weight:400}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
-.history-filter-card{border-color:var(--gold-border);background:var(--gold-soft)}
-.history-results-card{margin-top:12px}
+.history-filter-card{border-color:var(--gold-border);background:var(--gold-soft);padding:10px;margin:8px 0}
+.history-filter-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px}
+.history-filter-row>div{min-width:0}
+.history-filter-row label{font-size:11px;margin:0 0 3px}
+.history-filter-row select{min-height:44px;padding:8px 28px 8px 10px;background-position:right 9px center}
+.history-results-card{margin-top:8px}
 /* サマリーカード（各タブ上部） */
 .summary-card{padding:12px 14px}
 .summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -628,11 +632,16 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <!-- カテゴリ別タブ：日付降順＆セットグルーピング表示 -->
   <div id="historyCategoryView" class="hidden">
     <div class="card history-filter-card hidden" id="categoryFilterBar">
-      <div class="history-section-head">絞り込み</div>
-      <label for="historyBodyPartFilter" style="margin-top:0">部位</label>
-      <select id="historyBodyPartFilter"><option value="">すべての部位</option></select>
-      <label for="historyExerciseFilter">種目</label>
-      <select id="historyExerciseFilter"><option value="">すべての種目</option></select>
+      <div class="history-filter-row">
+        <div>
+          <label for="historyBodyPartFilter">部位</label>
+          <select id="historyBodyPartFilter"><option value="">すべての部位</option></select>
+        </div>
+        <div>
+          <label for="historyExerciseFilter">種目</label>
+          <select id="historyExerciseFilter"><option value="">すべての種目</option></select>
+        </div>
+      </div>
     </div>
     <div class="card history-results-card">
       <div class="history-section-head" id="categoryRecordsHead">記録一覧</div>
@@ -676,7 +685,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v40';
+const APP_VERSION='v41';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
