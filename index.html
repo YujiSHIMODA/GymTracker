@@ -233,9 +233,12 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-num{font-size:17px;line-height:1.15;font-weight:700;letter-spacing:.01em}
 .ov-unit{font-size:11px;color:var(--ink-sub)}
 .ov-date{display:block;text-align:right;font-size:11px;color:var(--ink-sub)}
+.ov-vol{display:block;text-align:right;font-size:11px;color:var(--ink-sub);margin-top:1px;overflow-wrap:anywhere}
+.ov-vol b{color:var(--navy);font-weight:700}
+.ov-sub-vol{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub);overflow-wrap:anywhere}
 .history-overview-lines .diff{font-size:11px;color:var(--ink-sub);font-weight:400}
 .ov-detail{margin-left:10px;border-left:2px solid #E6D9C4;padding-left:8px;overflow:hidden;max-height:0;transition:max-height .35s ease}
-.ov-block.open .ov-detail{max-height:340px}
+.ov-block.open .ov-detail{max-height:480px}
 .ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:3px 0;font-size:11.5px;color:var(--ink-sub)}
 .ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap;margin-left:auto}
 .ov-sub-date{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub)}
@@ -454,7 +457,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <section id="analysis" class="hidden">
   <div class="card">
     <strong style="color:var(--navy);display:block;margin-bottom:4px">分析</strong>
-    <p class="hint" style="margin:0">累計・今月・前回は各タブ上部のサマリーで確認できます。ここでは部位バランス、ラン種別、レッスン強度を見ます。</p>
+    <p class="hint" style="margin:0">累計・今月・前回は各タブ上部のサマリーで確認できます。ここでは種目ごとの推移、ラン種別、レッスン強度を見ます。</p>
     <div class="subtabs">
       <button type="button" class="subtab active" data-asub="a-strength">筋トレ</button>
       <button type="button" class="subtab" data-asub="a-running">ラン</button>
@@ -473,13 +476,6 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     </div>
     <div class="sub-action-right"><button type="button" class="tiny-link-btn" id="analysisToHistory">この種目を履歴で見る</button></div>
     <div id="strengthKpi" class="kpi-grid"></div>
-    <div class="chart-box">
-      <div class="chart-title">
-        <span>部位別バランス（セット・回数・ボリューム）</span>
-        <span class="chart-sub">直近30日・割合はセット数比（前30日比はセット数）</span>
-      </div>
-      <div id="bodyPartBars" class="bar-list"></div>
-    </div>
     <div class="chart-box">
       <div class="chart-title">
         <span>推定1RM 推移 (kg)</span>
@@ -701,7 +697,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v43';
+const APP_VERSION='v44';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1804,6 +1800,7 @@ function renderHistoryOverview(){
   const inPrevWeek=d=>d>=prevWeekStart&&d<=prevWeekEnd;
   const isStrength=c=>c.key==='筋トレ';
   const amountOf=(c,recs)=>isStrength(c)?recs.reduce((sum,r)=>sum+setsCountOf(r),0):recs.length;
+  const volumeOf=recs=>recs.reduce((sum,r)=>{const sets=Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];return sum+sets.reduce((a,st)=>a+(Number(st.weight)||0)*(Number(st.reps)||0),0)},0);
   const lastOf=recs=>recs.length?recs.map(r=>normalizeDateStr(r.date)).sort().pop():null;
   const stats=cats.map(c=>{
     const recs=records.filter(r=>r.category===c.key&&r.date);
@@ -1814,15 +1811,25 @@ function renderHistoryOverview(){
     return {...c,
       total:amountOf(c,recs),cur:amountOf(c,cur),prevSame:amountOf(c,prevSame),
       week:amountOf(c,week),prevWeekSame:amountOf(c,prevWeekSame),
+      volTotal:volumeOf(recs),volCur:volumeOf(cur),volPrevSame:volumeOf(prevSame),
+      volWeek:volumeOf(week),volPrevWeekSame:volumeOf(prevWeekSame),
       lastDate:lastOf(recs),
       subs:c.subs.map(sub=>{
         const sRecs=recs.filter(sub.match);
         const sCur=sRecs.filter(r=>normalizeDateStr(r.date).slice(0,7)===curYm);
+        const sPrevSame=sRecs.filter(r=>{const d=normalizeDateStr(r.date);return d.slice(0,7)===prevYm&&Number(d.slice(8,10))<=todayDay});
         const sWeek=sRecs.filter(r=>inWeek(normalizeDateStr(r.date)));
-        return {label:sub.label,total:amountOf(c,sRecs),cur:amountOf(c,sCur),week:amountOf(c,sWeek),lastDate:lastOf(sRecs)};
+        const sPrevWeekSame=sRecs.filter(r=>inPrevWeek(normalizeDateStr(r.date)));
+        return {label:sub.label,total:amountOf(c,sRecs),cur:amountOf(c,sCur),prevSame:amountOf(c,sPrevSame),
+          week:amountOf(c,sWeek),prevWeekSame:amountOf(c,sPrevWeekSame),
+          volTotal:volumeOf(sRecs),volCur:volumeOf(sCur),volPrevSame:volumeOf(sPrevSame),
+          volWeek:volumeOf(sWeek),volPrevWeekSame:volumeOf(sPrevWeekSame),
+          lastDate:lastOf(sRecs)};
       })};
   });
   const diffFmt=d=>` <span class="diff">(${d>0?'+':''}${d})</span>`;
+  const volFmt=v=>`${Math.round(v).toLocaleString()}kg`;
+  const volDiffFmt=d=>` <span class="diff">(${d>0?'+':''}${Math.round(d).toLocaleString()}kg)</span>`;
   const agoFmt=dateStr=>{
     if(!dateStr) return '—';
     const d=daysBetweenToday(dateStr);
@@ -1836,6 +1843,12 @@ function renderHistoryOverview(){
       return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${agoFmt(sub.lastDate)}</b>${sub.lastDate?`<span class="ov-sub-date">${mdFmt(sub.lastDate)}</span>`:''}</div>`;
     }
     const v=mode==='cur'?sub.cur:(mode==='week'?sub.week:sub.total);
+    if(st.key==='筋トレ'){
+      const vol=mode==='cur'?sub.volCur:(mode==='week'?sub.volWeek:sub.volTotal);
+      const sDiff=mode==='cur'?diffFmt(sub.cur-sub.prevSame):(mode==='week'?diffFmt(sub.week-sub.prevWeekSame):'');
+      const vDiff=mode==='cur'?volDiffFmt(sub.volCur-sub.volPrevSame):(mode==='week'?volDiffFmt(sub.volWeek-sub.volPrevWeekSame):'');
+      return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}${sDiff}</b><span class="ov-sub-vol">${volFmt(vol)}${vDiff}</span></div>`;
+    }
     return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}</b></div>`;
   }).join('');
   const blockHtml=(st,mode)=>{
@@ -1846,6 +1859,11 @@ function renderHistoryOverview(){
       const val=mode==='cur'?st.cur:(mode==='week'?st.week:st.total);
       const diff=mode==='cur'?diffFmt(st.cur-st.prevSame):(mode==='week'?diffFmt(st.week-st.prevWeekSame):'');
       numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>`;
+      if(st.key==='筋トレ'){
+        const vol=mode==='cur'?st.volCur:(mode==='week'?st.volWeek:st.volTotal);
+        const vDiff=mode==='cur'?volDiffFmt(st.volCur-st.volPrevSame):(mode==='week'?volDiffFmt(st.volWeek-st.volPrevWeekSame):'');
+        numLine+=`<span class="ov-vol">ボリューム <b>${volFmt(vol)}</b>${vDiff}</span>`;
+      }
     }
     return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
       <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
@@ -2170,7 +2188,6 @@ function renderStrengthAnalysis(d30,d60){
     $('chart1RM').innerHTML='<p class="muted">筋トレを記録すると推定1RMグラフが表示されます。</p>';
     $('chartMaxWeight').innerHTML='<p class="muted">最大MAX重量の推移が表示されます。</p>';
     $('chartStrengthVol').innerHTML='<p class="muted">月別ボリュームが表示されます。</p>';
-    $('bodyPartBars').innerHTML='';
     return;
   }
   const exPart={};
@@ -2238,43 +2255,6 @@ function renderStrengthAnalysis(d30,d60){
     </div>
   `;
 
-  const parts=BODY_PARTS;
-  const setsOf=r=>Array.isArray(r.sets)&&r.sets.length?r.sets:[{weight:r.weight,reps:r.reps}];
-  const partStats=(arr,part)=>{
-    const matched=arr.filter(r=>recordBodyPart(r)===part);
-    let sets=0,reps=0,vol=0;
-    matched.forEach(r=>setsOf(r).forEach(st=>{sets++;reps+=Number(st.reps)||0;vol+=(Number(st.weight)||0)*(Number(st.reps)||0)}));
-    return {sets,reps,vol};
-  };
-  const lastDateByPart=(part)=>{
-    const matched=sRecs.filter(r=>recordBodyPart(r)===part && r.date);
-    if(!matched.length) return null;
-    return normalizeDateStr(matched[matched.length-1].date);
-  };
-  const formatRelDay=(dStr)=>{
-    if(!dStr) return '未記録';
-    const diffDays=daysBetweenToday(dStr);
-    if(diffDays===0) return '今日';
-    if(diffDays===1) return '昨日';
-    return `${diffDays}日前`;
-  };
-  const currRecs=sRecs.filter(r=>normalizeDateStr(r.date)>=d30);
-  const prevRecs=sRecs.filter(r=>{const d=normalizeDateStr(r.date);return d>=d60 && d<d30;});
-  const currCounts=parts.map(p=>({
-    part:p,
-    ...partStats(currRecs,p),
-    prevSets:partStats(prevRecs,p).sets,
-    lastDate:lastDateByPart(p)
-  })).filter(x=>x.sets>0 || x.prevSets>0 || x.lastDate);
-  const totalSets=currCounts.reduce((sum,x)=>sum+x.sets,0);
-  const maxSet=Math.max(1,...currCounts.map(x=>x.sets));
-  $('bodyPartBars').innerHTML=currCounts.length?currCounts.map(x=>{
-    const diff=x.sets-x.prevSets;
-    const diffTxt=diff===0?'±0':(diff>0?`+${diff}`:`${diff}`);
-    const share=totalSets?Math.round(x.sets/totalSets*100):0;
-    const relTxt=formatRelDay(x.lastDate);
-    return `<div class="bar-item"><div class="bar-head"><span>${x.part} <span class="muted">(${relTxt})</span></span><span>${x.sets}セット (${share}%) <span class="muted">前30日比 ${diffTxt}</span></span></div><div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.sets/maxSet)*100)}%"></div></div><div class="muted" style="margin-top:2px">総回数 ${x.reps.toLocaleString()}回　ボリューム ${Math.round(x.vol).toLocaleString()}kg</div></div>`;
-  }).join(''):'<p class="muted">筋トレ記録がありません。</p>';
 }
 $('analysisExercise').addEventListener('change',()=>renderStrengthAnalysis(daysAgoStr(30),daysAgoStr(60)));
 
