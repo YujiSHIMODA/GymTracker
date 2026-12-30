@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#28334A">
 <title>トレーニング記録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;
+  font-family:"Noto Sans JP",-apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;
   --bg:#EFEFEF;
   --surface:#FFFFFF;
   --surface-muted:#E3E1DC;
@@ -120,7 +123,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
   border-radius:9px;
 }
 .previous{background:var(--gold-soft);border:1px solid var(--gold-border);border-radius:10px;padding:11px;color:#8A5E14;font-size:13px;margin-top:10px}
-.record{border-top:1px solid var(--border);padding:13px 0}.record:first-child{border-top:0}.record strong{display:block;color:var(--navy)}.muted{color:var(--ink-sub);font-size:12px}.record .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.smallbtn{padding:6px 10px;font-size:12px;background:var(--surface-muted);color:#3C5169;border:1px solid var(--border)}
+.record{border-top:1px solid var(--border);padding:13px 0}.record:first-child{border-top:0}.record strong{display:block;color:var(--navy);font-weight:700}.muted{color:var(--ink-sub);font-size:12px}.record .row{display:flex;justify-content:space-between;gap:8px;align-items:center}.smallbtn{padding:6px 10px;font-size:12px;background:var(--surface-muted);color:#3C5169;border:1px solid var(--border)}
 .btn-group{display:flex;gap:6px;flex-shrink:0}
 .edit-panel{margin-top:10px;padding:12px;border-radius:12px;background:#FFFFFF;border:1px solid var(--gold-border)}
 .edit-set-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:6px}
@@ -187,48 +190,55 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
   display:inline-flex;
   align-items:center;
   gap:4px;
-  padding:4px 8px;
-  border-radius:8px;
-  background:#FFFFFF;
-  border:1px solid var(--border);
+  padding:4px 12px;
+  border-radius:999px;
+  background:#F7F3EA;
+  border:1px solid #E6D9C4;
   font-size:12.5px;
   color:var(--ink);
   font-variant-numeric:tabular-nums;
 }
 .set-chip b{color:var(--gold);font-size:11px}
+.date-group{background:#FFFFFF;border:1px solid var(--border);border-radius:18px;overflow:hidden;margin:14px 0}
+.date-group:first-child{margin-top:6px}
 .date-group-head{
   font-size:13px;
   font-weight:600;
   letter-spacing:.06em;
   color:#EFEFEF;
-  background:linear-gradient(90deg,var(--navy),var(--navy-hover));
-  border-left:4px solid var(--gold);
-  padding:9px 12px;
-  border-radius:10px;
-  margin:20px 0 8px;
+  background:#28334A;
+  padding:12px 14px;
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
-.date-group-head:first-child{margin-top:6px}
-.date-group-head .muted{color:#CBA381;font-size:11.5px;letter-spacing:.08em}
+.date-group-count{background:#EFEFEF;color:#28334A;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:500;letter-spacing:0}
+.date-group .record{padding:12px 14px;border-top:1px solid #EEE7DA}
+.date-group .record:first-of-type{border-top:0}
 
 /* 履歴タブ概要 */
-.history-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
-.history-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-weight:400;min-width:0;overflow:hidden}
-.history-overview-card:nth-child(3){grid-column:1/-1}
-.history-overview-card:nth-child(3) .history-overview-lines{display:flex;flex-wrap:wrap;gap:2px 18px}
-.history-overview-label{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:10px;font-weight:600}
-.history-overview-lines{font-variant-numeric:tabular-nums;font-weight:400;white-space:normal;overflow-wrap:break-word}
-.ov-row{display:flex;align-items:baseline;gap:7px;padding:5px 0;border-top:1px solid #EFE9DD;min-width:0}
-.ov-row:first-child{border-top:0;padding-top:0}
-.ov-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0;align-self:center}
+.history-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.history-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:14px;padding:10px 8px;font-weight:400;min-width:0;overflow:hidden}
+.history-overview-label{font-size:11px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;font-weight:600}
+.history-overview-lines{font-variant-numeric:tabular-nums}
+.ov-block{border-top:1px solid #EFE9DD}
+.ov-block:first-child{border-top:0}
+.ov-row{display:block;width:100%;background:none;border:0;padding:6px 0;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.ov-row-top{display:flex;align-items:center;gap:5px}
+.ov-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
 .ov-name{font-size:12px;color:var(--ink-sub);white-space:nowrap}
-.ov-num{font-size:26px;line-height:1.05;font-weight:300;letter-spacing:.01em;margin-left:auto}
+.ov-chevron{color:var(--gold);font-size:11px;margin-left:auto;transition:transform .3s ease}
+.ov-block.open .ov-chevron{transform:rotate(180deg)}
+.ov-num-line{display:block;text-align:right;margin-top:1px}
+.ov-num{font-size:19px;line-height:1.15;font-weight:700;letter-spacing:.01em}
 .ov-unit{font-size:11px;color:var(--ink-sub)}
-.history-overview-lines .diff{font-size:12px;color:var(--ink-sub);font-weight:400}
-.history-overview-card:nth-child(3) .ov-row{border-top:0;padding:2px 0;flex:1 1 auto}
-.history-overview-note{font-size:11px;color:var(--ink-sub);margin-top:8px;line-height:1.45;font-weight:400}
+.ov-date{display:block;text-align:right;font-size:11px;color:var(--ink-sub)}
+.history-overview-lines .diff{font-size:11px;color:var(--ink-sub);font-weight:400}
+.ov-detail{margin-left:10px;border-left:2px solid #E6D9C4;padding-left:8px;overflow:hidden;max-height:0;transition:max-height .35s ease}
+.ov-block.open .ov-detail{max-height:340px}
+.ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:3px 0;font-size:11.5px;color:var(--ink-sub)}
+.ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap;margin-left:auto}
+.ov-sub-date{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub)}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
 .history-filter-card{border-color:var(--gold-border);background:var(--gold-soft);padding:10px;margin:8px 0}
 .history-filter-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px}
@@ -291,7 +301,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 .hist-sub{font-size:12.5px;color:#3C5169;margin:2px 0;font-variant-numeric:tabular-nums}
 .hist-sub b{color:var(--navy)}
 .run-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:12px;color:var(--ink-sub);margin-top:4px}
-@media(min-width:600px){.history-overview{grid-template-columns:repeat(3,minmax(0,1fr))}.history-overview-card:nth-child(3){grid-column:auto}.history-overview-card:nth-child(3) .history-overview-lines{display:block}body{padding-inline:22px}.tab{font-size:12px;padding:11px 4px}.subtab,.hsubtab{font-size:12px}}
+@media(min-width:600px){body{padding-inline:22px}.tab{font-size:12px;padding:11px 4px}.subtab,.hsubtab{font-size:12px}}
 </style>
 </head>
 <body>
@@ -632,7 +642,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <!-- カテゴリ別タブ：日付降順＆セットグルーピング表示 -->
   <div id="historyCategoryView" class="hidden">
     <div class="card history-filter-card hidden" id="categoryFilterBar">
-      <div class="history-filter-row">
+      <div class="history-filter-row" id="strengthFilterRow">
         <div>
           <label for="historyBodyPartFilter">部位</label>
           <select id="historyBodyPartFilter"><option value="">すべての部位</option></select>
@@ -640,6 +650,12 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
         <div>
           <label for="historyExerciseFilter">種目</label>
           <select id="historyExerciseFilter"><option value="">すべての種目</option></select>
+        </div>
+      </div>
+      <div class="history-filter-row hidden" id="runFilterRow" style="grid-template-columns:minmax(0,1fr)">
+        <div>
+          <label for="historyRunClassFilter">ラン種別</label>
+          <select id="historyRunClassFilter"><option value="">すべてのラン種別</option></select>
         </div>
       </div>
     </div>
@@ -685,7 +701,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v41';
+const APP_VERSION='v42';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1692,11 +1708,12 @@ function renderCategoryHistory(){
   const targetCat=catMap[historySubTab];
   let list=records.filter(r=>r.category===targetCat);
 
-  // 筋トレタブのみ種目絞り込みを表示
   const filterBar=$('categoryFilterBar');
   const exSel=$('historyExerciseFilter');
   if(targetCat==='筋トレ'){
     filterBar.classList.remove('hidden');
+    $('strengthFilterRow').classList.remove('hidden');
+    $('runFilterRow').classList.add('hidden');
     const partSel=$('historyBodyPartFilter');
     const prevPart=partSel.value;
     const presentParts=BODY_PARTS.filter(part=>list.some(r=>recordBodyPart(r)===part));
@@ -1713,6 +1730,16 @@ function renderCategoryHistory(){
     }).join('');
     if(exList.includes(prevVal)) exSel.value=prevVal;
     if(exSel.value) list=list.filter(r=>r.exercise===exSel.value);
+  }else if(targetCat==='ランニング'){
+    filterBar.classList.remove('hidden');
+    $('strengthFilterRow').classList.add('hidden');
+    $('runFilterRow').classList.remove('hidden');
+    const rcSel=$('historyRunClassFilter');
+    const prevRc=rcSel.value;
+    const presentClasses=RUN_CLASSES.filter(c=>list.some(r=>recordRunClass(r)===c));
+    rcSel.innerHTML='<option value="">すべてのラン種別</option>'+presentClasses.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join('');
+    if(presentClasses.includes(prevRc)) rcSel.value=prevRc;
+    if(rcSel.value) list=list.filter(r=>recordRunClass(r)===rcSel.value);
   }else{
     filterBar.classList.add('hidden');
   }
@@ -1739,58 +1766,86 @@ function renderCategoryHistory(){
     const dateStr=normalizeDateStr(rawDateStr);
     const [y,m,d]=dateStr.split('-');
     const dow=(y&&m&&d)?dowNames[new Date(Number(y),Number(m)-1,Number(d)).getDay()]:'';
-    html+=`<div class="date-group-head"><span>${esc(dateStr)}${dow?`（${dow}）`:''}</span><span class="muted">${items.length}件</span></div>`;
+    html+=`<div class="date-group"><div class="date-group-head"><span>${esc(dateStr)}${dow?`（${dow}）`:''}</span><span class="date-group-count">${items.length}件</span></div>`;
     html+=items.map(r=>formatRecordCard(r,false)).join('');
+    html+='</div>';
   });
   box.innerHTML=html;
   bindDeleteButtons(box);
 }
 $('historyExerciseFilter').addEventListener('change',renderCategoryHistory);
 $('historyBodyPartFilter').addEventListener('change',renderCategoryHistory);
+$('historyRunClassFilter').addEventListener('change',renderCategoryHistory);
 
 function renderHistoryOverview(){
   const box=$('historyOverview');
   if(!box) return;
   const cats=[
-    {key:'筋トレ',label:'筋トレ',byDay:true,color:'#28334A'},
-    {key:'ランニング',label:'ラン',byDay:false,color:'#B47F24'},
-    {key:'グループレッスン',label:'レッスン',byDay:false,color:'#3C5169'}
+    {key:'ランニング',label:'ラン',color:'#B47F24',unit:'回',
+     subs:RUN_CLASSES.map(c=>({label:c,match:r=>recordRunClass(r)===c}))},
+    {key:'グループレッスン',label:'レッスン',color:'#3C5169',unit:'回',
+     subs:['Group Fight','UBOUND'].map(c=>({label:c,match:r=>normalizeLessonExercise(r.exercise)===c}))},
+    {key:'筋トレ',label:'筋トレ',color:'#28334A',unit:'セット',
+     subs:BODY_PARTS.map(p=>({label:p,match:r=>recordBodyPart(r)===p}))}
   ];
   const now=new Date();
   const curYm=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
   const prevDate=new Date(now.getFullYear(),now.getMonth()-1,1);
   const prevYm=`${prevDate.getFullYear()}-${String(prevDate.getMonth()+1).padStart(2,'0')}`;
   const todayDay=now.getDate();
-  const countOf=(recs,byDay)=>byDay?new Set(recs.map(r=>normalizeDateStr(r.date))).size:recs.length;
+  const isStrength=c=>c.key==='筋トレ';
+  const amountOf=(c,recs)=>isStrength(c)?recs.reduce((sum,r)=>sum+setsCountOf(r),0):recs.length;
+  const lastOf=recs=>recs.length?recs.map(r=>normalizeDateStr(r.date)).sort().pop():null;
   const stats=cats.map(c=>{
-    const recs=records.filter(r=>r.category===c.key&&r.date).sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
-    const dates=[...new Set(recs.map(r=>normalizeDateStr(r.date)))].sort();
+    const recs=records.filter(r=>r.category===c.key&&r.date);
     const cur=recs.filter(r=>normalizeDateStr(r.date).slice(0,7)===curYm);
     const prevSame=recs.filter(r=>{const d=normalizeDateStr(r.date);return d.slice(0,7)===prevYm&&Number(d.slice(8,10))<=todayDay});
-    const lastDate=dates.length?dates[dates.length-1]:null;
-    const gaps=[];
-    for(let i=1;i<dates.length;i++){
-      const a=new Date(dates[i-1]+'T00:00:00'), b=new Date(dates[i]+'T00:00:00');
-      gaps.push(Math.round((b-a)/86400000));
-    }
-    gaps.sort((a,b)=>a-b);
-    const median=gaps.length?(gaps.length%2?gaps[(gaps.length-1)/2]:(gaps[gaps.length/2-1]+gaps[gaps.length/2])/2):null;
-    return {...c,recs,total:countOf(recs,c.byDay),cur:countOf(cur,c.byDay),prevSame:countOf(prevSame,c.byDay),lastDate,since:lastDate?daysBetweenToday(lastDate):null,median};
+    return {...c,
+      total:amountOf(c,recs),cur:amountOf(c,cur),prevSame:amountOf(c,prevSame),
+      lastDate:lastOf(recs),
+      subs:c.subs.map(sub=>{
+        const sRecs=recs.filter(sub.match);
+        const sCur=sRecs.filter(r=>normalizeDateStr(r.date).slice(0,7)===curYm);
+        return {label:sub.label,total:amountOf(c,sRecs),cur:amountOf(c,sCur),lastDate:lastOf(sRecs)};
+      })};
   });
-  const allDates=records.filter(r=>r.date).map(r=>normalizeDateStr(r.date)).sort();
-  const startNote=allDates.length?`${Number(allDates[0].slice(0,4))}年${Number(allDates[0].slice(5,7))}月から`:'記録はまだありません';
   const diffFmt=d=>` <span class="diff">(${d>0?'+':''}${d})</span>`;
-  const abnormal=stats.filter(st=>st.since!=null&&st.median&&st.since>=Math.max(st.median*2,st.median+4));
-  const intervalNote=abnormal.length?abnormal.map(st=>{
-    const lo=Math.max(1,Math.floor(st.median)), hi=Math.max(lo,Math.ceil(st.median));
-    return `${st.label}は通常${lo===hi?lo:lo+'〜'+hi}日間隔`;
-  }).join('、'):'';
-  const ovRow=(st,num,unit,extra='')=>`<div class="ov-row"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-num" style="color:${st.color}">${num}</span><span class="ov-unit">${unit}</span>${extra}</div>`;
-  box.innerHTML=`
-    <div class="history-overview-card"><div class="history-overview-label">累計</div><div class="history-overview-lines">${stats.map(st=>ovRow(st,st.total,'回')).join('')}</div><div class="history-overview-note">${startNote}</div></div>
-    <div class="history-overview-card"><div class="history-overview-label">今月</div><div class="history-overview-lines">${stats.map(st=>ovRow(st,st.cur,'回',diffFmt(st.cur-st.prevSame))).join('')}</div><div class="history-overview-note">先月の同日までとの差</div></div>
-    <div class="history-overview-card"><div class="history-overview-label">前回から</div><div class="history-overview-lines">${stats.map(st=>st.since==null?ovRow(st,'—','未記録'):ovRow(st,st.since,'日')).join('')}</div>${intervalNote?`<div class="history-overview-note">${intervalNote}</div>`:''}</div>`;
-
+  const agoFmt=dateStr=>{
+    if(!dateStr) return '—';
+    const d=daysBetweenToday(dateStr);
+    if(d===0) return '今日';
+    if(d===1) return '昨日';
+    return `${d}日前`;
+  };
+  const mdFmt=dateStr=>dateStr?`(${Number(dateStr.slice(5,7))}/${Number(dateStr.slice(8,10))})`:'';
+  const subHtml=(st,mode)=>st.subs.map(sub=>{
+    if(mode==='last'){
+      return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${agoFmt(sub.lastDate)}</b>${sub.lastDate?`<span class="ov-sub-date">${mdFmt(sub.lastDate)}</span>`:''}</div>`;
+    }
+    return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${(mode==='cur'?sub.cur:sub.total).toLocaleString()}</b></div>`;
+  }).join('');
+  const blockHtml=(st,mode)=>{
+    let numLine;
+    if(mode==='last'){
+      numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${agoFmt(st.lastDate)}</span></span>${st.lastDate?`<span class="ov-date">${mdFmt(st.lastDate)}</span>`:''}`;
+    }else{
+      const val=mode==='cur'?st.cur:st.total;
+      numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${mode==='cur'?diffFmt(st.cur-st.prevSame):''}</span></span>`;
+    }
+    return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
+      <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
+      ${numLine}</button>
+      <div class="ov-detail">${subHtml(st,mode)}</div></div>`;
+  };
+  const cardHtml=(label,mode)=>`<div class="history-overview-card"><div class="history-overview-label">${label}</div><div class="history-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
+  box.innerHTML=cardHtml('累計','total')+cardHtml('今月','cur')+cardHtml('最終実施日','last');
+  box.querySelectorAll('.ov-row').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const block=btn.closest('.ov-block');
+      const open=block.classList.toggle('open');
+      btn.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
 }
 function renderHistory(){
   const isCommon=historySubTab==='common';
