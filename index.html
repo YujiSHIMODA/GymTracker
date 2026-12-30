@@ -239,7 +239,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <header>
   <div class="header-row">
     <div>
-      <h1>トレーニング記録v30</h1>
+      <h1>トレーニング記録v36</h1>
       <div id="todayPlan" class="today-plan"></div>
     </div>
     <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
@@ -262,8 +262,8 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div class="card">
   <label for="exercisePreset">種目を選択</label>
   <select id="exercisePreset"><option value="">部位から選択</option>
-    <optgroup label="胸"><option>ベンチプレス</option><option>インクラインチェストプレス</option><option>デクラインチェストプレス</option><option>ダンベルベンチプレス</option><option>チェストプレス</option><option>マシンチェストプレス</option></optgroup>
-    <optgroup label="背中"><option>ラットプルダウン</option><option>懸垂</option><option>ロウロウ</option><option>ロウイング</option><option>ベントオーバーロウ</option><option>シーテッドロウ</option><option>ビハインドネックラットプルダウン</option><option>ワイドラットプルダウン</option></optgroup>
+    <optgroup label="胸"><option>ベンチプレス</option><option>インクラインチェストプレス</option><option>デクラインチェストプレス</option><option>ダンベルベンチプレス</option><option>チェストプレス</option><option>マシンチェストプレス</option><option>ディップス</option></optgroup>
+    <optgroup label="背中"><option>ラットプルダウン</option><option>懸垂</option><option>ロウロウ</option><option>ロウイング</option><option>ベントオーバーロウ</option><option>シーテッドロウ</option><option>ビハインドネックラットプルダウン</option><option>ワイドラットプルダウン</option><option>ローロウ</option></optgroup>
     <optgroup label="脚"><option>バーベルスクワット</option><option>ボスウェイスクワット</option><option>ブルガリアンスクワット</option><option>ルーマニアンデッドリフト</option><option>レッグプレス</option></optgroup>
     <optgroup label="肩"><option>サイドレイズ</option><option>リアレイズ</option><option>ミリタリープレス</option><option>ショルダープレス</option><option>ダンベルショルダープレス</option><option>スミスマシンショルダープレス</option><option>ビハインドネックプレス</option><option>フェイスプル</option><option>リアデルト</option></optgroup>
     <optgroup label="臀部"><option>ヒップスラスト</option><option>ヒップアブダクション（外転）</option><option>ヒップアブダクション（内転）</option></optgroup>
@@ -426,9 +426,20 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 
   <!-- ラン分析 -->
   <div id="a-running" class="card hidden">
-    <div class="row" style="gap:8px;align-items:center">
-      <strong style="color:var(--navy);font-size:14px">心肺適応・ペース＆持久力分析</strong>
-      <span id="runningLastBadge" class="status-badge">最終: -</span>
+    <div class="row" style="gap:8px;align-items:flex-end">
+      <div style="flex:1;min-width:0">
+        <label for="analysisRunClass" style="margin-top:0">ラン種別</label>
+        <select id="analysisRunClass">
+          <option value="ALL">すべて</option>
+          <option value="HIIT">HIIT</option>
+          <option value="テンポ">テンポ</option>
+          <option value="ゾーン2">ゾーン2</option>
+          <option value="ロング">ロング</option>
+          <option value="軽め">軽め</option>
+          <option value="ウォームアップ">ウォームアップ</option>
+        </select>
+      </div>
+      <span id="runningLastBadge" class="status-badge" style="margin-bottom:2px">最終: -</span>
     </div>
     <div id="runningKpi" class="kpi-grid"></div>
     <div class="chart-box">
@@ -600,11 +611,11 @@ const GAS_URL_KEY='gymTrackerGasUrl_v1';
 const GAS_TOKEN_KEY='gymTrackerGasToken_v1';
 const DEFAULT_GAS_URL='';
 const DEFAULT_GAS_TOKEN='';
-const RUN_NUM_FIELDS=['distance','duration','movingDuration','pace','hrEfficiency','avgHr','maxHr','zone1','zone2','zone3','zone4','zone5','calories','cadenceAvg','cadenceMax','stride','power','verticalOscillation','groundContactTime','verticalRatio','moderateMin','vigorousMin','steps','inclineRate','speedKmh'];
+const RUN_NUM_FIELDS=['distance','duration','movingDuration','pace','hrEfficiency','avgHr','maxHr','zone1','zone2','zone3','zone4','zone5','calories','cadenceAvg','cadenceMax','stride','power','verticalOscillation','groundContactTime','verticalRatio','moderateMin','vigorousMin','steps','inclineRate','speedKmh','mainDuration','mainDistance','mainAvgHr'];
 
 const BODY_PART_MAP={
-  'ベンチプレス':'胸','インクラインチェストプレス':'胸','デクラインチェストプレス':'胸','ダンベルベンチプレス':'胸','チェストプレス':'胸','マシンチェストプレス':'胸',
-  'ラットプルダウン':'背中','懸垂':'背中','ロウロウ':'背中','ロウイング':'背中','ベントオーバーロウ':'背中','シーテッドロウ':'背中','ビハインドネックラットプルダウン':'背中','ワイドラットプルダウン':'背中',
+  'ベンチプレス':'胸','インクラインチェストプレス':'胸','デクラインチェストプレス':'胸','ダンベルベンチプレス':'胸','チェストプレス':'胸','マシンチェストプレス':'胸','ディップス':'胸',
+  'ラットプルダウン':'背中','懸垂':'背中','ロウロウ':'背中','ロウイング':'背中','ベントオーバーロウ':'背中','シーテッドロウ':'背中','ビハインドネックラットプルダウン':'背中','ワイドラットプルダウン':'背中','ローロウ':'背中',
   'バーベルスクワット':'脚','ボスウェイスクワット':'脚','ブルガリアンスクワット':'脚','ルーマニアンデッドリフト':'脚','レッグプレス':'脚',
   'サイドレイズ':'肩','リアレイズ':'肩','ミリタリープレス':'肩','ショルダープレス':'肩','ダンベルショルダープレス':'肩','スミスマシンショルダープレス':'肩','ビハインドネックプレス':'肩','フェイスプル':'肩','リアデルト':'肩',
   'ヒップスラスト':'臀部','ヒップアブダクション（外転）':'臀部','ヒップアブダクション（内転）':'臀部',
@@ -616,6 +627,27 @@ function resolveBodyPart(exercise,part){
   return BODY_PART_MAP[String(exercise||'').trim()]||'その他';
 }
 function recordBodyPart(r){return resolveBodyPart(r&&r.exercise,r&&r.bodyPart)}
+
+// ラン種別（6分類）。入力画面には出さず内部判定・保持し、履歴の編集画面で修正できる
+const RUN_CLASSES=['HIIT','テンポ','ゾーン2','ロング','軽め','ウォームアップ'];
+function classifyRun(r){
+  if(!r) return '軽め';
+  const memo=String(r.memo||'');
+  const z4=Number(r.zone4)||0, z5=Number(r.zone5)||0;
+  const mainMin=(r.mainDuration!=null&&r.mainDuration!==''&&Number(r.mainDuration)>0)?Number(r.mainDuration):Number(r.duration)||0;
+  const mainHr=(r.mainAvgHr!=null&&r.mainAvgHr!==''&&Number(r.mainAvgHr)>0)?Number(r.mainAvgHr):Number(r.avgHr)||0;
+  if(/HIIT/i.test(memo) || z5>=2 || (z4+z5>=5 && mainHr>=140)) return 'HIIT';
+  if(mainMin<=15) return 'ウォームアップ';
+  if(mainMin>60 && mainHr<=135) return 'ロング';
+  if(mainMin>=30 && mainHr<=135) return 'ゾーン2';
+  if(mainMin>=25 && mainHr>=136 && mainHr<=155) return 'テンポ';
+  return '軽め';
+}
+function resolveRunClass(r){
+  const c=String((r&&r.runClass)||'').trim();
+  return RUN_CLASSES.includes(c)?c:classifyRun(r);
+}
+function recordRunClass(r){return resolveRunClass(r)}
 
 const $=id=>document.getElementById(id);
 let records=load();
@@ -868,12 +900,14 @@ function normalizeRecords(raw){
     const rawMemo = getFieldByAliases(rec, ['memo','メモ']);
     const rawRpe = getFieldByAliases(rec, ['rpe','RPE']);
     const rawBodyPart = getFieldByAliases(rec, ['bodyPart','部位']);
+    const rawRunClass = getFieldByAliases(rec, ['runClass','ラン種別']);
 
     if(rawCat !== undefined) rec.category = String(rawCat).trim();
     if(rawEx !== undefined) rec.exercise = String(rawEx).trim();
     if(rawMemo !== undefined) rec.memo = String(rawMemo).trim();
     if(rawRpe !== undefined && !isNaN(Number(rawRpe))) rec.rpe = Number(rawRpe);
     if(rawBodyPart !== undefined && String(rawBodyPart).trim()) rec.bodyPart = String(rawBodyPart).trim();
+    if(rawRunClass !== undefined && String(rawRunClass).trim()) rec.runClass = String(rawRunClass).trim();
 
     const rawSets = getFieldByAliases(rec, ['sets','セット内容(JSON)','セット内容']);
     if(typeof rawSets==='string' && rawSets.trim().startsWith('[')){
@@ -899,6 +933,7 @@ function normalizeRecords(raw){
         if((rec.speedKmh==null||rec.speedKmh==='') && rec.speed!=null && rec.speed!=='') rec.speedKmh=Number(rec.speed);
         if((rec.inclineRate==null||rec.inclineRate==='') && rec.incline!=null && rec.incline!=='') rec.inclineRate=Number(rec.incline)/100;
         if(!rec.exercise) rec.exercise='屋外ラン';
+        rec.runClass=resolveRunClass(rec);
       }
       if(rec.category==='グループレッスン'){
         ['duration','avgHr','maxHr','zone1','zone2','zone3','zone4','zone5','calories','moderateMin','vigorousMin','steps'].forEach(k=>{
@@ -1182,6 +1217,7 @@ $('saveRunning').addEventListener('click',()=>{
  if(rec.speedKmh==null) rec.speedKmh=derived.speedKmh;
  rec.speed=rec.speedKmh;
  rec.incline=rec.inclineRate!=null?Math.round(rec.inclineRate*1000)/10:null;
+ rec.runClass=classifyRun(rec);
  records.push(rec);persist();sendToGas({action:'append',record:rec});
  clearRunningForm();
  showToast('保存しました：'+rec.exercise,rec.date);
@@ -1237,7 +1273,8 @@ function buildEditFormHtml(r){
       <div style="margin-top:8px"><label style="margin-top:0">RPE (1〜10)</label><input type="number" min="1" max="10" step="1" inputmode="numeric" id="ed_rpe_${esc(r.id)}" value="${r.rpe??''}"></div>`;
   }else if(r.category==='ランニング'){
     const edNum=(label,key,step)=>`<div><label>${label}</label><input type="number" min="0" step="${step}" inputmode="decimal" id="ed_${key}_${esc(r.id)}" value="${r[key]??''}"></div>`;
-    fieldsHtml+=`<div class="grid">
+    fieldsHtml+=`<div style="margin-top:8px"><label style="margin-top:0">ラン種別</label><select id="ed_runClass_${esc(r.id)}">${RUN_CLASSES.map(c=>`<option ${c===recordRunClass(r)?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div class="grid">
       <div><label>開始時刻</label><input type="time" id="ed_startTime_${esc(r.id)}" value="${esc(r.startTime||'')}"></div>
       ${edNum('距離 (km)','distance','0.01')}
     </div>
@@ -1258,9 +1295,10 @@ function buildEditFormHtml(r){
       <div class="grid3">${edNum('平均パワー (W)','power','1')}${edNum('上下動 (cm)','verticalOscillation','0.1')}${edNum('接地時間 (ms)','groundContactTime','1')}</div>
       <div class="grid3">${edNum('上下動比 (%)','verticalRatio','0.1')}${edNum('中強度 (分)','moderateMin','1')}${edNum('高強度 (分)','vigorousMin','1')}</div>
       <div class="grid3">${edNum('歩数','steps','1')}${edNum('傾斜率','inclineRate','0.001')}${edNum('時速 (km/h)','speedKmh','0.1')}</div>
+      <div class="grid3">${edNum('メイン時間 (分)','mainDuration','0.1')}${edNum('メイン距離 (km)','mainDistance','0.01')}${edNum('メイン平均心拍','mainAvgHr','1')}</div>
       <div><label>トレーニング効果</label><input type="text" id="ed_trainingEffect_${esc(r.id)}" value="${esc(r.trainingEffect||'')}"></div>
     </details>
-    <p class="hint">ペースと心拍効率は保存時に自動計算されます。</p>`;
+    <p class="hint">ペースと心拍効率は保存時に自動計算されます。ラン種別は自動判定が初期値で、ここで修正できます。</p>`;
   }else{
     const edNum=(label,key,step)=>`<div><label>${label}</label><input type="number" min="0" step="${step}" inputmode="decimal" id="ed_${key}_${esc(r.id)}" value="${r[key]??''}"></div>`;
     fieldsHtml+=`<div class="grid">
@@ -1316,7 +1354,8 @@ function formatRecordCard(r,showCategoryBadge=true){
       r.steps!=null?`歩数 ${Number(r.steps).toLocaleString()}歩`:'',
       r.inclineRate!=null?`傾斜 ${(Number(r.inclineRate)*100).toFixed(1)}%`:'',
       r.speedKmh!=null?`時速 ${Number(r.speedKmh).toFixed(1)}km/h`:'',
-      r.trainingEffect?`トレーニング効果 ${esc(r.trainingEffect)}`:''
+      r.trainingEffect?`トレーニング効果 ${esc(r.trainingEffect)}`:'',
+      r.mainDuration!=null?`メイン ${Math.round(r.mainDuration*10)/10}分${r.mainDistance!=null?' / '+r.mainDistance+'km':''}${r.mainAvgHr!=null?' / 平均心拍 '+r.mainAvgHr+'bpm':''}`:''
     ].filter(Boolean);
     const legacy=(r.movingDuration==null && zoneTotal===0 && (r.warmup!=null||r.runDuration!=null||r.cooldown!=null))
       ? `<div class="muted">（旧形式）ウォームアップ ${r.warmup??0}分 / ラン ${r.runDuration??r.duration??0}分 / クールダウン ${r.cooldown??0}分</div>`:'';
@@ -1344,7 +1383,7 @@ function formatRecordCard(r,showCategoryBadge=true){
       ${zoneBarHtml(r)}
       ${detailItems.length?`<div class="run-detail-grid">${detailItems.map(x=>`<span>${x}</span>`).join('')}</div>`:''}`;
   }
-  const catDisplay=r.category==='筋トレ'?recordBodyPart(r):({'ランニング':'ラン','グループレッスン':'レッスン'}[r.category]||r.category);
+  const catDisplay=r.category==='筋トレ'?recordBodyPart(r):r.category==='ランニング'?('ラン・'+recordRunClass(r)):({'グループレッスン':'レッスン'}[r.category]||r.category);
   const catLabel=showCategoryBadge?` <span class="muted">(${esc(catDisplay)})</span>`:'';
   const startLabel=r.startTime?` <span class="muted">${esc(r.startTime)}開始</span>`:'';
   const meta=[r.rpe!=null?`RPE ${r.rpe}`:'',esc(r.memo)].filter(Boolean).join('　');
@@ -1445,7 +1484,7 @@ function bindDeleteButtons(scopeEl){
             updated.bodyPart=$(`ed_bodyPart_${rec.id}`)?.value||recordBodyPart(rec);
           }else if(rec.category==='ランニング'){
             updated.startTime=$(`ed_startTime_${rec.id}`)?.value||'';
-            ['distance','duration','movingDuration','avgHr','maxHr','calories',...RUN_DETAIL_IDS].forEach(k=>{
+            ['distance','duration','movingDuration','avgHr','maxHr','calories','mainDuration','mainDistance','mainAvgHr',...RUN_DETAIL_IDS].forEach(k=>{
               updated[k]=numOrNull($(`ed_${k}_${rec.id}`)?.value);
             });
             if(updated.duration==null) updated.duration=updated.movingDuration;
@@ -1457,6 +1496,7 @@ function bindDeleteButtons(scopeEl){
             updated.speed=updated.speedKmh;
             updated.incline=updated.inclineRate!=null?Math.round(updated.inclineRate*1000)/10:null;
             updated.trainingEffect=$(`ed_trainingEffect_${rec.id}`)?.value.trim()||'';
+            updated.runClass=$(`ed_runClass_${rec.id}`)?.value||recordRunClass(updated);
             updated.warmup=null;updated.runDuration=null;updated.cooldown=null;
           }else{
             updated.startTime=$(`ed_startTime_${rec.id}`)?.value||'';
@@ -2000,7 +2040,8 @@ function renderStrengthAnalysis(d30,d60){
 $('analysisExercise').addEventListener('change',()=>renderStrengthAnalysis(daysAgoStr(30),daysAgoStr(60)));
 
 function renderRunningAnalysis(d30,d60){
-  const rRecs=records.filter(r=>r.category==='ランニング').sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
+  const runClassFilter=($('analysisRunClass')&&$('analysisRunClass').value)||'ALL';
+  const rRecs=records.filter(r=>r.category==='ランニング' && (runClassFilter==='ALL' || recordRunClass(r)===runClassFilter)).sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
   const lastRun=rRecs[rRecs.length-1];
   $('runningLastBadge').textContent=lastRun?formatElapsedBadge(lastRun.date):'最終: ラン未記録';
 
@@ -2162,6 +2203,7 @@ function renderGroupAnalysis(){
     : '<p class="muted" style="margin:6px 0">レッスンの記録がまだありません。</p>';
 }
 $('analysisGroupSelect').addEventListener('change',renderGroupAnalysis);
+$('analysisRunClass').addEventListener('change',()=>renderRunningAnalysis(daysAgoStr(30),daysAgoStr(60)));
 
 async function download(blob,name){const file=new File([blob],name,{type:blob.type||'application/octet-stream'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e.name==='AbortError')return}}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
 function readFileText(file){if(file.text)return file.text();return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result));reader.onerror=()=>reject(reader.error);reader.readAsText(file)})}
@@ -2178,14 +2220,15 @@ const GARMIN_CSV_COLS=[
   ['平均ストライド(m)','stride'],['平均パワー(W)','power'],['上下動(cm)','verticalOscillation'],
   ['接地時間(ms)','groundContactTime'],['上下動比(%)','verticalRatio'],
   ['トレーニング効果','trainingEffect'],['中強度(分)','moderateMin'],['高強度(分)','vigorousMin'],
-  ['歩数','steps'],['傾斜率','inclineRate'],['時速','speedKmh']
+  ['歩数','steps'],['傾斜率','inclineRate'],['時速','speedKmh'],
+  ['ラン種別','runClass'],['メイン時間(分)','mainDuration'],['メイン距離(km)','mainDistance'],['メイン平均心拍','mainAvgHr']
 ];
 function csvCell(v){return '"'+String(v??'').replace(/"/g,'""')+'"'}
 $('csv').addEventListener('click',()=>{
   const head=[...labels,...GARMIN_CSV_COLS.map(c=>c[0])];
   const lines=[head.join(','),...records.map(r=>{
     const base=cols.map(k=>csvCell(k==='sets'?JSON.stringify(r.sets??(r.category==='筋トレ'?[{weight:r.weight??null,reps:r.reps??null}]:[])):k==='bodyPart'?(r.category==='筋トレ'?recordBodyPart(r):''):r[k]));
-    const garmin=GARMIN_CSV_COLS.map(c=>csvCell((r.category==='ランニング'||r.category==='グループレッスン')?r[c[1]]:''));
+    const garmin=GARMIN_CSV_COLS.map(c=>csvCell(c[1]==='runClass'?(r.category==='ランニング'?recordRunClass(r):''):(r.category==='ランニング'||r.category==='グループレッスン')?r[c[1]]:''));
     return [...base,...garmin].join(',');
   })];
   download(new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}),`record-${dateSuffix()}.csv`);
@@ -2247,9 +2290,10 @@ $('csvImport').addEventListener('change',async e=>{
           calories:num(get(x,'カロリー')||get(x,'消費カロリーkcal')),trainingEffect:get(x,'トレーニング効果')||'',
           memo:get(x,'メモ')||'',rpe:null};
         GARMIN_CSV_COLS.forEach(([label,key])=>{
-          if(key==='startTime'||key==='trainingEffect') return;
+          if(key==='startTime'||key==='trainingEffect'||key==='runClass') return;
           rec[key]=num(get(x,label));
         });
+        rec.runClass=get(x,'ラン種別')||'';
         if(rec.pace==null||rec.hrEfficiency==null||rec.speedKmh==null){
           const d=calcRunDerived(rec.distance,rec.movingDuration,rec.duration,rec.avgHr);
           if(rec.pace==null) rec.pace=d.pace;
