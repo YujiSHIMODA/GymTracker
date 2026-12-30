@@ -219,7 +219,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 
 /* 分析タブ共通概要 */
 .analysis-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:8px}
-.analysis-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-weight:400;min-width:0;overflow:hidden}
+.analysis-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:8px 10px;font-weight:400;min-width:0;overflow:hidden}
 .analysis-overview-label{font-size:11px;letter-spacing:.1em;white-space:nowrap;color:var(--gold);margin-bottom:2px;font-weight:600}
 .analysis-overview-lines{font-variant-numeric:tabular-nums}
 .ov-block{border-top:1px solid #EFE9DD}
@@ -235,9 +235,11 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-num{font-size:20px;line-height:1.15;font-weight:700;letter-spacing:.01em}
 .ov-unit{font-size:11px;color:var(--ink-sub)}
 .ov-date{display:inline;font-size:12px;color:var(--ink-sub);white-space:nowrap;margin-left:-8px}
-.ov-vol{font-size:13px;color:var(--ink-sub);white-space:nowrap}
+.ov-vol{font-size:13px;color:var(--ink-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
 .ov-vol b{color:var(--navy);font-weight:700}
-.ov-sub-vol{font-size:12px;color:var(--ink-sub);white-space:nowrap}
+.ov-sub-vol{font-size:12px;color:var(--ink-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ov-sub-vol .diff{font-size:11px}
+.ov-count-col{flex:0 0 102px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .ov-sub-vol b{color:var(--navy);font-weight:700}
 .ov-sub-right{display:flex;align-items:baseline;gap:14px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .analysis-overview-lines .diff{font-size:12px;color:var(--ink-sub);font-weight:400}
@@ -247,14 +249,15 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap}
 .ov-sub-date{font-size:11px;color:var(--ink-sub);white-space:nowrap}
 .ov-sub-last{white-space:nowrap}
-/* 今週・今月カードは数字を左揃え（種目名の右側に固定位置から） */
+/* 今週・今月・累計カードは数字を左揃え（種目名の右側に固定位置から、セット数列幅固定でボリュームの開始位置を揃える） */
 .ov-align-left .ov-row{justify-content:flex-start}
-.ov-align-left .ov-row-top{flex:0 0 82px}
+.ov-align-left .ov-row-top{flex:0 0 76px}
 .ov-align-left .ov-right{align-items:flex-start}
-.ov-align-left .ov-num-line{justify-content:flex-start}
-.ov-align-left .ov-sub{justify-content:flex-start}
+.ov-align-left .ov-num-line{justify-content:flex-start;gap:8px;flex-wrap:nowrap}
+.ov-align-left .ov-sub{justify-content:flex-start;flex-wrap:nowrap}
 .ov-align-left .ov-sub>span:first-child{flex:0 0 82px}
-.ov-align-left .ov-sub-right{margin-left:0;justify-content:flex-start}
+.ov-align-left .ov-sub>span.ov-sub-label-strength{flex:0 0 60px}
+.ov-align-left .ov-sub-right{margin-left:0;justify-content:flex-start;gap:8px;flex-wrap:nowrap}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
 .history-filter-card{border-color:var(--gold-border);background:var(--gold-soft);padding:10px;margin:8px 0}
 .history-filter-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr);gap:8px}
@@ -262,14 +265,6 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .history-filter-row label{font-size:11px;margin:0 0 3px}
 .history-filter-row select{min-height:44px;padding:8px 28px 8px 10px;background-position:right 9px center}
 .history-results-card{margin-top:8px}
-/* サマリーカード（各タブ上部） */
-.summary-card{padding:12px 14px}
-.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.summary-item{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:9px 10px;min-width:0}
-.summary-label{font-size:11px;color:var(--ink-sub);font-weight:700}
-.summary-val{font-size:16px;font-weight:800;color:var(--navy);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.3}
-.summary-sub{font-size:11px;color:var(--ink-sub);margin-top:2px;line-height:1.45;font-variant-numeric:tabular-nums}
-
 /* 分析タブ専用スタイル */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .kpi-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -330,10 +325,6 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 .subtab[data-asub="a-strength"].active,.hsubtab[data-hsub="strength"].active{background:var(--cat-strength);border-color:var(--cat-strength);color:#FFFFFF}
 .subtab[data-asub="a-running"].active,.hsubtab[data-hsub="running"].active{background:var(--cat-run);border-color:var(--cat-run);color:var(--ink)}
 .subtab[data-asub="a-group"].active,.hsubtab[data-hsub="group"].active{background:var(--cat-lesson);border-color:var(--cat-lesson);color:#FFFFFF}
-#summaryRunning .summary-val{color:var(--cat-run)}
-#summaryGroup .summary-val{color:var(--cat-lesson)}
-#summaryRunning .insight{border-left-color:var(--cat-run)}
-#summaryGroup .insight{border-left-color:var(--cat-lesson)}
 #a-running .kpi-val{color:var(--cat-run)}
 #a-group .kpi-val{color:var(--cat-lesson)}
 .record.cat-strength::before,.record.cat-run::before,.record.cat-lesson::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:3px;border-radius:3px}
@@ -342,10 +333,6 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 .record.cat-lesson::before{background:var(--cat-lesson)}
 .record.cat-run .hist-metric .hm-val{color:var(--cat-run)}
 .record.cat-lesson .hist-metric .hm-val{color:var(--cat-lesson)}
-.cat-dot{display:inline-block;width:7px;height:7px;border-radius:999px;margin-right:5px;vertical-align:1px}
-.cat-dot.cat-strength{background:var(--cat-strength)}
-.cat-dot.cat-run{background:var(--cat-run)}
-.cat-dot.cat-lesson{background:var(--cat-lesson)}
 @media(min-width:600px){body{padding-inline:22px}.tab{font-size:12px;padding:11px 4px}.subtab,.hsubtab{font-size:12px}}
 </style>
 </head>
@@ -383,7 +370,6 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="dateField"><div class="card"><label for="date">日付</label><input id="date" type="date"><div id="dateWarn" class="date-warn hidden"><span id="dateWarnBadge" class="status-badge err">過去の日付</span><button type="button" id="dateBackToday" class="tiny-link-btn">今日に戻す</button></div></div></div>
 
 <section id="strength" class="hidden">
-<div class="card summary-card" id="summaryStrength"></div>
 <div class="card">
   <label for="exercisePreset">種目を選択</label>
   <select id="exercisePreset"><option value="">部位から選択</option>
@@ -408,7 +394,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 </div>
 </section>
 
-<section id="running" class="hidden"><div class="card summary-card" id="summaryRunning"></div><div class="card">
+<section id="running" class="hidden"><div class="card">
   <p class="hint" style="margin-top:0">ランデータはGarminシートが正です。通常はGarmin形式データをシートへ貼り付けて上部の同期バッジをタップしてください。ここは手入力フォールバック用です。</p>
   <div class="grid">
     <div><label for="runType">種別</label><select id="runType"><option>屋外ラン</option><option>トレッドミル</option></select></div>
@@ -462,7 +448,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <div class="actions"><button id="saveRunning">この記録を保存</button><button class="secondary" id="clearRunning">入力クリア</button></div>
 </div></section>
 
-<section id="group" class="hidden"><div class="card summary-card" id="summaryGroup"></div><div class="card">
+<section id="group" class="hidden"><div class="card">
   <div class="grid">
     <div><label for="groupExercise">種別</label><select id="groupExercise"><option>Group Fight</option><option>UBOUND</option></select></div>
     <div><label for="groupStartTime">開始時刻</label><input id="groupStartTime" type="time"></div>
@@ -744,7 +730,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v47';
+const APP_VERSION='v48';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1533,7 +1519,7 @@ function formatRecordCard(r,showCategoryBadge=true){
   const catClass=r.category==='筋トレ'?'cat-strength':r.category==='ランニング'?'cat-run':r.category==='グループレッスン'?'cat-lesson':'';
   return `<div class="record ${catClass}">
     <div class="row">
-      <strong>${catClass?`<span class="cat-dot ${catClass}"></span>`:''}${esc(r.exercise||catDisplay)}${startLabel}${catLabel}</strong>
+      <strong>${esc(r.exercise||catDisplay)}${startLabel}${catLabel}</strong>
       <div class="btn-group">
         <button type="button" class="smallbtn" data-edit="${esc(r.id)}">${isEditing?'閉じる':'修正'}</button>
         <button type="button" class="smallbtn" data-del="${esc(r.id)}">削除</button>
@@ -1895,7 +1881,7 @@ function renderAnalysisOverview(){
       const vol=mode==='cur'?sub.volCur:(mode==='week'?sub.volWeek:sub.volTotal);
       const sDiff=mode==='cur'?diffFmt(sub.cur-sub.prevSame):(mode==='week'?diffFmt(sub.week-sub.prevWeekSame):'');
       const vDiff=mode==='cur'?volDiffFmt(sub.volCur-sub.volPrevSame):(mode==='week'?volDiffFmt(sub.volWeek-sub.volPrevWeekSame):'');
-      return `<div class="ov-sub"><span>${esc(sub.label)}</span><span class="ov-sub-right"><span><b>${v.toLocaleString()}</b> <span class="ov-unit">セット${sDiff}</span></span><span class="ov-sub-vol"><b>${volFmt(vol)}</b>${vDiff}</span></span></div>`;
+      return `<div class="ov-sub"><span class="ov-sub-label-strength">${esc(sub.label)}</span><span class="ov-sub-right"><span class="ov-count-col"><b>${v.toLocaleString()}</b> <span class="ov-unit">セット${sDiff}</span></span><span class="ov-sub-vol"><b>${volFmt(vol)}</b>${vDiff}</span></span></div>`;
     }
     return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}</b></div>`;
   }).join('');
@@ -1912,14 +1898,14 @@ function renderAnalysisOverview(){
         const vDiff=mode==='cur'?volDiffFmt(st.volCur-st.volPrevSame):(mode==='week'?volDiffFmt(st.volWeek-st.volPrevWeekSame):'');
         volHtml=`<span class="ov-vol"><b>${volFmt(vol)}</b>${vDiff}</span>`;
       }
-      numLine=`<span class="ov-right"><span class="ov-num-line"><span><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>${volHtml}</span></span>`;
+      numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-count-col"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>${volHtml}</span></span>`;
     }
     return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
       <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
       ${numLine}</button>
       <div class="ov-detail">${subHtml(st,mode)}</div></div>`;
   };
-  const cardHtml=(label,mode)=>`<div class="analysis-overview-card${(mode==='week'||mode==='cur')?' ov-align-left':''}"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
+  const cardHtml=(label,mode)=>`<div class="analysis-overview-card${mode!=='last'?' ov-align-left':''}"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
   box.innerHTML=cardHtml('今週','week')+cardHtml('今月','cur')+cardHtml('最終実施日','last')+cardHtml('累計','total');
   box.querySelectorAll('.ov-row').forEach(btn=>{
     btn.addEventListener('click',()=>{
@@ -1944,7 +1930,6 @@ function renderHistory(){
 function render(){
   $('total').textContent=records.length+'件';
   renderHistory();
-  renderTabSummaries();
 }
 
 // --- 分析ロジック ---
@@ -2041,8 +2026,32 @@ function xLabelIdx(n,maxLabels=6){
 function attachChartTips(containerId){
   const el=$(containerId), tip=$(containerId+'Tip'); if(!el||!tip) return;
   el.querySelectorAll('circle[data-tip]').forEach(c=>{
-    c.addEventListener('click',()=>{ tip.textContent=c.getAttribute('data-tip'); tip.style.display='block'; });
+    c.addEventListener('click',()=>{
+      const highlight=c.getAttribute('data-highlight')||'#28334A';
+      el.querySelectorAll('circle.chart-point').forEach(pt=>{
+        pt.setAttribute('r',pt.getAttribute('data-r')||'2.8');
+        pt.setAttribute('fill',pt.getAttribute('data-fill')||'#FFFFFF');
+        pt.setAttribute('stroke',pt.getAttribute('data-stroke')||highlight);
+      });
+      const pt=c.parentNode?c.parentNode.querySelector('circle.chart-point'):null;
+      if(pt){ pt.setAttribute('r','6'); pt.setAttribute('fill',highlight); pt.setAttribute('stroke',highlight); }
+      tip.textContent=c.getAttribute('data-tip');
+      tip.style.display='block';
+      tip.style.background=highlight;
+      tip.style.color='#FFFFFF';
+    });
   });
+}
+function chartGridLines(tickVals,minV,maxV,padL,padT,plotH,W,padR,formatAxis){
+  return tickVals.map(v=>{
+    const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
+    const isInt=Math.abs(v-Math.round(v))<1e-9;
+    const axisLabel=formatAxis?formatAxis(v):String(Math.round(v*100)/100);
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="${isInt?'#D8D2C4':'#E6E0D2'}" stroke-width="0.5"${isInt?'':' stroke-dasharray="3 3"'}/><text x="${padL-4}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="8" fill="#999999">${axisLabel}</text>`;
+  }).join('');
+}
+function chartXLabels(coords,baseY){
+  return coords.map(c=>`<text x="${c.x.toFixed(1)}" y="${baseY}" text-anchor="end" font-size="8" fill="#999999" transform="rotate(-45 ${c.x.toFixed(1)} ${baseY})">${c.label}</text>`).join('');
 }
 function drawLineChart(containerId,points,options={}){
   const el=$(containerId);
@@ -2051,13 +2060,14 @@ function drawLineChart(containerId,points,options={}){
     return;
   }
   const color=options.color||'#28334A';
+  const highlight=options.highlightColor||color;
   const unit=options.unit||'';
   const digits=options.digits??1;
-  const W=340,H=175,padL=48,padR=18,padT=24,padB=32;
+  const W=340,H=190,padL=42,padR=14,padT=22,padB=44;
   const vals=points.map(p=>p.val);
   let rawMin=Math.min(...vals),rawMax=Math.max(...vals);
   if(options.floorZero) rawMin=Math.min(0,rawMin);
-  const nt=niceTicks(rawMin,rawMax,5);
+  const nt=niceTicks(rawMin,rawMax,8);
   let minV=options.floorZero?0:nt.lo, maxV=nt.hi;
   const tickVals=nt.ticks.filter(v=>v>=minV&&v<=maxV);
   const plotW=W-padL-padR,plotH=H-padT-padB;
@@ -2069,24 +2079,18 @@ function drawLineChart(containerId,points,options={}){
   const pathD=coords.map((c,i)=>`${i===0?'M':'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
   const areaD=coords.length>1?`${pathD} L${coords[coords.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z`:'';
   const first=coords[0],last=coords[coords.length-1];
-  const gridLines=tickVals.map(v=>{
-    const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
-    const axisLabel=options.formatAxis?options.formatAxis(v):String(Math.round(v*10)/10);
-    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#D8D2C7" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#3C5169">${axisLabel}</text>`;
-  }).join('');
+  const gridLines=chartGridLines(tickVals,minV,maxV,padL,padT,plotH,W,padR,options.formatAxis)
+    +`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#D8D2C4" stroke-width="0.5"/><line x1="${padL}" y1="${padT+plotH}" x2="${W-padR}" y2="${padT+plotH}" stroke="#D8D2C4" stroke-width="0.5"/>`;
   const dots=coords.map((c,i)=>{
     const showLabel=(i===0 || i===coords.length-1 || coords.length<=6);
     const valLabel=options.formatPoint?options.formatPoint(c.val):`${Math.round(c.val*10)/10}${unit}`;
     const tip=options.tipLabel?options.tipLabel(c):`${c.label}: ${valLabel}`;
-    return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}"/>`+
-      `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#FFFFFF" stroke-width="1.5" pointer-events="none"/>`+
-      (showLabel?`<text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${valLabel}</text>`:'');
+    return `<g><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}" data-highlight="${highlight}"/>`+
+      `<circle class="chart-point" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" data-r="2.8" data-fill="#FFFFFF" data-stroke="${color}" fill="#FFFFFF" stroke="${color}" stroke-width="1.5" pointer-events="none"/></g>`+
+      (showLabel?`<text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${valLabel}</text>`:'');
   }).join('');
-  const xLabels=xLabelIdx(coords.length).map(i=>{
-    const c=coords[i], anchor=i===0?'start':(i===coords.length-1?'end':'middle');
-    return `<text x="${c.x.toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="12" fill="#3C5169">${c.label}</text>`;
-  }).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${areaD?`<path d="${areaD}" fill="${color}" fill-opacity="0.08"/>`:''}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
+  const xLabels=chartXLabels(coords,padT+plotH+10);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${areaD?`<path class="chart-area" d="${areaD}" fill="${highlight}" fill-opacity="0.12"/>`:''}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
   attachChartTips(containerId);
 }
 
@@ -2098,18 +2102,17 @@ function drawDualHrChart(containerId,points,avgColor,maxColor){
     return;
   }
   const allVals=valid.flatMap(p=>[p.avgHr,p.maxHr].filter(v=>v!=null && v>0));
-  const nt=niceTicks(Math.min(...allVals),Math.max(...allVals),5);
+  const nt=niceTicks(Math.min(...allVals),Math.max(...allVals),8);
   let minV=nt.lo, maxV=nt.hi; const tickVals=nt.ticks;
 
-  const W=340,H=180,padL=48,padR=18,padT=24,padB=32;
+  const W=340,H=195,padL=42,padR=14,padT=22,padB=44;
   const plotW=W-padL-padR,plotH=H-padT-padB;
   const toY=v=>padT+plotH-((v-minV)/(maxV-minV))*plotH;
   const toX=i=>valid.length===1?padL+plotW/2:padL+(plotW*(i/(valid.length-1)));
 
-  const gridLines=tickVals.map(v=>{
-    const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
-    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#D8D2C7" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#3C5169">${Math.round(v)}</text>`;
-  }).join('');
+  const highlight=avgColor||'#28334A';
+  const gridLines=chartGridLines(tickVals,minV,maxV,padL,padT,plotH,W,padR,v=>String(Math.round(v)))
+    +`<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#D8D2C4" stroke-width="0.5"/><line x1="${padL}" y1="${padT+plotH}" x2="${W-padR}" y2="${padT+plotH}" stroke="#D8D2C4" stroke-width="0.5"/>`;
 
   const buildSeries=(key,color)=>{
     const pts=valid.map((p,i)=>p[key]>0?{x:toX(i),y:toY(p[key]),val:p[key],label:p.label,i}:null).filter(Boolean);
@@ -2119,102 +2122,21 @@ function drawDualHrChart(containerId,points,avgColor,maxColor){
       const show=(idx===0 || idx===pts.length-1 || pts.length<=5);
       const src=valid[c.i];
       const tip=`${c.label}: 平均${src.avgHr?Math.round(src.avgHr):'-'}bpm / 最大${src.maxHr?Math.round(src.maxHr):'-'}bpm`;
-      return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}"/>`+
-        `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="${color}" stroke="#FFFFFF" stroke-width="1.3" pointer-events="none"/>`+
-        (show?`<text x="${c.x.toFixed(1)}" y="${(c.y-(key==='maxHr'?7:-12)).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${color}">${Math.round(c.val)}</text>`:'');
+      return `<g><circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}" data-highlight="${highlight}"/>`+
+        `<circle class="chart-point" cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.8" data-r="2.8" data-fill="#FFFFFF" data-stroke="${color}" fill="#FFFFFF" stroke="${color}" stroke-width="1.5" pointer-events="none"/></g>`+
+        (show?`<text x="${c.x.toFixed(1)}" y="${(c.y-(key==='maxHr'?7:-12)).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${Math.round(c.val)}</text>`:'');
     }).join('');
-    return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+    const area=key==='avgHr'&&pts.length>1?`<path class="chart-area" d="${d} L${pts[pts.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${pts[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z" fill="${highlight}" fill-opacity="0.12"/>`:'';
+    return `${area}<path d="${d}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
   };
 
-  const xLabels=xLabelIdx(valid.length).map(i=>{
-    const anchor=i===0?'start':(i===valid.length-1?'end':'middle');
-    return `<text x="${toX(i).toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="12" fill="#3C5169">${valid[i].label}</text>`;
-  }).join('');
+  const xLabels=chartXLabels(valid.map((p,i)=>({x:toX(i),label:p.label})),padT+plotH+10);
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${buildSeries('maxHr',maxColor||'#A63A2E')}${buildSeries('avgHr',avgColor||'#28334A')}${xLabels}</svg>`;
   attachChartTips(containerId);
 }
 
 
-function monthKeyOf(dateStr){return normalizeDateStr(dateStr).slice(0,7)}
-function currentAndPrevMonthKeys(){
-  const now=new Date();
-  const cur=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  const pm=new Date(now.getFullYear(),now.getMonth()-1,1);
-  const prev=`${pm.getFullYear()}-${String(pm.getMonth()+1).padStart(2,'0')}`;
-  return {cur,prev,monthNum:now.getMonth()+1};
-}
 function setsCountOf(r){return Array.isArray(r.sets)&&r.sets.length?r.sets.length:1}
-function summaryCardHtml(items,insight){
-  return `<div class="summary-grid">${items.map(it=>`<div class="summary-item"><div class="summary-label">${it.label}</div><div class="summary-val">${it.val}</div><div class="summary-sub">${it.sub||''}</div></div>`).join('')}</div><div class="insight">${insight}</div>`;
-}
-function diffText(curr,prev,unit,digits=0){
-  const d=curr-prev;
-  const v=digits?Math.abs(d).toFixed(digits):Math.round(Math.abs(d));
-  if(Math.abs(d)<(digits?0.05:0.5)) return `先月と同じくらい`;
-  return `先月より${v}${unit}${d>0?'多い':'少ない'}`;
-}
-function renderTabSummaries(){
-  const {cur,prev,monthNum}=currentAndPrevMonthKeys();
-  const byCat=cat=>records.filter(r=>r.category===cat && r.date).sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
-  const inMonth=(arr,ym)=>arr.filter(r=>monthKeyOf(r.date)===ym);
-  const lastOf=arr=>arr[arr.length-1];
-  const dateShort=r=>r?normalizeDateStr(r.date).slice(5).replace('-','/'):'-';
-
-  // 筋トレ
-  const sRecs=byCat('筋トレ');
-  const sDays=new Set(sRecs.map(r=>normalizeDateStr(r.date))).size;
-  const sSets=sRecs.reduce((sum,r)=>sum+setsCountOf(r),0);
-  const sCur=inMonth(sRecs,cur), sPrev=inMonth(sRecs,prev);
-  const sCurDays=new Set(sCur.map(r=>normalizeDateStr(r.date))).size;
-  const sPrevDays=new Set(sPrev.map(r=>normalizeDateStr(r.date))).size;
-  const sCurSets=sCur.reduce((sum,r)=>sum+setsCountOf(r),0);
-  const sPrevSets=sPrev.reduce((sum,r)=>sum+setsCountOf(r),0);
-  const sLast=lastOf(sRecs);
-  const sLastDayRecs=sLast?sRecs.filter(r=>normalizeDateStr(r.date)===normalizeDateStr(sLast.date)):[];
-  const sLastExercises=new Set(sLastDayRecs.map(r=>r.exercise).filter(Boolean)).size;
-  const sInsight=!sRecs.length?'筋トレ記録がまだありません。記録すると累計・今月・前回がここに表示されます。'
-    :`今月は筋トレ${sCurDays}日・${sCurSets}セットで、${diffText(sCurSets,sPrevSets,'セット')}ペースです。直近30日の部位バランスは分析タブで確認できます。`;
-  $('summaryStrength').innerHTML=summaryCardHtml([
-    {label:'累計',val:`${sDays}日`,sub:`${sSets.toLocaleString()}セット`},
-    {label:`今月（${monthNum}月）`,val:`${sCurDays}日`,sub:`${sCurSets}セット・先月${sPrevDays}日`},
-    {label:'前回',val:dateShort(sLast),sub:sLast?`${sLastExercises}種目`:'未記録'}
-  ],sInsight);
-
-  // ラン
-  const rRecs=byCat('ランニング');
-  const rDist=rRecs.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
-  const rCur=inMonth(rRecs,cur), rPrev=inMonth(rRecs,prev);
-  const rCurDist=rCur.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
-  const rPrevDist=rPrev.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
-  const rLast=lastOf(rRecs);
-  const z2=rRecs.filter(r=>recordRunClass(r)==='ゾーン2');
-  const z2Last=z2[z2.length-1];
-  const z2Pace=z2Last?getPaceMinPerKm(z2Last):null;
-  const rInsight=!rRecs.length?'ラン記録がまだありません。記録すると累計・今月・前回がここに表示されます。'
-    :`今月はラン${rCur.length}回・${rCurDist.toFixed(1)}kmで、${diffText(rCurDist,rPrevDist,'km',1)}ペースです。${z2Pace?`直近のゾーン2ペースは${formatPace(z2Pace)}/kmです。`:''}`;
-  $('summaryRunning').innerHTML=summaryCardHtml([
-    {label:'累計',val:`${rRecs.length}回`,sub:`${rDist.toFixed(1)}km`},
-    {label:`今月（${monthNum}月）`,val:`${rCur.length}回`,sub:`${rCurDist.toFixed(1)}km・先月${rPrev.length}回`},
-    {label:'前回',val:dateShort(rLast),sub:rLast?`${(Number(rLast.distance)||0).toFixed(1)}km・${recordRunClass(rLast)}`:'未記録'}
-  ],rInsight);
-
-  // レッスン
-  const gRecs=byCat('グループレッスン');
-  const gMin=gRecs.reduce((sum,r)=>sum+(Number(r.duration)||0),0);
-  const gCur=inMonth(gRecs,cur), gPrev=inMonth(gRecs,prev);
-  const gCurMin=gCur.reduce((sum,r)=>sum+(Number(r.duration)||0),0);
-  const gPrevMin=gPrev.reduce((sum,r)=>sum+(Number(r.duration)||0),0);
-  const gLast=lastOf(gRecs);
-  const gInsight=!gRecs.length?'レッスン記録がまだありません。記録すると累計・今月・前回がここに表示されます。'
-    :`今月はレッスン${gCur.length}回・${Math.round(gCurMin)}分で、${diffText(gCurMin,gPrevMin,'分')}ペースです。強度の推移は分析タブで確認できます。`;
-  $('summaryGroup').innerHTML=summaryCardHtml([
-    {label:'累計',val:`${gRecs.length}回`,sub:`${Math.round(gMin).toLocaleString()}分`},
-    {label:`今月（${monthNum}月）`,val:`${gCur.length}回`,sub:`${Math.round(gCurMin)}分・先月${gPrev.length}回`},
-    {label:'前回',val:dateShort(gLast),sub:gLast?`${Math.round(Number(gLast.duration)||0)}分・平均心拍${gLast.avgHr?Math.round(gLast.avgHr):'-'}`:'未記録'}
-  ],gInsight);
-}
-
-
 function renderAnalysis(){
   renderAnalysisOverview();
   const d30=daysAgoStr(30),d60=daysAgoStr(60);
@@ -2407,7 +2329,7 @@ function renderRunningAnalysis(d30,d60){
   if(runClassFilter==='HIIT'){
     line('chartRunPace','平均速度 推移 (km/h)',pts(speedOf),{color:'#E07A5F',unit:'km/h',digits:1,formatPoint:v=>Math.round(v*10)/10,formatAxis:v=>Math.round(v*10)/10},
       trendText('平均速度',pts(speedOf),v=>Math.round(v*10)/10,'km/h','速く','遅く')+' 速度が下がれば心拍も下がりやすいので、心拍グラフと合わせて見てください。');
-    line('chartRunEff','ゾーン5時間 推移 (分)',pts(METRICS.zone5.fn),{color:'#A63A2E',unit:'分',digits:1,floorZero:true,formatPoint:v=>Math.round(v*10)/10},
+    line('chartRunEff','ゾーン5時間 推移 (分)',pts(METRICS.zone5.fn),{color:'#A63A2E',highlightColor:'#E07A5F',unit:'分',digits:1,floorZero:true,formatPoint:v=>Math.round(v*10)/10},
       trendText('ゾーン5時間',pts(METRICS.zone5.fn),v=>Math.round(v*10)/10,'分','長く','短く')+' ゾーン5が0分の日は、心肺を追い込むより速さの刺激が中心だったと見られます。');
     line('chartRunZone2','最大心拍数 推移 (bpm)',pts(METRICS.maxHr.fn),{color:'#E07A5F',unit:'bpm',digits:0},
       trendText('最大心拍数',pts(METRICS.maxHr.fn),v=>Math.round(v),'bpm','高く','低く'));
@@ -2418,7 +2340,7 @@ function renderRunningAnalysis(d30,d60){
       trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く')+' 同じ心拍で速くなっていれば、有酸素の土台が育っているサインと見られます。');
     line('chartRunEff','心拍効率 推移 (速度/心拍)',pts(METRICS.eff.fn),{color:'#E07A5F',digits:3,formatPoint:v=>v.toFixed(3),formatAxis:v=>v.toFixed(2)},
       trendText('心拍効率',pts(METRICS.eff.fn),v=>v.toFixed(3),'','高く','低く')+' 数値が大きいほど、同じ心拍で速く走れていることを示します。');
-    line('chartRunZone2','ゾーン2時間 推移 (分)',pts(METRICS.zone2.fn),{color:'#5E8B9E',unit:'分',digits:0,floorZero:true},
+    line('chartRunZone2','ゾーン2時間 推移 (分)',pts(METRICS.zone2.fn),{color:'#5E8B9E',highlightColor:'#E07A5F',unit:'分',digits:0,floorZero:true},
       trendText('ゾーン2時間',pts(METRICS.zone2.fn),v=>Math.round(v),'分','長く','短く'));
     line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#E07A5F',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
       trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
@@ -2486,7 +2408,7 @@ function renderGroupAnalysis(){
 
   drawDualHrChart('chartGroupHr',recent16,'#5E8B9E','#E07A5F');
   drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#5E8B9E',unit:'kcal',digits:0});
-  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#E07A5F',unit:'分',digits:0,floorZero:true});
+  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#E07A5F',highlightColor:'#5E8B9E',unit:'分',digits:0,floorZero:true});
 
   const buckets=[
     {label:'Group Fight 30分クラス',ex:'Group Fight',short:true},
