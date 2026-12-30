@@ -23,8 +23,8 @@
   --gold-soft:#F3E9DC;
   --gold-border:#CBA381;
   --cat-strength:#28334A;
-  --cat-run:#B47F24;
-  --cat-lesson:#3C5169;
+  --cat-run:#E07A5F;
+  --cat-lesson:#5E8B9E;
   --danger:#93402F;
   --ok:#3C5169;
   color:var(--ink);
@@ -217,30 +217,33 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .date-group .record:first-of-type{border-top:0}
 
 /* 分析タブ共通概要 */
-.analysis-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
-.analysis-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:14px;padding:14px;font-weight:400;min-width:0;overflow:hidden}
-.analysis-overview-label{font-size:12px;letter-spacing:.1em;white-space:nowrap;color:var(--gold);margin-bottom:8px;font-weight:600}
+.analysis-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:8px}
+.analysis-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:8px 12px;font-weight:400;min-width:0;overflow:hidden}
+.analysis-overview-label{font-size:11px;letter-spacing:.1em;white-space:nowrap;color:var(--gold);margin-bottom:2px;font-weight:600}
 .analysis-overview-lines{font-variant-numeric:tabular-nums}
 .ov-block{border-top:1px solid #EFE9DD}
 .ov-block:first-child{border-top:0}
-.ov-row{display:block;width:100%;background:none;border:0;padding:8px 0;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.ov-row{display:flex;width:100%;background:none;border:0;padding:3px 0;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;justify-content:space-between;align-items:baseline;gap:8px}
 .ov-row-top{display:flex;align-items:center;gap:5px}
 .ov-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
-.ov-name{font-size:14px;color:var(--ink);white-space:nowrap}
-.ov-chevron{color:var(--gold);font-size:11px;margin-left:auto;transition:transform .3s ease}
+.ov-name{font-size:13px;color:var(--ink);white-space:nowrap}
+.ov-chevron{color:var(--gold);font-size:11px;transition:transform .3s ease}
 .ov-block.open .ov-chevron{transform:rotate(180deg)}
-.ov-num-line{display:block;text-align:right;margin-top:1px}
-.ov-num{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:.01em}
-.ov-unit{font-size:12px;color:var(--ink-sub)}
+.ov-right{display:flex;flex-direction:column;align-items:flex-end;min-width:0}
+.ov-num-line{display:flex;align-items:baseline;justify-content:flex-end;gap:14px;flex-wrap:wrap}
+.ov-num{font-size:20px;line-height:1.15;font-weight:700;letter-spacing:.01em}
+.ov-unit{font-size:11px;color:var(--ink-sub)}
 .ov-date{display:block;text-align:right;font-size:12px;color:var(--ink-sub)}
-.ov-vol{display:block;text-align:right;font-size:13px;color:var(--ink-sub);margin-top:1px;overflow-wrap:anywhere}
+.ov-vol{font-size:13px;color:var(--ink-sub);white-space:nowrap}
 .ov-vol b{color:var(--navy);font-weight:700}
-.ov-sub-vol{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub);overflow-wrap:anywhere}
+.ov-sub-vol{font-size:12px;color:var(--ink-sub);white-space:nowrap}
+.ov-sub-vol b{color:var(--navy);font-weight:700}
+.ov-sub-right{display:flex;align-items:baseline;gap:14px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
 .analysis-overview-lines .diff{font-size:12px;color:var(--ink-sub);font-weight:400}
 .ov-detail{margin-left:10px;border-left:2px solid #E6D9C4;padding-left:8px;overflow:hidden;max-height:0;transition:max-height .35s ease}
 .ov-block.open .ov-detail{max-height:480px}
-.ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:4px 0;font-size:12.5px;color:var(--ink-sub)}
-.ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap;margin-left:auto}
+.ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:3px 0;font-size:13px;color:var(--ink-sub)}
+.ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap}
 .ov-sub-date{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub)}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
 .history-filter-card{border-color:var(--gold-border);background:var(--gold-soft);padding:10px;margin:8px 0}
@@ -304,6 +307,34 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 .hist-sub{font-size:12.5px;color:#3C5169;margin:2px 0;font-variant-numeric:tabular-nums}
 .hist-sub b{color:var(--navy)}
 .run-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:12px;color:var(--ink-sub);margin-top:4px}
+
+/* 種目色（筋トレ=藍鉄 / ラン=珊瑚 / レッスン=青磁） */
+.tab[data-tab="strength"]::before,.tab[data-tab="running"]::before,.tab[data-tab="group"]::before,
+.subtab[data-asub="a-strength"]::before,.subtab[data-asub="a-running"]::before,.subtab[data-asub="a-group"]::before,
+.hsubtab[data-hsub="strength"]::before,.hsubtab[data-hsub="running"]::before,.hsubtab[data-hsub="group"]::before{content:"● "}
+.tab[data-tab="strength"]::before,.subtab[data-asub="a-strength"]::before,.hsubtab[data-hsub="strength"]::before{color:var(--cat-strength)}
+.tab[data-tab="running"]::before,.subtab[data-asub="a-running"]::before,.hsubtab[data-hsub="running"]::before{color:var(--cat-run)}
+.tab[data-tab="group"]::before,.subtab[data-asub="a-group"]::before,.hsubtab[data-hsub="group"]::before{color:var(--cat-lesson)}
+.tab[data-tab="running"].active{background:var(--cat-run);border-color:var(--cat-run);color:var(--ink)}
+.tab[data-tab="group"].active{background:var(--cat-lesson);border-color:var(--cat-lesson);color:#FFFFFF}
+.subtab[data-asub="a-strength"].active,.hsubtab[data-hsub="strength"].active{background:var(--cat-strength);border-color:var(--cat-strength);color:#FFFFFF}
+.subtab[data-asub="a-running"].active,.hsubtab[data-hsub="running"].active{background:var(--cat-run);border-color:var(--cat-run);color:var(--ink)}
+.subtab[data-asub="a-group"].active,.hsubtab[data-hsub="group"].active{background:var(--cat-lesson);border-color:var(--cat-lesson);color:#FFFFFF}
+#summaryRunning .summary-val{color:var(--cat-run)}
+#summaryGroup .summary-val{color:var(--cat-lesson)}
+#summaryRunning .insight{border-left-color:var(--cat-run)}
+#summaryGroup .insight{border-left-color:var(--cat-lesson)}
+#a-running .kpi-val{color:var(--cat-run)}
+#a-group .kpi-val{color:var(--cat-lesson)}
+.record.cat-strength{box-shadow:inset 3px 0 0 var(--cat-strength)}
+.record.cat-run{box-shadow:inset 3px 0 0 var(--cat-run)}
+.record.cat-lesson{box-shadow:inset 3px 0 0 var(--cat-lesson)}
+.record.cat-run .hist-metric .hm-val{color:var(--cat-run)}
+.record.cat-lesson .hist-metric .hm-val{color:var(--cat-lesson)}
+.cat-dot{display:inline-block;width:7px;height:7px;border-radius:999px;margin-right:5px;vertical-align:1px}
+.cat-dot.cat-strength{background:var(--cat-strength)}
+.cat-dot.cat-run{background:var(--cat-run)}
+.cat-dot.cat-lesson{background:var(--cat-lesson)}
 @media(min-width:600px){body{padding-inline:22px}.tab{font-size:12px;padding:11px 4px}.subtab,.hsubtab{font-size:12px}}
 </style>
 </head>
@@ -527,7 +558,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div class="chart-box">
       <div class="chart-title">
         <span id="chartRunHrTitle">平均心拍数 &amp; 最大心拍数 推移 (bpm)</span>
-        <span class="chart-sub"><span style="color:#B47F24;font-weight:700">●最大</span> / <span style="color:#28334A;font-weight:700">●平均</span>（直近16回）・点をタップで数値表示</span>
+        <span class="chart-sub"><span style="color:#A63A2E;font-weight:700">●最大</span> / <span style="color:#E07A5F;font-weight:700">●平均</span>（直近16回）・点をタップで数値表示</span>
       </div>
       <div id="chartRunHrInsight" class="insight"></div><div id="chartRunHr" class="svg-wrap"></div><div id="chartRunHrTip" class="chart-tip"></div>
     </div>
@@ -578,7 +609,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div class="chart-box">
       <div class="chart-title">
         <span>平均心拍数 &amp; 最大心拍数 推移 (bpm)</span>
-        <span class="chart-sub"><span style="color:#B47F24;font-weight:700">●最大</span> / <span style="color:#28334A;font-weight:700">●平均</span>（直近16回）</span>
+        <span class="chart-sub"><span style="color:#E07A5F;font-weight:700">●最大</span> / <span style="color:#5E8B9E;font-weight:700">●平均</span>（直近16回）</span>
       </div>
       <div id="chartGroupHr" class="svg-wrap"></div><div id="chartGroupHrTip" class="chart-tip"></div>
     </div>
@@ -702,7 +733,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v45';
+const APP_VERSION='v46';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1488,9 +1519,10 @@ function formatRecordCard(r,showCategoryBadge=true){
   const startLabel=r.startTime?` <span class="muted">${esc(r.startTime)}開始</span>`:'';
   const meta=[r.rpe!=null?`RPE ${r.rpe}`:'',esc(r.memo)].filter(Boolean).join('　');
   const isEditing=editingRecordId===r.id;
-  return `<div class="record">
+  const catClass=r.category==='筋トレ'?'cat-strength':r.category==='ランニング'?'cat-run':r.category==='グループレッスン'?'cat-lesson':'';
+  return `<div class="record ${catClass}">
     <div class="row">
-      <strong>${esc(r.exercise||catDisplay)}${startLabel}${catLabel}</strong>
+      <strong>${catClass?`<span class="cat-dot ${catClass}"></span>`:''}${esc(r.exercise||catDisplay)}${startLabel}${catLabel}</strong>
       <div class="btn-group">
         <button type="button" class="smallbtn" data-edit="${esc(r.id)}">${isEditing?'閉じる':'修正'}</button>
         <button type="button" class="smallbtn" data-del="${esc(r.id)}">削除</button>
@@ -1782,12 +1814,12 @@ function renderAnalysisOverview(){
   const box=$('analysisOverview');
   if(!box) return;
   const cats=[
-    {key:'ランニング',label:'ラン',color:'#B47F24',unit:'回',
-     subs:RUN_CLASSES.map(c=>({label:c,match:r=>recordRunClass(r)===c}))},
-    {key:'グループレッスン',label:'レッスン',color:'#3C5169',unit:'回',
-     subs:['Group Fight','UBOUND'].map(c=>({label:c,match:r=>normalizeLessonExercise(r.exercise)===c}))},
     {key:'筋トレ',label:'筋トレ',color:'#28334A',unit:'セット',
-     subs:BODY_PARTS.map(p=>({label:p,match:r=>recordBodyPart(r)===p}))}
+     subs:BODY_PARTS.map(p=>({label:p,match:r=>recordBodyPart(r)===p}))},
+    {key:'ランニング',label:'ラン',color:'#E07A5F',unit:'回',
+     subs:RUN_CLASSES.map(c=>({label:c,match:r=>recordRunClass(r)===c}))},
+    {key:'グループレッスン',label:'レッスン',color:'#5E8B9E',unit:'回',
+     subs:['Group Fight','UBOUND'].map(c=>({label:c,match:r=>normalizeLessonExercise(r.exercise)===c}))}
   ];
   const now=new Date();
   const curYm=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
@@ -1852,23 +1884,24 @@ function renderAnalysisOverview(){
       const vol=mode==='cur'?sub.volCur:(mode==='week'?sub.volWeek:sub.volTotal);
       const sDiff=mode==='cur'?diffFmt(sub.cur-sub.prevSame):(mode==='week'?diffFmt(sub.week-sub.prevWeekSame):'');
       const vDiff=mode==='cur'?volDiffFmt(sub.volCur-sub.volPrevSame):(mode==='week'?volDiffFmt(sub.volWeek-sub.volPrevWeekSame):'');
-      return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}${sDiff}</b><span class="ov-sub-vol">${volFmt(vol)}${vDiff}</span></div>`;
+      return `<div class="ov-sub"><span>${esc(sub.label)}</span><span class="ov-sub-right"><span><b>${v.toLocaleString()}</b> <span class="ov-unit">セット${sDiff}</span></span><span class="ov-sub-vol"><b>${volFmt(vol)}</b>${vDiff}</span></span></div>`;
     }
     return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}</b></div>`;
   }).join('');
   const blockHtml=(st,mode)=>{
     let numLine;
     if(mode==='last'){
-      numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${agoFmt(st.lastDate)}</span></span>${st.lastDate?`<span class="ov-date">${mdFmt(st.lastDate)}</span>`:''}`;
+      numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${agoFmt(st.lastDate)}</span></span>${st.lastDate?`<span class="ov-date">${mdFmt(st.lastDate)}</span>`:''}</span>`;
     }else{
       const val=mode==='cur'?st.cur:(mode==='week'?st.week:st.total);
       const diff=mode==='cur'?diffFmt(st.cur-st.prevSame):(mode==='week'?diffFmt(st.week-st.prevWeekSame):'');
-      numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>`;
+      let volHtml='';
       if(st.key==='筋トレ'){
         const vol=mode==='cur'?st.volCur:(mode==='week'?st.volWeek:st.volTotal);
         const vDiff=mode==='cur'?volDiffFmt(st.volCur-st.volPrevSame):(mode==='week'?volDiffFmt(st.volWeek-st.volPrevWeekSame):'');
-        numLine+=`<span class="ov-vol">ボリューム <b>${volFmt(vol)}</b>${vDiff}</span>`;
+        volHtml=`<span class="ov-vol"><b>${volFmt(vol)}</b>${vDiff}</span>`;
       }
+      numLine=`<span class="ov-right"><span class="ov-num-line"><span><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>${volHtml}</span></span>`;
     }
     return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
       <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
@@ -2046,7 +2079,7 @@ function drawLineChart(containerId,points,options={}){
   attachChartTips(containerId);
 }
 
-function drawDualHrChart(containerId,points){
+function drawDualHrChart(containerId,points,avgColor,maxColor){
   const el=$(containerId);
   const valid=points.filter(p=>p.avgHr>0 || p.maxHr>0);
   if(!valid.length){
@@ -2086,7 +2119,7 @@ function drawDualHrChart(containerId,points){
     const anchor=i===0?'start':(i===valid.length-1?'end':'middle');
     return `<text x="${toX(i).toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="12" fill="#3C5169">${valid[i].label}</text>`;
   }).join('');
-  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${buildSeries('maxHr','#B47F24')}${buildSeries('avgHr','#28334A')}${xLabels}</svg>`;
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${buildSeries('maxHr',maxColor||'#A63A2E')}${buildSeries('avgHr',avgColor||'#28334A')}${xLabels}</svg>`;
   attachChartTips(containerId);
 }
 
@@ -2216,7 +2249,7 @@ function renderStrengthAnalysis(d30,d60){
 
   const recent24=series.slice(-24);
   drawLineChart('chart1RM',recent24.filter(x=>x.val>0).map(x=>({...x,val:Math.round(x.val)})),{color:'#28334A',unit:'kg',digits:0});
-  drawLineChart('chartMaxWeight',recent24.filter(x=>x.maxW>0).map(x=>({label:x.label,val:Math.round(x.maxW)})),{color:'#B47F24',unit:'kg',digits:0});
+  drawLineChart('chartMaxWeight',recent24.filter(x=>x.maxW>0).map(x=>({label:x.label,val:Math.round(x.maxW)})),{color:'#28334A',unit:'kg',digits:0});
 
   // 月別総負荷量ボリューム（選択種目＋全筋トレ）
   const monthVolMap=new Map();
@@ -2228,7 +2261,7 @@ function renderStrengthAnalysis(d30,d60){
     monthVolMap.set(ym,(monthVolMap.get(ym)||0)+v);
   });
   const monthVolPoints=[...monthVolMap.entries()].sort((a,b)=>a[0].localeCompare(b[0])).slice(-12).map(([ym,v])=>({label:ym.slice(2),val:v}));
-  drawLineChart('chartStrengthVol',monthVolPoints,{color:'#3C5169',unit:'kg',digits:0,floorZero:true});
+  drawLineChart('chartStrengthVol',monthVolPoints,{color:'#28334A',unit:'kg',digits:0,floorZero:true});
 
   const latest=series[series.length-1];
   const first=series[0];
@@ -2352,7 +2385,7 @@ function renderRunningAnalysis(d30,d60){
 
   // 枠1: 心拍（全種別共通）
   $('chartRunHrTitle').textContent='平均心拍数 & 最大心拍数 推移 (bpm)';
-  drawDualHrChart('chartRunHr',recent16.map(r=>({label:labelOf(r),avgHr:Number(r.avgHr)||0,maxHr:Number(r.maxHr)||0})));
+  drawDualHrChart('chartRunHr',recent16.map(r=>({label:labelOf(r),avgHr:Number(r.avgHr)||0,maxHr:Number(r.maxHr)||0})),'#E07A5F','#A63A2E');
   chartInsight('chartRunHr',trendText('心拍数',pts(r=>Number(r.avgHr)||null),v=>Math.round(v),'bpm','高く','低く')+' 点をタップするとその日の平均・最大心拍が出ます。');
 
   const line=(cid,title,arr,opts,insight)=>{
@@ -2361,41 +2394,41 @@ function renderRunningAnalysis(d30,d60){
     chartInsight(cid,insight);
   };
   if(runClassFilter==='HIIT'){
-    line('chartRunPace','平均速度 推移 (km/h)',pts(speedOf),{color:'#3C5169',unit:'km/h',digits:1,formatPoint:v=>Math.round(v*10)/10,formatAxis:v=>Math.round(v*10)/10},
+    line('chartRunPace','平均速度 推移 (km/h)',pts(speedOf),{color:'#E07A5F',unit:'km/h',digits:1,formatPoint:v=>Math.round(v*10)/10,formatAxis:v=>Math.round(v*10)/10},
       trendText('平均速度',pts(speedOf),v=>Math.round(v*10)/10,'km/h','速く','遅く')+' 速度が下がれば心拍も下がりやすいので、心拍グラフと合わせて見てください。');
     line('chartRunEff','ゾーン5時間 推移 (分)',pts(METRICS.zone5.fn),{color:'#A63A2E',unit:'分',digits:1,floorZero:true,formatPoint:v=>Math.round(v*10)/10},
       trendText('ゾーン5時間',pts(METRICS.zone5.fn),v=>Math.round(v*10)/10,'分','長く','短く')+' ゾーン5が0分の日は、心肺を追い込むより速さの刺激が中心だったと見られます。');
-    line('chartRunZone2','最大心拍数 推移 (bpm)',pts(METRICS.maxHr.fn),{color:'#B47F24',unit:'bpm',digits:0},
+    line('chartRunZone2','最大心拍数 推移 (bpm)',pts(METRICS.maxHr.fn),{color:'#E07A5F',unit:'bpm',digits:0},
       trendText('最大心拍数',pts(METRICS.maxHr.fn),v=>Math.round(v),'bpm','高く','低く'));
-    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#28334A',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#E07A5F',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
       trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
   }else if(runClassFilter==='ゾーン2'||runClassFilter==='ロング'){
-    line('chartRunPace','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#3C5169',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
+    line('chartRunPace','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#E07A5F',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
       trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く')+' 同じ心拍で速くなっていれば、有酸素の土台が育っているサインと見られます。');
-    line('chartRunEff','心拍効率 推移 (速度/心拍)',pts(METRICS.eff.fn),{color:'#B47F24',digits:3,formatPoint:v=>v.toFixed(3),formatAxis:v=>v.toFixed(2)},
+    line('chartRunEff','心拍効率 推移 (速度/心拍)',pts(METRICS.eff.fn),{color:'#E07A5F',digits:3,formatPoint:v=>v.toFixed(3),formatAxis:v=>v.toFixed(2)},
       trendText('心拍効率',pts(METRICS.eff.fn),v=>v.toFixed(3),'','高く','低く')+' 数値が大きいほど、同じ心拍で速く走れていることを示します。');
     line('chartRunZone2','ゾーン2時間 推移 (分)',pts(METRICS.zone2.fn),{color:'#5E8B9E',unit:'分',digits:0,floorZero:true},
       trendText('ゾーン2時間',pts(METRICS.zone2.fn),v=>Math.round(v),'分','長く','短く'));
-    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#28334A',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#E07A5F',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
       trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
   }else if(runClassFilter==='テンポ'){
-    line('chartRunPace','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#3C5169',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
+    line('chartRunPace','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#E07A5F',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
       trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く'));
-    line('chartRunEff','平均心拍数 推移 (bpm)',pts(METRICS.avgHr.fn),{color:'#B47F24',unit:'bpm',digits:0},
+    line('chartRunEff','平均心拍数 推移 (bpm)',pts(METRICS.avgHr.fn),{color:'#E07A5F',unit:'bpm',digits:0},
       trendText('平均心拍数',pts(METRICS.avgHr.fn),v=>Math.round(v),'bpm','高く','低く')+' ペースと合わせて、同じ心拍で速くなっているかを見てください。');
-    line('chartRunZone2','時間 推移 (分)',pts(METRICS.dur.fn),{color:'#3C5169',unit:'分',digits:0,floorZero:true},
+    line('chartRunZone2','時間 推移 (分)',pts(METRICS.dur.fn),{color:'#E07A5F',unit:'分',digits:0,floorZero:true},
       trendText('時間',pts(METRICS.dur.fn),v=>Math.round(v),'分','長く','短く'));
-    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#28334A',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#E07A5F',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
       trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
   }else{
     // 軽め / ウォームアップ / すべて: 回数・距離・時間中心
-    line('chartRunPace','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#3C5169',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+    line('chartRunPace','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#E07A5F',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
       trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く')+(runClassFilter==='ALL'?' 種別を絞ると、HIITやゾーン2など目的ごとの読み解きに切り替わります。':''));
-    line('chartRunEff','時間 推移 (分)',pts(METRICS.dur.fn),{color:'#B47F24',unit:'分',digits:0,floorZero:true},
+    line('chartRunEff','時間 推移 (分)',pts(METRICS.dur.fn),{color:'#E07A5F',unit:'分',digits:0,floorZero:true},
       trendText('時間',pts(METRICS.dur.fn),v=>Math.round(v),'分','長く','短く'));
-    line('chartRunZone2','平均心拍数 推移 (bpm)',pts(METRICS.avgHr.fn),{color:'#3C5169',unit:'bpm',digits:0},
+    line('chartRunZone2','平均心拍数 推移 (bpm)',pts(METRICS.avgHr.fn),{color:'#E07A5F',unit:'bpm',digits:0},
       trendText('平均心拍数',pts(METRICS.avgHr.fn),v=>Math.round(v),'bpm','高く','低く'));
-    line('chartRunDist','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#28334A',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
+    line('chartRunDist','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#E07A5F',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
       trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く'));
   }
 }
@@ -2440,8 +2473,8 @@ function renderGroupAnalysis(){
     };
   });
 
-  drawDualHrChart('chartGroupHr',recent16);
-  drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#B47F24',unit:'kcal',digits:0});
+  drawDualHrChart('chartGroupHr',recent16,'#5E8B9E','#E07A5F');
+  drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#5E8B9E',unit:'kcal',digits:0});
   drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#E07A5F',unit:'分',digits:0,floorZero:true});
 
   const buckets=[
