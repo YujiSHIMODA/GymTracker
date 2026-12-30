@@ -197,28 +197,38 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 }
 .set-chip b{color:var(--gold);font-size:11px}
 .date-group-head{
-  font-size:12px;
-  font-weight:800;
-  color:var(--navy);
-  background:var(--surface-muted);
-  padding:6px 10px;
-  border-radius:8px;
-  margin:14px 0 4px;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.06em;
+  color:#EFEFEF;
+  background:linear-gradient(90deg,var(--navy),var(--navy-hover));
+  border-left:4px solid var(--gold);
+  padding:9px 12px;
+  border-radius:10px;
+  margin:20px 0 8px;
   display:flex;
   justify-content:space-between;
   align-items:center;
 }
-.date-group-head:first-child{margin-top:4px}
+.date-group-head:first-child{margin-top:6px}
+.date-group-head .muted{color:#CBA381;font-size:11.5px;letter-spacing:.08em}
 
 /* 履歴タブ概要 */
 .history-overview{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
 .history-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-weight:400;min-width:0;overflow:hidden}
 .history-overview-card:nth-child(3){grid-column:1/-1}
 .history-overview-card:nth-child(3) .history-overview-lines{display:flex;flex-wrap:wrap;gap:2px 18px}
-.history-overview-label{font-size:12px;color:var(--ink-sub);margin-bottom:6px;font-weight:400}
-.history-overview-lines{font-size:13.5px;line-height:1.7;font-variant-numeric:tabular-nums;font-weight:400;white-space:normal;overflow-wrap:break-word}
-.history-overview-lines .diff{color:var(--ink-sub);font-weight:400}
-.history-overview-note{font-size:11px;color:var(--ink-sub);margin-top:4px;line-height:1.45;font-weight:400}
+.history-overview-label{font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:10px;font-weight:600}
+.history-overview-lines{font-variant-numeric:tabular-nums;font-weight:400;white-space:normal;overflow-wrap:break-word}
+.ov-row{display:flex;align-items:baseline;gap:7px;padding:5px 0;border-top:1px solid #EFE9DD;min-width:0}
+.ov-row:first-child{border-top:0;padding-top:0}
+.ov-dot{width:8px;height:8px;border-radius:999px;flex-shrink:0;align-self:center}
+.ov-name{font-size:12px;color:var(--ink-sub);white-space:nowrap}
+.ov-num{font-size:26px;line-height:1.05;font-weight:300;letter-spacing:.01em;margin-left:auto}
+.ov-unit{font-size:11px;color:var(--ink-sub)}
+.history-overview-lines .diff{font-size:12px;color:var(--ink-sub);font-weight:400}
+.history-overview-card:nth-child(3) .ov-row{border-top:0;padding:2px 0;flex:1 1 auto}
+.history-overview-note{font-size:11px;color:var(--ink-sub);margin-top:8px;line-height:1.45;font-weight:400}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
 .history-filter-card{border-color:var(--gold-border);background:var(--gold-soft)}
 .history-results-card{margin-top:12px}
@@ -666,7 +676,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v39';
+const APP_VERSION='v40';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1202,7 +1212,7 @@ function normalizeLessonExercise(v){
   return t||'Group Fight';
 }
 const GROUP_DETAIL_MAP={groupZone1:'zone1',groupZone2:'zone2',groupZone3:'zone3',groupZone4:'zone4',groupZone5:'zone5',groupModerateMin:'moderateMin',groupVigorousMin:'vigorousMin',groupSteps:'steps'};
-const ZONE_COLORS=['#CBA381','#B47F24','#8A6D3B','#3C5169','#28334A'];
+const ZONE_COLORS=['#A9C7BE','#5E8B9E','#E8C87A','#E07A5F','#A63A2E'];
 function zoneBarHtml(r){
   const zones=[r.zone1,r.zone2,r.zone3,r.zone4,r.zone5].map(v=>Number(v)||0);
   const total=zones.reduce((a,b)=>a+b,0);
@@ -1733,9 +1743,9 @@ function renderHistoryOverview(){
   const box=$('historyOverview');
   if(!box) return;
   const cats=[
-    {key:'筋トレ',label:'筋トレ',byDay:true},
-    {key:'ランニング',label:'ラン',byDay:false},
-    {key:'グループレッスン',label:'レッスン',byDay:false}
+    {key:'筋トレ',label:'筋トレ',byDay:true,color:'#28334A'},
+    {key:'ランニング',label:'ラン',byDay:false,color:'#B47F24'},
+    {key:'グループレッスン',label:'レッスン',byDay:false,color:'#3C5169'}
   ];
   const now=new Date();
   const curYm=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
@@ -1766,10 +1776,11 @@ function renderHistoryOverview(){
     const lo=Math.max(1,Math.floor(st.median)), hi=Math.max(lo,Math.ceil(st.median));
     return `${st.label}は通常${lo===hi?lo:lo+'〜'+hi}日間隔`;
   }).join('、'):'';
+  const ovRow=(st,num,unit,extra='')=>`<div class="ov-row"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-num" style="color:${st.color}">${num}</span><span class="ov-unit">${unit}</span>${extra}</div>`;
   box.innerHTML=`
-    <div class="history-overview-card"><div class="history-overview-label">累計</div><div class="history-overview-lines">${stats.map(st=>`${st.label} ${st.total}回`).join('<br>')}</div><div class="history-overview-note">${startNote}</div></div>
-    <div class="history-overview-card"><div class="history-overview-label">今月</div><div class="history-overview-lines">${stats.map(st=>`${st.label} ${st.cur}回${diffFmt(st.cur-st.prevSame)}`).join('<br>')}</div><div class="history-overview-note">先月の同日までとの差</div></div>
-    <div class="history-overview-card"><div class="history-overview-label">前回から</div><div class="history-overview-lines">${stats.map(st=>`${st.label} ${st.since==null?'未記録':st.since+'日'}`).join('<br>')}</div>${intervalNote?`<div class="history-overview-note">${intervalNote}</div>`:''}</div>`;
+    <div class="history-overview-card"><div class="history-overview-label">累計</div><div class="history-overview-lines">${stats.map(st=>ovRow(st,st.total,'回')).join('')}</div><div class="history-overview-note">${startNote}</div></div>
+    <div class="history-overview-card"><div class="history-overview-label">今月</div><div class="history-overview-lines">${stats.map(st=>ovRow(st,st.cur,'回',diffFmt(st.cur-st.prevSame))).join('')}</div><div class="history-overview-note">先月の同日までとの差</div></div>
+    <div class="history-overview-card"><div class="history-overview-label">前回から</div><div class="history-overview-lines">${stats.map(st=>st.since==null?ovRow(st,'—','未記録'):ovRow(st,st.since,'日')).join('')}</div>${intervalNote?`<div class="history-overview-note">${intervalNote}</div>`:''}</div>`;
 
 }
 function renderHistory(){
@@ -2288,7 +2299,7 @@ function renderRunningAnalysis(d30,d60){
   if(runClassFilter==='HIIT'){
     line('chartRunPace','平均速度 推移 (km/h)',pts(speedOf),{color:'#3C5169',unit:'km/h',digits:1,formatPoint:v=>Math.round(v*10)/10,formatAxis:v=>Math.round(v*10)/10},
       trendText('平均速度',pts(speedOf),v=>Math.round(v*10)/10,'km/h','速く','遅く')+' 速度が下がれば心拍も下がりやすいので、心拍グラフと合わせて見てください。');
-    line('chartRunEff','ゾーン5時間 推移 (分)',pts(METRICS.zone5.fn),{color:'#28334A',unit:'分',digits:1,floorZero:true,formatPoint:v=>Math.round(v*10)/10},
+    line('chartRunEff','ゾーン5時間 推移 (分)',pts(METRICS.zone5.fn),{color:'#A63A2E',unit:'分',digits:1,floorZero:true,formatPoint:v=>Math.round(v*10)/10},
       trendText('ゾーン5時間',pts(METRICS.zone5.fn),v=>Math.round(v*10)/10,'分','長く','短く')+' ゾーン5が0分の日は、心肺を追い込むより速さの刺激が中心だったと見られます。');
     line('chartRunZone2','最大心拍数 推移 (bpm)',pts(METRICS.maxHr.fn),{color:'#B47F24',unit:'bpm',digits:0},
       trendText('最大心拍数',pts(METRICS.maxHr.fn),v=>Math.round(v),'bpm','高く','低く'));
@@ -2299,7 +2310,7 @@ function renderRunningAnalysis(d30,d60){
       trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く')+' 同じ心拍で速くなっていれば、有酸素の土台が育っているサインと見られます。');
     line('chartRunEff','心拍効率 推移 (速度/心拍)',pts(METRICS.eff.fn),{color:'#B47F24',digits:3,formatPoint:v=>v.toFixed(3),formatAxis:v=>v.toFixed(2)},
       trendText('心拍効率',pts(METRICS.eff.fn),v=>v.toFixed(3),'','高く','低く')+' 数値が大きいほど、同じ心拍で速く走れていることを示します。');
-    line('chartRunZone2','ゾーン2時間 推移 (分)',pts(METRICS.zone2.fn),{color:'#3C5169',unit:'分',digits:0,floorZero:true},
+    line('chartRunZone2','ゾーン2時間 推移 (分)',pts(METRICS.zone2.fn),{color:'#5E8B9E',unit:'分',digits:0,floorZero:true},
       trendText('ゾーン2時間',pts(METRICS.zone2.fn),v=>Math.round(v),'分','長く','短く'));
     line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#28334A',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
       trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
@@ -2367,7 +2378,7 @@ function renderGroupAnalysis(){
 
   drawDualHrChart('chartGroupHr',recent16);
   drawLineChart('chartGroupCal',recent16.filter(x=>x.cal>0).map(x=>({label:x.label,val:x.cal})),{color:'#B47F24',unit:'kcal',digits:0});
-  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#28334A',unit:'分',digits:0,floorZero:true});
+  drawLineChart('chartGroupZone45',recent16.filter(x=>x.zone45>0).map(x=>({label:x.label,val:Math.round(x.zone45)})),{color:'#E07A5F',unit:'分',digits:0,floorZero:true});
 
   const buckets=[
     {label:'Group Fight 30分クラス',ex:'Group Fight',short:true},
