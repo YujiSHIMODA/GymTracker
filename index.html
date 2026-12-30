@@ -188,6 +188,21 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
 }
 .date-group-head:first-child{margin-top:4px}
 
+/* サマリーカード（各タブ上部） */
+.summary-card{padding:12px 14px}
+.summary-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.summary-item{background:#fcfbf9;border:1px solid var(--border);border-radius:12px;padding:9px 10px;min-width:0}
+.summary-label{font-size:11px;color:var(--ink-sub);font-weight:700}
+.summary-val{font-size:16px;font-weight:800;color:var(--navy);margin-top:2px;font-variant-numeric:tabular-nums;line-height:1.3}
+.summary-sub{font-size:11px;color:var(--ink-sub);margin-top:2px;line-height:1.45;font-variant-numeric:tabular-nums}
+.weekly-bars{display:flex;flex-direction:column;gap:7px;margin-top:8px}
+.weekly-row{font-size:11.5px}
+.weekly-head{display:flex;justify-content:space-between;color:var(--ink-sub);margin-bottom:2px;font-variant-numeric:tabular-nums}
+.weekly-track{display:flex;height:12px;border-radius:999px;overflow:hidden;background:var(--surface-muted)}
+.weekly-track i{display:block;height:100%}
+.weekly-legend{display:flex;gap:12px;font-size:11px;color:var(--ink-sub);margin-top:8px}
+.weekly-legend span{display:inline-flex;align-items:center;gap:4px}
+
 /* 分析タブ専用スタイル */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .kpi-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -242,7 +257,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <header>
   <div class="header-row">
     <div>
-      <h1>トレーニング記録</h1>
+      <h1>トレーニング記録v36</h1>
       <div id="todayPlan" class="today-plan"></div>
     </div>
     <button type="button" id="gearBtn" class="gear-btn" aria-label="管理">⚙</button>
@@ -262,6 +277,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="dateField"><div class="card"><label for="date">日付</label><input id="date" type="date"><div id="dateWarn" class="date-warn hidden"><span id="dateWarnBadge" class="status-badge err">過去の日付</span><button type="button" id="dateBackToday" class="tiny-link-btn">今日に戻す</button></div></div></div>
 
 <section id="strength" class="hidden">
+<div class="card summary-card" id="summaryStrength"></div>
 <div class="card">
   <label for="exercisePreset">種目を選択</label>
   <select id="exercisePreset"><option value="">部位から選択</option>
@@ -286,7 +302,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 </div>
 </section>
 
-<section id="running" class="hidden"><div class="card">
+<section id="running" class="hidden"><div class="card summary-card" id="summaryRunning"></div><div class="card">
   <p class="hint" style="margin-top:0">ランデータはGarminシートが正です。通常はGarmin形式データをシートへ貼り付けて上部の同期バッジをタップしてください。ここは手入力フォールバック用です。</p>
   <div class="grid">
     <div><label for="runType">種別</label><select id="runType"><option>屋外ラン</option><option>トレッドミル</option></select></div>
@@ -340,7 +356,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <div class="actions"><button id="saveRunning">この記録を保存</button><button class="secondary" id="clearRunning">入力クリア</button></div>
 </div></section>
 
-<section id="group" class="hidden"><div class="card">
+<section id="group" class="hidden"><div class="card summary-card" id="summaryGroup"></div><div class="card">
   <div class="grid">
     <div><label for="groupExercise">種別</label><select id="groupExercise"><option>Group Fight</option><option>UBOUND</option></select></div>
     <div><label for="groupStartTime">開始時刻</label><input id="groupStartTime" type="time"></div>
@@ -376,9 +392,14 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 
 <section id="analysis" class="hidden">
   <div class="card">
-    <strong style="color:var(--navy);display:block;margin-bottom:4px">アスリート＆コンディショニング分析</strong>
-    <div id="overallKpiTop" class="kpi-grid"></div>
-    <div id="overallKpiElapsed" style="margin-top:8px"></div>
+    <strong style="color:var(--navy);display:block;margin-bottom:4px">深掘り分析</strong>
+    <p class="hint" style="margin:0">累計・今月・前回は各タブ上部のサマリーで確認できます。ここでは部位バランス、ラン種別、レッスン強度、週ごとの負荷配分を見ます。</p>
+    <div class="chart-box">
+      <div class="chart-title"><span>週ごとの負荷バランス</span><span class="chart-sub">直近8週・回数比</span></div>
+      <div id="weeklyInsight" class="insight"></div>
+      <div id="weeklyBalance"></div>
+      <div class="weekly-legend"><span><i class="cal-dot s"></i>筋トレ</span><span><i class="cal-dot r"></i>ラン</span><span><i class="cal-dot g"></i>レッスン</span></div>
+    </div>
     <div class="subtabs">
       <button type="button" class="subtab active" data-asub="a-strength">筋トレ</button>
       <button type="button" class="subtab" data-asub="a-running">ラン</button>
@@ -566,7 +587,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <div id="historyCategoryView" class="hidden">
     <div class="card">
       <div id="categoryFilterBar" class="hidden" style="margin-bottom:8px">
-        <label for="historyExerciseFilter" style="margin-top:0">種目で絞り込み</label>
+        <label for="historyBodyPartFilter" style="margin-top:0">部位で絞り込み</label>
+        <select id="historyBodyPartFilter"><option value="">すべての部位</option></select>
+        <label for="historyExerciseFilter">種目で絞り込み</label>
         <select id="historyExerciseFilter"><option value="">すべての種目</option></select>
       </div>
       <div id="categoryRecords"></div>
@@ -1618,9 +1641,20 @@ function renderCategoryHistory(){
   const exSel=$('historyExerciseFilter');
   if(targetCat==='筋トレ'){
     filterBar.classList.remove('hidden');
+    const partSel=$('historyBodyPartFilter');
+    const prevPart=partSel.value;
+    const presentParts=BODY_PARTS.filter(part=>list.some(r=>recordBodyPart(r)===part));
+    partSel.innerHTML='<option value="">すべての部位</option>'+presentParts.map(part=>`<option value="${esc(part)}">${esc(part)}</option>`).join('');
+    if(presentParts.includes(prevPart)) partSel.value=prevPart;
+    if(partSel.value) list=list.filter(r=>recordBodyPart(r)===partSel.value);
     const prevVal=exSel.value;
     const exList=[...new Set(list.map(r=>r.exercise).filter(Boolean))];
-    exSel.innerHTML='<option value="">すべての種目</option>'+exList.map(ex=>`<option value="${esc(ex)}">${esc(ex)}</option>`).join('');
+    const exPart={};
+    list.forEach(r=>{if(r.exercise && !exPart[r.exercise]) exPart[r.exercise]=recordBodyPart(r)});
+    exSel.innerHTML='<option value="">すべての種目</option>'+BODY_PARTS.map(part=>{
+      const partEx=exList.filter(ex=>(exPart[ex]||resolveBodyPart(ex))===part);
+      return partEx.length?`<optgroup label="${esc(part)}">${partEx.map(ex=>`<option value="${esc(ex)}">${esc(ex)}</option>`).join('')}</optgroup>`:'';
+    }).join('');
     if(exList.includes(prevVal)) exSel.value=prevVal;
     if(exSel.value) list=list.filter(r=>r.exercise===exSel.value);
   }else{
@@ -1654,6 +1688,7 @@ function renderCategoryHistory(){
   bindDeleteButtons(box);
 }
 $('historyExerciseFilter').addEventListener('change',renderCategoryHistory);
+$('historyBodyPartFilter').addEventListener('change',renderCategoryHistory);
 
 function renderHistory(){
   const isCommon=historySubTab==='common';
@@ -1670,6 +1705,7 @@ function renderHistory(){
 function render(){
   $('total').textContent=records.length+'件';
   renderHistory();
+  renderTabSummaries();
 }
 
 // --- 分析ロジック ---
@@ -1859,84 +1895,125 @@ function drawDualHrChart(containerId,points){
   attachChartTips(containerId);
 }
 
-function renderAnalysis(){
-  const sortedAll=[...records].filter(r=>r.date).sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
-  const totalCount=records.length;
-  const totalDays=new Set(sortedAll.map(r=>normalizeDateStr(r.date))).size;
 
+function monthKeyOf(dateStr){return normalizeDateStr(dateStr).slice(0,7)}
+function currentAndPrevMonthKeys(){
   const now=new Date();
-  const curYM=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
-  const prevMonthDate=new Date(now.getFullYear(),now.getMonth()-1,1);
-  const prevYM=`${prevMonthDate.getFullYear()}-${String(prevMonthDate.getMonth()+1).padStart(2,'0')}`;
-  const dayOfMonthStr=String(now.getDate()).padStart(2,'0');
+  const cur=`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  const pm=new Date(now.getFullYear(),now.getMonth()-1,1);
+  const prev=`${pm.getFullYear()}-${String(pm.getMonth()+1).padStart(2,'0')}`;
+  return {cur,prev,monthNum:now.getMonth()+1};
+}
+function setsCountOf(r){return Array.isArray(r.sets)&&r.sets.length?r.sets.length:1}
+function summaryCardHtml(items,insight){
+  return `<div class="summary-grid">${items.map(it=>`<div class="summary-item"><div class="summary-label">${it.label}</div><div class="summary-val">${it.val}</div><div class="summary-sub">${it.sub||''}</div></div>`).join('')}</div><div class="insight">${insight}</div>`;
+}
+function diffText(curr,prev,unit,digits=0){
+  const d=curr-prev;
+  const v=digits?Math.abs(d).toFixed(digits):Math.round(Math.abs(d));
+  if(Math.abs(d)<(digits?0.05:0.5)) return `先月と同じくらい`;
+  return `先月より${v}${unit}${d>0?'多い':'少ない'}`;
+}
+function renderTabSummaries(){
+  const {cur,prev,monthNum}=currentAndPrevMonthKeys();
+  const byCat=cat=>records.filter(r=>r.category===cat && r.date).sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
+  const inMonth=(arr,ym)=>arr.filter(r=>monthKeyOf(r.date)===ym);
+  const lastOf=arr=>arr[arr.length-1];
+  const dateShort=r=>r?normalizeDateStr(r.date).slice(5).replace('-','/'):'-';
 
-  const thisMonthRecs=records.filter(r=>normalizeDateStr(r.date).startsWith(curYM));
-  const prevMonthSamePeriodRecs=records.filter(r=>{
-    const d=normalizeDateStr(r.date);
-    return d.startsWith(prevYM) && d<=`${prevYM}-${dayOfMonthStr}`;
-  });
-  const prevMonthTotalCount=records.filter(r=>normalizeDateStr(r.date).startsWith(prevYM)).length;
+  // 筋トレ
+  const sRecs=byCat('筋トレ');
+  const sDays=new Set(sRecs.map(r=>normalizeDateStr(r.date))).size;
+  const sSets=sRecs.reduce((sum,r)=>sum+setsCountOf(r),0);
+  const sCur=inMonth(sRecs,cur), sPrev=inMonth(sRecs,prev);
+  const sCurDays=new Set(sCur.map(r=>normalizeDateStr(r.date))).size;
+  const sPrevDays=new Set(sPrev.map(r=>normalizeDateStr(r.date))).size;
+  const sCurSets=sCur.reduce((sum,r)=>sum+setsCountOf(r),0);
+  const sPrevSets=sPrev.reduce((sum,r)=>sum+setsCountOf(r),0);
+  const sLast=lastOf(sRecs);
+  const sLastDayRecs=sLast?sRecs.filter(r=>normalizeDateStr(r.date)===normalizeDateStr(sLast.date)):[];
+  const sLastExercises=new Set(sLastDayRecs.map(r=>r.exercise).filter(Boolean)).size;
+  const sInsight=!sRecs.length?'筋トレ記録がまだありません。記録すると累計・今月・前回がここに表示されます。'
+    :`今月は筋トレ${sCurDays}日・${sCurSets}セットで、${diffText(sCurSets,sPrevSets,'セット')}ペースです。直近30日の部位バランスは分析タブで確認できます。`;
+  $('summaryStrength').innerHTML=summaryCardHtml([
+    {label:'累計',val:`${sDays}日`,sub:`${sSets.toLocaleString()}セット`},
+    {label:`今月（${monthNum}月）`,val:`${sCurDays}日`,sub:`${sCurSets}セット・先月${sPrevDays}日`},
+    {label:'前回',val:dateShort(sLast),sub:sLast?`${sLastExercises}種目`:'未記録'}
+  ],sInsight);
 
-  const countByCat=(arr,cat)=>arr.filter(r=>r.category===cat).length;
-  const sumMinByCat=(arr,cat)=>arr.filter(r=>r.category===cat).reduce((s,r)=>{
-    if(r.category==='ランニング') return s+(getRunMinutes(r)??(Number(r.duration)||0));
-    return s+(Number(r.duration)||0);
-  },0);
+  // ラン
+  const rRecs=byCat('ランニング');
+  const rDist=rRecs.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
+  const rCur=inMonth(rRecs,cur), rPrev=inMonth(rRecs,prev);
+  const rCurDist=rCur.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
+  const rPrevDist=rPrev.reduce((sum,r)=>sum+(Number(r.distance)||0),0);
+  const rLast=lastOf(rRecs);
+  const z2=rRecs.filter(r=>recordRunClass(r)==='ゾーン2');
+  const z2Last=z2[z2.length-1];
+  const z2Pace=z2Last?getPaceMinPerKm(z2Last):null;
+  const rInsight=!rRecs.length?'ラン記録がまだありません。記録すると累計・今月・前回がここに表示されます。'
+    :`今月はラン${rCur.length}回・${rCurDist.toFixed(1)}kmで、${diffText(rCurDist,rPrevDist,'km',1)}ペースです。${z2Pace?`直近のゾーン2ペースは${formatPace(z2Pace)}/kmです。`:''}`;
+  $('summaryRunning').innerHTML=summaryCardHtml([
+    {label:'累計',val:`${rRecs.length}回`,sub:`${rDist.toFixed(1)}km`},
+    {label:`今月（${monthNum}月）`,val:`${rCur.length}回`,sub:`${rCurDist.toFixed(1)}km・先月${rPrev.length}回`},
+    {label:'前回',val:dateShort(rLast),sub:rLast?`${(Number(rLast.distance)||0).toFixed(1)}km・${recordRunClass(rLast)}`:'未記録'}
+  ],rInsight);
 
-  const totStrength=countByCat(records,'筋トレ');
-  const totRun=countByCat(records,'ランニング');
-  const totGroup=countByCat(records,'グループレッスン');
+  // レッスン
+  const gRecs=byCat('グループレッスン');
+  const gMin=gRecs.reduce((sum,r)=>sum+(Number(r.duration)||0),0);
+  const gCur=inMonth(gRecs,cur), gPrev=inMonth(gRecs,prev);
+  const gCurMin=gCur.reduce((sum,r)=>sum+(Number(r.duration)||0),0);
+  const gPrevMin=gPrev.reduce((sum,r)=>sum+(Number(r.duration)||0),0);
+  const gLast=lastOf(gRecs);
+  const gInsight=!gRecs.length?'レッスン記録がまだありません。記録すると累計・今月・前回がここに表示されます。'
+    :`今月はレッスン${gCur.length}回・${Math.round(gCurMin)}分で、${diffText(gCurMin,gPrevMin,'分')}ペースです。強度の推移は分析タブで確認できます。`;
+  $('summaryGroup').innerHTML=summaryCardHtml([
+    {label:'累計',val:`${gRecs.length}回`,sub:`${Math.round(gMin).toLocaleString()}分`},
+    {label:`今月（${monthNum}月）`,val:`${gCur.length}回`,sub:`${Math.round(gCurMin)}分・先月${gPrev.length}回`},
+    {label:'前回',val:dateShort(gLast),sub:gLast?`${Math.round(Number(gLast.duration)||0)}分・平均心拍${gLast.avgHr?Math.round(gLast.avgHr):'-'}`:'未記録'}
+  ],gInsight);
+}
 
-  const mStrength=countByCat(thisMonthRecs,'筋トレ');
-  const mRunMin=Math.round(sumMinByCat(thisMonthRecs,'ランニング'));
-  const mGroupMin=Math.round(sumMinByCat(thisMonthRecs,'グループレッスン'));
+function renderWeeklyBalance(){
+  const box=$('weeklyBalance'), ins=$('weeklyInsight');
+  if(!box||!ins) return;
+  const cats=[['筋トレ','#121b2e'],['ランニング','#9e7b3e'],['グループレッスン','#1d643b']];
+  const now=new Date();
+  const monday=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+  const weeks=[];
+  for(let i=7;i>=0;i--){
+    const start=new Date(monday); start.setDate(start.getDate()-i*7);
+    const end=new Date(start); end.setDate(end.getDate()+7);
+    const startStr=start.toLocaleDateString('sv-SE'), endStr=end.toLocaleDateString('sv-SE');
+    const counts=cats.map(([cat])=>{
+      const recs=records.filter(r=>r.category===cat && normalizeDateStr(r.date)>=startStr && normalizeDateStr(r.date)<endStr);
+      // 筋トレは日数、他は回数で数える
+      return cat==='筋トレ'?new Set(recs.map(r=>normalizeDateStr(r.date))).size:recs.length;
+    });
+    weeks.push({label:`${start.getMonth()+1}/${start.getDate()}〜`,counts,total:counts.reduce((a,b)=>a+b,0)});
+  }
+  if(!weeks.some(w=>w.total>0)){
+    box.innerHTML='<p class="muted">記録が増えると週ごとの配分が表示されます。</p>';
+    ins.textContent='週ごとの負荷バランスを読むには、まだ記録が少ない状態です。';
+    return;
+  }
+  box.innerHTML=`<div class="weekly-bars">${weeks.map(w=>`<div class="weekly-row"><div class="weekly-head"><span>${w.label}</span><span>筋トレ${w.counts[0]}日・ラン${w.counts[1]}回・レッスン${w.counts[2]}回</span></div><div class="weekly-track">${w.total?cats.map(([,color],i)=>`<i style="width:${w.counts[i]/w.total*100}%;background:${color}"></i>`).join(''):''}</div></div>`).join('')}</div>`;
+  const last4=weeks.slice(-4), prev4=weeks.slice(0,4);
+  const sumIdx=(arr,i)=>arr.reduce((s,w)=>s+w.counts[i],0);
+  const names=['筋トレ','ラン','レッスン'];
+  const diffs=[0,1,2].map(i=>sumIdx(last4,i)-sumIdx(prev4,i));
+  const maxIdx=diffs.indexOf(Math.max(...diffs));
+  const minIdx=diffs.indexOf(Math.min(...diffs));
+  const parts=diffs.map((d,i)=>d>0?`${names[i]}が${d}回分増え`:d<0?`${names[i]}が${Math.abs(d)}回分減っ`:null).filter(Boolean);
+  ins.textContent=!parts.length
+    ?'直近4週の配分は、その前の4週とほぼ同じです。'
+    :`直近4週は前の4週に比べて${parts.join('、')}ています。配分の偏りがないか確認してみてください。`;
+}
 
-  const pmStrength=countByCat(prevMonthSamePeriodRecs,'筋トレ');
-  const pmRunMin=Math.round(sumMinByCat(prevMonthSamePeriodRecs,'ランニング'));
-  const pmGroupMin=Math.round(sumMinByCat(prevMonthSamePeriodRecs,'グループレッスン'));
-
-  const latestByCat=(cat)=>{
-    const arr=sortedAll.filter(r=>r.category===cat);
-    const last=arr[arr.length-1];
-    if(!last) return '未記録';
-    const d=daysBetweenToday(last.date);
-    const dateShort=normalizeDateStr(last.date).slice(5).replace('-','/');
-    if(d===null) return dateShort;
-    return d===0?`今日 (${dateShort})`:`${d}日前 (${dateShort})`;
-  };
-
-  $('overallKpiTop').innerHTML=`
-    <div class="kpi">
-      <div class="kpi-label">累計トレーニング（${totalCount}回）</div>
-      <div class="kpi-sublist">
-        <div><span>筋トレ</span><b>${totStrength}回</b></div>
-        <div><span>ラン</span><b>${totRun}回</b></div>
-        <div><span>レッスン</span><b>${totGroup}回</b></div>
-      </div>
-      <div class="kpi-diff diff-flat">記録日数 ${totalDays}日</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">今月（${now.getMonth()+1}月・前月同日比）</div>
-      <div class="kpi-sublist">
-        <div><span>筋トレ</span><b>${mStrength}回</b><span>(${mStrength-pmStrength>=0?'+':''}${mStrength-pmStrength})</span></div>
-        <div><span>ラン</span><b>${mRunMin}分</b><span>(${mRunMin-pmRunMin>=0?'+':''}${mRunMin-pmRunMin})</span></div>
-        <div><span>レッスン</span><b>${mGroupMin}分</b><span>(${mGroupMin-pmGroupMin>=0?'+':''}${mGroupMin-pmGroupMin})</span></div>
-      </div>
-      <div class="kpi-diff diff-flat">前月全体 ${prevMonthTotalCount}件</div>
-    </div>
-  `;
-
-  $('overallKpiElapsed').innerHTML=`
-    <div class="kpi">
-      <div class="kpi-label">最終実施からの経過</div>
-      <div class="kpi-grid3" style="margin-top:6px">
-        <div style="font-size:11.5px"><span class="muted" style="display:block">筋トレ</span><b style="color:var(--navy)">${latestByCat('筋トレ')}</b></div>
-        <div style="font-size:11.5px"><span class="muted" style="display:block">ラン</span><b style="color:var(--navy)">${latestByCat('ランニング')}</b></div>
-        <div style="font-size:11.5px"><span class="muted" style="display:block">レッスン</span><b style="color:var(--navy)">${latestByCat('グループレッスン')}</b></div>
-      </div>
-    </div>
-  `;
-
+function renderAnalysis(){
+  renderWeeklyBalance();
   const d30=daysAgoStr(30),d60=daysAgoStr(60);
   renderStrengthAnalysis(d30,d60);
   renderRunningAnalysis(d30,d60);
