@@ -206,6 +206,9 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#2c354
 .chart-sub{font-size:11px;color:var(--ink-sub);font-weight:500}
 .svg-wrap{width:100%;overflow:hidden}
 .svg-wrap svg{width:100%;height:auto;display:block}
+.insight{background:#f3efe4;border-left:3px solid #9e7b3e;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.55;color:var(--ink);margin:8px 0}
+.chart-tip{display:none;background:#121b2e;color:#fff;border-radius:8px;padding:6px 10px;font-size:12px;margin-top:6px;text-align:center}
+.svg-wrap circle[data-tip]{cursor:pointer}
 .bar-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .bar-item{font-size:12px}
 .bar-head{display:flex;justify-content:space-between;margin-bottom:3px;font-weight:700;color:var(--ink)}
@@ -441,41 +444,42 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
       </div>
       <span id="runningLastBadge" class="status-badge" style="margin-bottom:2px">最終: -</span>
     </div>
+    <div id="runningInsight" class="insight"></div>
     <div id="runningKpi" class="kpi-grid"></div>
     <div class="chart-box">
       <div class="chart-title">
-        <span>平均心拍数 &amp; 最大心拍数 推移 (bpm)</span>
-        <span class="chart-sub"><span style="color:#9e7b3e;font-weight:700">●最大</span> / <span style="color:#121b2e;font-weight:700">●平均</span>（直近16回）</span>
+        <span id="chartRunHrTitle">平均心拍数 &amp; 最大心拍数 推移 (bpm)</span>
+        <span class="chart-sub"><span style="color:#9e7b3e;font-weight:700">●最大</span> / <span style="color:#121b2e;font-weight:700">●平均</span>（直近16回）・点をタップで数値表示</span>
       </div>
-      <div id="chartRunHr" class="svg-wrap"></div>
+      <div id="chartRunHrInsight" class="insight"></div><div id="chartRunHr" class="svg-wrap"></div><div id="chartRunHrTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
-        <span>1kmあたりペース 推移 (分/km)</span>
+        <span id="chartRunPaceTitle">1kmあたりペース 推移 (分/km)</span>
         <span class="chart-sub">移動時間÷距離（数値が小さいほど速い）</span>
       </div>
-      <div id="chartRunPace" class="svg-wrap"></div>
+      <div id="chartRunPaceInsight" class="insight"></div><div id="chartRunPace" class="svg-wrap"></div><div id="chartRunPaceTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
-        <span>心拍効率 推移 (速度/心拍)</span>
+        <span id="chartRunEffTitle">心拍効率 推移 (速度/心拍)</span>
         <span class="chart-sub">同じ心拍で速いほど大きい（直近16回）</span>
       </div>
-      <div id="chartRunEff" class="svg-wrap"></div>
+      <div id="chartRunEffInsight" class="insight"></div><div id="chartRunEff" class="svg-wrap"></div><div id="chartRunEffTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
-        <span>ゾーン2時間 推移 (分)</span>
+        <span id="chartRunZone2Title">ゾーン2時間 推移 (分)</span>
         <span class="chart-sub">1回あたりのゾーン2滞在時間（直近16回）</span>
       </div>
-      <div id="chartRunZone2" class="svg-wrap"></div>
+      <div id="chartRunZone2Insight" class="insight"></div><div id="chartRunZone2" class="svg-wrap"></div><div id="chartRunZone2Tip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
-        <span>走行距離の推移 (km)</span>
+        <span id="chartRunDistTitle">走行距離の推移 (km)</span>
         <span class="chart-sub">直近16回</span>
       </div>
-      <div id="chartRunDist" class="svg-wrap"></div>
+      <div id="chartRunDistInsight" class="insight"></div><div id="chartRunDist" class="svg-wrap"></div><div id="chartRunDistTip" class="chart-tip"></div>
     </div>
   </div>
 
@@ -1745,6 +1749,26 @@ function formatPace(pace){
   return `${m}'${String(sec).padStart(2,'0')}"`;
 }
 
+
+function niceTicks(minV,maxV,target=5){
+  if(minV===maxV){minV-=1;maxV+=1}
+  const span=maxV-minV, raw=span/target, mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  let step=mag; for(const m of [1,2,2.5,5,10]){ if(m*mag>=raw){step=m*mag;break} }
+  const lo=Math.floor(minV/step)*step, hi=Math.ceil(maxV/step)*step, ticks=[];
+  for(let v=lo;v<=hi+step*0.001;v+=step) ticks.push(Math.round(v*1000)/1000);
+  return {lo,hi,ticks};
+}
+function xLabelIdx(n,maxLabels=6){
+  if(n<=maxLabels) return [...Array(n).keys()];
+  const idx=new Set(); for(let i=0;i<maxLabels;i++) idx.add(Math.round(i*(n-1)/(maxLabels-1)));
+  return [...idx].sort((a,b)=>a-b);
+}
+function attachChartTips(containerId){
+  const el=$(containerId), tip=$(containerId+'Tip'); if(!el||!tip) return;
+  el.querySelectorAll('circle[data-tip]').forEach(c=>{
+    c.addEventListener('click',()=>{ tip.textContent=c.getAttribute('data-tip'); tip.style.display='block'; });
+  });
+}
 function drawLineChart(containerId,points,options={}){
   const el=$(containerId);
   if(!points.length){
@@ -1756,11 +1780,11 @@ function drawLineChart(containerId,points,options={}){
   const digits=options.digits??1;
   const W=340,H=155,padL=40,padR=16,padT=20,padB=28;
   const vals=points.map(p=>p.val);
-  let minV=Math.min(...vals),maxV=Math.max(...vals);
-  if(minV===maxV){minV=Math.max(0,minV-5);maxV=maxV+5}
-  const span=maxV-minV;
-  minV=options.floorZero?0:Math.max(0,minV-span*0.12);
-  maxV=maxV+span*0.15;
+  let rawMin=Math.min(...vals),rawMax=Math.max(...vals);
+  if(options.floorZero) rawMin=Math.min(0,rawMin);
+  const nt=niceTicks(rawMin,rawMax,5);
+  let minV=options.floorZero?0:nt.lo, maxV=nt.hi;
+  const tickVals=nt.ticks.filter(v=>v>=minV&&v<=maxV);
   const plotW=W-padL-padR,plotH=H-padT-padB;
   const coords=points.map((p,i)=>{
     const x=points.length===1?padL+plotW/2:padL+(plotW*(i/(points.length-1)));
@@ -1770,22 +1794,25 @@ function drawLineChart(containerId,points,options={}){
   const pathD=coords.map((c,i)=>`${i===0?'M':'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
   const areaD=coords.length>1?`${pathD} L${coords[coords.length-1].x.toFixed(1)},${(padT+plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT+plotH).toFixed(1)} Z`:'';
   const first=coords[0],last=coords[coords.length-1];
-  const gridLines=[0,0.5,1].map(r=>{
-    const y=padT+plotH*(1-r);
-    const v=minV+(maxV-minV)*r;
-    const axisLabel=options.formatAxis?options.formatAxis(v):String(Math.round(v));
+  const gridLines=tickVals.map(v=>{
+    const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
+    const axisLabel=options.formatAxis?options.formatAxis(v):String(Math.round(v*10)/10);
     return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#e4dfd5" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#6b7280">${axisLabel}</text>`;
   }).join('');
   const dots=coords.map((c,i)=>{
     const showLabel=(i===0 || i===coords.length-1 || coords.length<=6);
-    const valLabel=options.formatPoint?options.formatPoint(c.val):`${Math.round(c.val)}${unit}`;
-    return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5"/>`+
+    const valLabel=options.formatPoint?options.formatPoint(c.val):`${Math.round(c.val*10)/10}${unit}`;
+    const tip=options.tipLabel?options.tipLabel(c):`${c.label}: ${valLabel}`;
+    return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}"/>`+
+      `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#fff" stroke-width="1.5" pointer-events="none"/>`+
       (showLabel?`<text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${color}">${valLabel}</text>`:'');
   }).join('');
-  const xLabels=coords.length===1
-    ? `<text x="${first.x.toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#6b7280">${first.label}</text>`
-    : `<text x="${first.x.toFixed(1)}" y="${H-6}" text-anchor="start" font-size="9.5" fill="#6b7280">${first.label}</text><text x="${last.x.toFixed(1)}" y="${H-6}" text-anchor="end" font-size="9.5" fill="#6b7280">${last.label}</text>`;
+  const xLabels=xLabelIdx(coords.length).map(i=>{
+    const c=coords[i], anchor=i===0?'start':(i===coords.length-1?'end':'middle');
+    return `<text x="${c.x.toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="9.5" fill="#6b7280">${c.label}</text>`;
+  }).join('');
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${areaD?`<path d="${areaD}" fill="${color}" fill-opacity="0.08"/>`:''}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
+  attachChartTips(containerId);
 }
 
 function drawDualHrChart(containerId,points){
@@ -1796,20 +1823,16 @@ function drawDualHrChart(containerId,points){
     return;
   }
   const allVals=valid.flatMap(p=>[p.avgHr,p.maxHr].filter(v=>v!=null && v>0));
-  let minV=Math.min(...allVals),maxV=Math.max(...allVals);
-  if(minV===maxV){minV=Math.max(40,minV-10);maxV=maxV+10;}
-  const pad=Math.max(5,(maxV-minV)*0.15);
-  minV=Math.max(0,minV-pad);
-  maxV=maxV+pad;
+  const nt=niceTicks(Math.min(...allVals),Math.max(...allVals),5);
+  let minV=nt.lo, maxV=nt.hi; const tickVals=nt.ticks;
 
   const W=340,H=160,padL=40,padR=16,padT=20,padB=28;
   const plotW=W-padL-padR,plotH=H-padT-padB;
   const toY=v=>padT+plotH-((v-minV)/(maxV-minV))*plotH;
   const toX=i=>valid.length===1?padL+plotW/2:padL+(plotW*(i/(valid.length-1)));
 
-  const gridLines=[0,0.5,1].map(r=>{
-    const y=padT+plotH*(1-r);
-    const v=minV+(maxV-minV)*r;
+  const gridLines=tickVals.map(v=>{
+    const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
     return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#e4dfd5" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#6b7280">${Math.round(v)}</text>`;
   }).join('');
 
@@ -1819,18 +1842,21 @@ function drawDualHrChart(containerId,points){
     const d=pts.map((c,idx)=>`${idx===0?'M':'L'}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
     const dots=pts.map((c,idx)=>{
       const show=(idx===0 || idx===pts.length-1 || pts.length<=5);
-      return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="${color}" stroke="#fff" stroke-width="1.3"/>`+
+      const src=valid[c.i];
+      const tip=`${c.label}: 平均${src.avgHr?Math.round(src.avgHr):'-'}bpm / 最大${src.maxHr?Math.round(src.maxHr):'-'}bpm`;
+      return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}"/>`+
+        `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="${color}" stroke="#fff" stroke-width="1.3" pointer-events="none"/>`+
         (show?`<text x="${c.x.toFixed(1)}" y="${(c.y-(key==='maxHr'?7:-12)).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${color}">${Math.round(c.val)}</text>`:'');
     }).join('');
     return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
   };
 
-  const first=valid[0],last=valid[valid.length-1];
-  const xLabels=valid.length===1
-    ? `<text x="${toX(0).toFixed(1)}" y="${H-6}" text-anchor="middle" font-size="9.5" fill="#6b7280">${first.label}</text>`
-    : `<text x="${toX(0).toFixed(1)}" y="${H-6}" text-anchor="start" font-size="9.5" fill="#6b7280">${first.label}</text><text x="${toX(valid.length-1).toFixed(1)}" y="${H-6}" text-anchor="end" font-size="9.5" fill="#6b7280">${last.label}</text>`;
-
+  const xLabels=xLabelIdx(valid.length).map(i=>{
+    const anchor=i===0?'start':(i===valid.length-1?'end':'middle');
+    return `<text x="${toX(i).toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="9.5" fill="#6b7280">${valid[i].label}</text>`;
+  }).join('');
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${buildSeries('maxHr','#9e7b3e')}${buildSeries('avgHr','#121b2e')}${xLabels}</svg>`;
+  attachChartTips(containerId);
 }
 
 function renderAnalysis(){
@@ -2041,92 +2067,140 @@ $('analysisExercise').addEventListener('change',()=>renderStrengthAnalysis(daysA
 
 function renderRunningAnalysis(d30,d60){
   const runClassFilter=($('analysisRunClass')&&$('analysisRunClass').value)||'ALL';
-  const rRecs=records.filter(r=>r.category==='ランニング' && (runClassFilter==='ALL' || recordRunClass(r)===runClassFilter)).sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
+  const allRuns=records.filter(r=>r.category==='ランニング').sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
+  const rRecs=runClassFilter==='ALL'?allRuns:allRuns.filter(r=>recordRunClass(r)===runClassFilter);
   const lastRun=rRecs[rRecs.length-1];
   $('runningLastBadge').textContent=lastRun?formatElapsedBadge(lastRun.date):'最終: ラン未記録';
-
-  const c30=rRecs.filter(r=>normalizeDateStr(r.date)>=d30);
-  const p30=rRecs.filter(r=>{const d=normalizeDateStr(r.date);return d>=d60 && d<d30;});
   const avg=(arr,fn)=>{const vals=arr.map(fn).filter(v=>v!=null && !isNaN(v) && v>0);return vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null};
   const sum=(arr,fn)=>arr.reduce((s,r)=>s+(Number(fn(r))||0),0);
+  const labelOf=r=>normalizeDateStr(r.date).slice(5).replace('-','/');
+  const past=rRecs.slice(0,-1);
+  const clsName=runClassFilter==='ALL'?'ラン全体':runClassFilter;
 
-  const paceRecentList=rRecs.map(r=>({pace:getPaceMinPerKm(r),speed:Number(r.speed)||null})).filter(x=>x.pace!=null);
-  const latestPace=paceRecentList.length?paceRecentList[paceRecentList.length-1].pace:null;
-  const bestPaceAll=paceRecentList.length?Math.min(...paceRecentList.map(x=>x.pace)):null;
-  const pace30=avg(c30,r=>getPaceMinPerKm(r));
-  const pacePrev=avg(p30,r=>getPaceMinPerKm(r));
+  // 指標定義: key, ラベル, 単位, 取得関数, 表示整形, 差の桁
+  const speedOf=r=>{const p=getPaceMinPerKm(r);return p?60/p:null};
+  const METRICS={
+    maxHr:{label:'最大心拍数',unit:'bpm',fn:r=>Number(r.maxHr)||null,fmt:v=>Math.round(v),digits:0},
+    avgHr:{label:'平均心拍数',unit:'bpm',fn:r=>Number(r.avgHr)||null,fmt:v=>Math.round(v),digits:0},
+    zone5:{label:'ゾーン5時間',unit:'分',fn:r=>(r.zone5!=null&&!isNaN(r.zone5))?Number(r.zone5):null,fmt:v=>Math.round(v*10)/10,digits:1},
+    speed:{label:'平均速度',unit:'km/h',fn:speedOf,fmt:v=>Math.round(v*10)/10,digits:1},
+    pace:{label:'ペース',unit:'/km',fn:r=>getPaceMinPerKm(r),fmt:v=>formatPace(v),digits:2,paceDiff:true},
+    eff:{label:'心拍効率',unit:'',fn:r=>getHrEfficiency(r),fmt:v=>v.toFixed(3),digits:3},
+    dist:{label:'走行距離',unit:'km',fn:r=>Number(r.distance)||null,fmt:v=>Math.round(v*10)/10,digits:1},
+    dur:{label:'時間',unit:'分',fn:r=>getRunMinutes(r),fmt:v=>Math.round(v),digits:0},
+    zone2:{label:'ゾーン2時間',unit:'分',fn:r=>(r.zone2!=null&&!isNaN(r.zone2))?Number(r.zone2):null,fmt:v=>Math.round(v),digits:0}
+  };
+  const KPI_SETS={
+    'HIIT':['maxHr','zone5','speed','avgHr'],
+    'ゾーン2':['pace','eff','dist','avgHr'],
+    'ロング':['dist','pace','eff','avgHr'],
+    'テンポ':['avgHr','pace','dist','maxHr'],
+    '軽め':['dur','dist','avgHr','pace'],
+    'ウォームアップ':['dur','dist','avgHr','pace'],
+    'ALL':['dist','dur','avgHr','pace']
+  };
+  const kpiKeys=KPI_SETS[runClassFilter]||KPI_SETS.ALL;
 
-  const avgHr30=avg(c30,r=>r.avgHr),avgHrPrev=avg(p30,r=>r.avgHr);
-  const maxHr30=avg(c30,r=>r.maxHr),maxHrPrev=avg(p30,r=>r.maxHr);
-  const dist30=sum(c30,r=>r.distance),distPrev=sum(p30,r=>r.distance);
-  const eff30=avg(c30,r=>getHrEfficiency(r)),effPrev=avg(p30,r=>getHrEfficiency(r));
-  const effList=rRecs.map(r=>getHrEfficiency(r)).filter(v=>v!=null);
-  const latestEff=effList.length?effList[effList.length-1]:null;
-  const zone2_30=sum(c30,r=>r.zone2),zone2Prev=sum(p30,r=>r.zone2);
+  const diffText=(m,latestVal,pastAvg)=>{
+    if(latestVal==null||pastAvg==null) return '比較できる過去記録がまだ少ないです';
+    const d=latestVal-pastAvg;
+    if(m.paceDiff){
+      const sec=Math.round(Math.abs(d)*60);
+      if(sec===0) return `過去平均（${m.fmt(pastAvg)}${m.unit}）とほぼ同じ`;
+      return `過去平均（${m.fmt(pastAvg)}${m.unit}）より1kmあたり${sec}秒${d<0?'速い':'遅い'}`;
+    }
+    const dTxt=(d>0?'+':'')+d.toFixed(m.digits);
+    return `過去平均 ${m.fmt(pastAvg)}${m.unit} との差 ${dTxt}${m.unit}`;
+  };
 
-  $('runningKpi').innerHTML=`
-    <div class="kpi">
-      <div class="kpi-label">直近ペース（最速 ${formatPace(bestPaceAll)}/km）</div>
-      <div class="kpi-val">${formatPace(latestPace)}<span style="font-size:11px"> /km</span></div>
-      ${pace30&&pacePrev?diffBadge(pace30,pacePrev,'分',2,true,'30日平均比'):'<div class="kpi-diff diff-flat">時間÷距離から算出</div>'}
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">30日 平均心拍数</div>
-      <div class="kpi-val">${avgHr30?Math.round(avgHr30):'-'}<span style="font-size:12px"> bpm</span></div>
-      ${diffBadge(avgHr30,avgHrPrev,'bpm',0,true)}
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">30日 平均最大心拍数</div>
-      <div class="kpi-val">${maxHr30?Math.round(maxHr30):'-'}<span style="font-size:12px"> bpm</span></div>
-      ${diffBadge(maxHr30,maxHrPrev,'bpm',0,false)}
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">30日間 走行距離</div>
-      <div class="kpi-val">${Math.round(dist30)}<span style="font-size:12px"> km</span></div>
-      ${diffBadge(dist30,distPrev,'km',1)}
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">心拍効率（直近 / 30日平均 ${eff30?eff30.toFixed(3):'-'}）</div>
-      <div class="kpi-val">${latestEff?latestEff.toFixed(3):'-'}</div>
-      ${eff30&&effPrev?diffBadge(eff30,effPrev,'',3,false,'30日平均比'):'<div class="kpi-diff diff-flat">速度÷平均心拍</div>'}
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">30日間 ゾーン2時間</div>
-      <div class="kpi-val">${Math.round(zone2_30)}<span style="font-size:12px"> 分</span></div>
-      ${zone2_30||zone2Prev?diffBadge(zone2_30,zone2Prev,'分',0):'<div class="kpi-diff diff-flat">Garminデータで表示</div>'}
-    </div>
-  `;
+  // KPI: 直近値 + 過去平均との差
+  $('runningKpi').innerHTML=kpiKeys.map(k=>{
+    const m=METRICS[k];
+    const latestVal=lastRun?m.fn(lastRun):null;
+    const pastAvg=avg(past,m.fn);
+    return `<div class="kpi"><div class="kpi-label">直近の${m.label}${lastRun?`（${labelOf(lastRun)}）`:''}</div><div class="kpi-val">${latestVal!=null?m.fmt(latestVal):'-'}<span style="font-size:12px"> ${m.unit}</span></div><div class="kpi-diff diff-flat">${diffText(m,latestVal,pastAvg)}</div></div>`;
+  }).join('')+`<div class="kpi"><div class="kpi-label">${clsName}の記録</div><div class="kpi-val">${rRecs.length}<span style="font-size:12px"> 回</span></div><div class="kpi-diff diff-flat">合計 ${Math.round(sum(rRecs,r=>r.distance)*10)/10}km / ${Math.round(sum(rRecs,r=>getRunMinutes(r)))}分</div></div>`;
 
-  const recent16=rRecs.slice(-16).map(r=>{
-    const d=normalizeDateStr(r.date);
-    return {
-      label:d.slice(5).replace('-','/'),
-      avgHr:Number(r.avgHr)||0,
-      maxHr:Number(r.maxHr)||0,
-      pace:getPaceMinPerKm(r),
-      eff:getHrEfficiency(r),
-      zone2:(r.zone2!=null && !isNaN(r.zone2))?Number(r.zone2):null,
-      dist:Number(r.distance)||0
-    };
-  });
+  // 解釈文（全体）
+  const insightEl=$('runningInsight');
+  if(!rRecs.length){
+    insightEl.textContent=`${clsName}の記録はまだありません。記録が増えると、ここに読み解きが表示されます。`;
+  }else if(rRecs.length<3){
+    insightEl.textContent=`${clsName}は${rRecs.length}回分の記録です。傾向を読むにはまだ少ないので、回数が増えてから比べるのがおすすめです。`;
+  }else{
+    const m0=METRICS[kpiKeys[0]], m1=METRICS[kpiKeys[1]];
+    const lv0=m0.fn(lastRun), pa0=avg(past,m0.fn), lv1=m1.fn(lastRun), pa1=avg(past,m1.fn);
+    let txt=`直近${labelOf(lastRun)}の${clsName}は、${m0.label}${lv0!=null?m0.fmt(lv0)+m0.unit:'-'}、${m1.label}${lv1!=null?m1.fmt(lv1)+m1.unit:'-'}でした。`;
+    if(lv0!=null&&pa0!=null){
+      const d=lv0-pa0, rel=Math.abs(d)/pa0;
+      const dir=m0.paceDiff?(d<0?'速く':'遅く'):(d>0?'高く':'低く');
+      txt+=rel<0.03?` ${m0.label}は過去平均とほぼ同じ水準で、安定していると見られます。`
+        :` ${m0.label}は過去平均（${m0.fmt(pa0)}${m0.unit}）より${dir}、変化が見られます。`;
+    }
+    insightEl.textContent=txt;
+  }
 
-  drawDualHrChart('chartRunHr',recent16);
-  drawLineChart('chartRunPace',recent16.filter(x=>x.pace!=null).map(x=>({label:x.label,val:x.pace})),{
-    color:'#1d643b',
-    digits:2,
-    formatPoint:v=>formatPace(v),
-    formatAxis:v=>String(Math.round(v))
-  });
-  drawLineChart('chartRunEff',recent16.filter(x=>x.eff!=null).map(x=>({label:x.label,val:x.eff})),{
-    color:'#9e7b3e',
-    digits:3,
-    formatPoint:v=>v.toFixed(3),
-    formatAxis:v=>v.toFixed(2)
-  });
-  drawLineChart('chartRunZone2',recent16.filter(x=>x.zone2!=null).map(x=>({label:x.label,val:x.zone2})),{color:'#3fa08a',unit:'分',digits:0,floorZero:true});
-  drawLineChart('chartRunDist',recent16.filter(x=>x.dist>0).map(x=>({label:x.label,val:x.dist})),{color:'#121b2e',unit:'km',digits:1});
+  // グラフ: 種別ごとに指標を切替（5枠）
+  const recent16=rRecs.slice(-16);
+  const pts=fn=>recent16.map(r=>({label:labelOf(r),val:fn(r)})).filter(x=>x.val!=null&&!isNaN(x.val));
+  const chartInsight=(cid,text)=>{const e=$(cid+'Insight'); if(e) e.textContent=text;};
+  const trendText=(name,arr,fmt,unit,higherWord,lowerWord)=>{
+    if(arr.length<3) return `${name}は${arr.length}回分です。点が増えると傾向が読めるようになります。`;
+    const last=arr[arr.length-1], prevAvg=arr.slice(0,-1).reduce((a,x)=>a+x.val,0)/(arr.length-1);
+    const d=last.val-prevAvg;
+    if(Math.abs(d)/Math.abs(prevAvg)<0.03) return `直近${last.label}は${fmt(last.val)}${unit}で、それ以前の平均とほぼ同じ水準です。`;
+    return `直近${last.label}は${fmt(last.val)}${unit}で、それ以前の平均（${fmt(prevAvg)}${unit}）より${d>0?higherWord:lowerWord}なっています。`;
+  };
+
+  // 枠1: 心拍（全種別共通）
+  $('chartRunHrTitle').textContent='平均心拍数 & 最大心拍数 推移 (bpm)';
+  drawDualHrChart('chartRunHr',recent16.map(r=>({label:labelOf(r),avgHr:Number(r.avgHr)||0,maxHr:Number(r.maxHr)||0})));
+  chartInsight('chartRunHr',trendText('心拍数',pts(r=>Number(r.avgHr)||null),v=>Math.round(v),'bpm','高く','低く')+' 点をタップするとその日の平均・最大心拍が出ます。');
+
+  const line=(cid,title,arr,opts,insight)=>{
+    $(cid+'Title').textContent=title;
+    drawLineChart(cid,arr,opts);
+    chartInsight(cid,insight);
+  };
+  if(runClassFilter==='HIIT'){
+    line('chartRunPace','平均速度 推移 (km/h)',pts(speedOf),{color:'#1d643b',unit:'km/h',digits:1,formatPoint:v=>Math.round(v*10)/10,formatAxis:v=>Math.round(v*10)/10},
+      trendText('平均速度',pts(speedOf),v=>Math.round(v*10)/10,'km/h','速く','遅く')+' 速度が下がれば心拍も下がりやすいので、心拍グラフと合わせて見てください。');
+    line('chartRunEff','ゾーン5時間 推移 (分)',pts(METRICS.zone5.fn),{color:'#c0392b',unit:'分',digits:1,floorZero:true,formatPoint:v=>Math.round(v*10)/10},
+      trendText('ゾーン5時間',pts(METRICS.zone5.fn),v=>Math.round(v*10)/10,'分','長く','短く')+' ゾーン5が0分の日は、心肺を追い込むより速さの刺激が中心だったと見られます。');
+    line('chartRunZone2','最大心拍数 推移 (bpm)',pts(METRICS.maxHr.fn),{color:'#9e7b3e',unit:'bpm',digits:0},
+      trendText('最大心拍数',pts(METRICS.maxHr.fn),v=>Math.round(v),'bpm','高く','低く'));
+    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#121b2e',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+      trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
+  }else if(runClassFilter==='ゾーン2'||runClassFilter==='ロング'){
+    line('chartRunPace','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#1d643b',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
+      trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く')+' 同じ心拍で速くなっていれば、有酸素の土台が育っているサインと見られます。');
+    line('chartRunEff','心拍効率 推移 (速度/心拍)',pts(METRICS.eff.fn),{color:'#9e7b3e',digits:3,formatPoint:v=>v.toFixed(3),formatAxis:v=>v.toFixed(2)},
+      trendText('心拍効率',pts(METRICS.eff.fn),v=>v.toFixed(3),'','高く','低く')+' 数値が大きいほど、同じ心拍で速く走れていることを示します。');
+    line('chartRunZone2','ゾーン2時間 推移 (分)',pts(METRICS.zone2.fn),{color:'#3fa08a',unit:'分',digits:0,floorZero:true},
+      trendText('ゾーン2時間',pts(METRICS.zone2.fn),v=>Math.round(v),'分','長く','短く'));
+    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#121b2e',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+      trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
+  }else if(runClassFilter==='テンポ'){
+    line('chartRunPace','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#1d643b',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
+      trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く'));
+    line('chartRunEff','平均心拍数 推移 (bpm)',pts(METRICS.avgHr.fn),{color:'#9e7b3e',unit:'bpm',digits:0},
+      trendText('平均心拍数',pts(METRICS.avgHr.fn),v=>Math.round(v),'bpm','高く','低く')+' ペースと合わせて、同じ心拍で速くなっているかを見てください。');
+    line('chartRunZone2','時間 推移 (分)',pts(METRICS.dur.fn),{color:'#3fa08a',unit:'分',digits:0,floorZero:true},
+      trendText('時間',pts(METRICS.dur.fn),v=>Math.round(v),'分','長く','短く'));
+    line('chartRunDist','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#121b2e',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+      trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く'));
+  }else{
+    // 軽め / ウォームアップ / すべて: 回数・距離・時間中心
+    line('chartRunPace','走行距離の推移 (km)',pts(METRICS.dist.fn),{color:'#1d643b',unit:'km',digits:1,formatPoint:v=>Math.round(v*10)/10},
+      trendText('走行距離',pts(METRICS.dist.fn),v=>Math.round(v*10)/10,'km','長く','短く')+(runClassFilter==='ALL'?' 種別を絞ると、HIITやゾーン2など目的ごとの読み解きに切り替わります。':''));
+    line('chartRunEff','時間 推移 (分)',pts(METRICS.dur.fn),{color:'#9e7b3e',unit:'分',digits:0,floorZero:true},
+      trendText('時間',pts(METRICS.dur.fn),v=>Math.round(v),'分','長く','短く'));
+    line('chartRunZone2','平均心拍数 推移 (bpm)',pts(METRICS.avgHr.fn),{color:'#3fa08a',unit:'bpm',digits:0},
+      trendText('平均心拍数',pts(METRICS.avgHr.fn),v=>Math.round(v),'bpm','高く','低く'));
+    line('chartRunDist','1kmあたりペース 推移 (分/km)',pts(METRICS.pace.fn),{color:'#121b2e',digits:2,formatPoint:v=>formatPace(v),formatAxis:v=>String(Math.round(v))},
+      trendText('ペース',pts(METRICS.pace.fn),v=>formatPace(v),'/km','遅く','速く'));
+  }
 }
-
 function renderGroupAnalysis(){
   const gRecs=records.filter(r=>r.category==='グループレッスン').sort((a,b)=>normalizeDateStr(a.date).localeCompare(normalizeDateStr(b.date)));
   const filter=$('analysisGroupSelect').value;
