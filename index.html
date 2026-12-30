@@ -217,9 +217,9 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .date-group .record:first-of-type{border-top:0}
 
 /* 履歴タブ概要 */
-.history-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.history-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:14px;padding:10px 8px;font-weight:400;min-width:0;overflow:hidden}
-.history-overview-label{font-size:11px;letter-spacing:.18em;color:var(--gold);margin-bottom:6px;font-weight:600}
+.history-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
+.history-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:9px 6px;font-weight:400;min-width:0;overflow:hidden}
+.history-overview-label{font-size:11px;letter-spacing:.08em;white-space:nowrap;color:var(--gold);margin-bottom:6px;font-weight:600}
 .history-overview-lines{font-variant-numeric:tabular-nums}
 .ov-block{border-top:1px solid #EFE9DD}
 .ov-block:first-child{border-top:0}
@@ -230,7 +230,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-chevron{color:var(--gold);font-size:11px;margin-left:auto;transition:transform .3s ease}
 .ov-block.open .ov-chevron{transform:rotate(180deg)}
 .ov-num-line{display:block;text-align:right;margin-top:1px}
-.ov-num{font-size:19px;line-height:1.15;font-weight:700;letter-spacing:.01em}
+.ov-num{font-size:17px;line-height:1.15;font-weight:700;letter-spacing:.01em}
 .ov-unit{font-size:11px;color:var(--ink-sub)}
 .ov-date{display:block;text-align:right;font-size:11px;color:var(--ink-sub)}
 .history-overview-lines .diff{font-size:11px;color:var(--ink-sub);font-weight:400}
@@ -273,7 +273,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .svg-wrap{width:100%;overflow:hidden}
 .svg-wrap svg{width:100%;height:auto;display:block}
 .insight{background:#F3E9DC;border-left:3px solid #B47F24;border-radius:8px;padding:8px 10px;font-size:12.5px;line-height:1.55;color:var(--ink);margin:8px 0}
-.chart-tip{display:none;background:#28334A;color:#FFFFFF;border-radius:8px;padding:6px 10px;font-size:12px;margin-top:6px;text-align:center}
+.chart-tip{display:none;background:#28334A;color:#FFFFFF;border-radius:8px;padding:8px 10px;font-size:13.5px;margin-top:6px;text-align:center}
 .svg-wrap circle[data-tip]{cursor:pointer}
 .bar-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .bar-item{font-size:12px}
@@ -475,31 +475,31 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div id="strengthKpi" class="kpi-grid"></div>
     <div class="chart-box">
       <div class="chart-title">
+        <span>部位別バランス（セット・回数・ボリューム）</span>
+        <span class="chart-sub">直近30日・割合はセット数比（前30日比はセット数）</span>
+      </div>
+      <div id="bodyPartBars" class="bar-list"></div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">
         <span>推定1RM 推移 (kg)</span>
         <span class="chart-sub">重量 × (1 + 回数÷30)・直近24回</span>
       </div>
-      <div id="chart1RM" class="svg-wrap"></div>
+      <div id="chart1RM" class="svg-wrap"></div><div id="chart1RMTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
         <span>最大MAX重量 推移 (kg)</span>
         <span class="chart-sub">セッション最高挙上重量・直近24回</span>
       </div>
-      <div id="chartMaxWeight" class="svg-wrap"></div>
+      <div id="chartMaxWeight" class="svg-wrap"></div><div id="chartMaxWeightTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
         <span>月別 総負荷量ボリューム (kg)</span>
         <span class="chart-sub">重量×回数×セット数の累計</span>
       </div>
-      <div id="chartStrengthVol" class="svg-wrap"></div>
-    </div>
-    <div class="chart-box">
-      <div class="chart-title">
-        <span>部位別バランス（セット・回数・ボリューム）</span>
-        <span class="chart-sub">直近30日・割合はセット数比（前30日比はセット数）</span>
-      </div>
-      <div id="bodyPartBars" class="bar-list"></div>
+      <div id="chartStrengthVol" class="svg-wrap"></div><div id="chartStrengthVolTip" class="chart-tip"></div>
     </div>
   </div>
 
@@ -578,21 +578,21 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
         <span>平均心拍数 &amp; 最大心拍数 推移 (bpm)</span>
         <span class="chart-sub"><span style="color:#B47F24;font-weight:700">●最大</span> / <span style="color:#28334A;font-weight:700">●平均</span>（直近16回）</span>
       </div>
-      <div id="chartGroupHr" class="svg-wrap"></div>
+      <div id="chartGroupHr" class="svg-wrap"></div><div id="chartGroupHrTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
         <span>ゾーン4+5時間 推移 (分)</span>
         <span class="chart-sub">高心拍滞在時間（直近16回）</span>
       </div>
-      <div id="chartGroupZone45" class="svg-wrap"></div>
+      <div id="chartGroupZone45" class="svg-wrap"></div><div id="chartGroupZone45Tip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
         <span>消費カロリー推移 (kcal)</span>
         <span class="chart-sub">直近16回</span>
       </div>
-      <div id="chartGroupCal" class="svg-wrap"></div>
+      <div id="chartGroupCal" class="svg-wrap"></div><div id="chartGroupCalTip" class="chart-tip"></div>
     </div>
     <div class="chart-box">
       <div class="chart-title">
@@ -701,7 +701,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v42';
+const APP_VERSION='v43';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1793,6 +1793,15 @@ function renderHistoryOverview(){
   const prevDate=new Date(now.getFullYear(),now.getMonth()-1,1);
   const prevYm=`${prevDate.getFullYear()}-${String(prevDate.getMonth()+1).padStart(2,'0')}`;
   const todayDay=now.getDate();
+  const fmtDate=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const mondayOf=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const dow=(x.getDay()+6)%7;x.setDate(x.getDate()-dow);return x};
+  const thisMon=mondayOf(now), lastMon=new Date(thisMon); lastMon.setDate(lastMon.getDate()-7);
+  const weekStart=fmtDate(thisMon), todayStr=fmtDate(now);
+  const prevWeekStart=fmtDate(lastMon);
+  const prevWeekEndDate=new Date(lastMon); prevWeekEndDate.setDate(prevWeekEndDate.getDate()+((now.getDay()+6)%7));
+  const prevWeekEnd=fmtDate(prevWeekEndDate);
+  const inWeek=d=>d>=weekStart&&d<=todayStr;
+  const inPrevWeek=d=>d>=prevWeekStart&&d<=prevWeekEnd;
   const isStrength=c=>c.key==='筋トレ';
   const amountOf=(c,recs)=>isStrength(c)?recs.reduce((sum,r)=>sum+setsCountOf(r),0):recs.length;
   const lastOf=recs=>recs.length?recs.map(r=>normalizeDateStr(r.date)).sort().pop():null;
@@ -1800,13 +1809,17 @@ function renderHistoryOverview(){
     const recs=records.filter(r=>r.category===c.key&&r.date);
     const cur=recs.filter(r=>normalizeDateStr(r.date).slice(0,7)===curYm);
     const prevSame=recs.filter(r=>{const d=normalizeDateStr(r.date);return d.slice(0,7)===prevYm&&Number(d.slice(8,10))<=todayDay});
+    const week=recs.filter(r=>inWeek(normalizeDateStr(r.date)));
+    const prevWeekSame=recs.filter(r=>inPrevWeek(normalizeDateStr(r.date)));
     return {...c,
       total:amountOf(c,recs),cur:amountOf(c,cur),prevSame:amountOf(c,prevSame),
+      week:amountOf(c,week),prevWeekSame:amountOf(c,prevWeekSame),
       lastDate:lastOf(recs),
       subs:c.subs.map(sub=>{
         const sRecs=recs.filter(sub.match);
         const sCur=sRecs.filter(r=>normalizeDateStr(r.date).slice(0,7)===curYm);
-        return {label:sub.label,total:amountOf(c,sRecs),cur:amountOf(c,sCur),lastDate:lastOf(sRecs)};
+        const sWeek=sRecs.filter(r=>inWeek(normalizeDateStr(r.date)));
+        return {label:sub.label,total:amountOf(c,sRecs),cur:amountOf(c,sCur),week:amountOf(c,sWeek),lastDate:lastOf(sRecs)};
       })};
   });
   const diffFmt=d=>` <span class="diff">(${d>0?'+':''}${d})</span>`;
@@ -1822,15 +1835,17 @@ function renderHistoryOverview(){
     if(mode==='last'){
       return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${agoFmt(sub.lastDate)}</b>${sub.lastDate?`<span class="ov-sub-date">${mdFmt(sub.lastDate)}</span>`:''}</div>`;
     }
-    return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${(mode==='cur'?sub.cur:sub.total).toLocaleString()}</b></div>`;
+    const v=mode==='cur'?sub.cur:(mode==='week'?sub.week:sub.total);
+    return `<div class="ov-sub"><span>${esc(sub.label)}</span><b>${v.toLocaleString()}</b></div>`;
   }).join('');
   const blockHtml=(st,mode)=>{
     let numLine;
     if(mode==='last'){
       numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${agoFmt(st.lastDate)}</span></span>${st.lastDate?`<span class="ov-date">${mdFmt(st.lastDate)}</span>`:''}`;
     }else{
-      const val=mode==='cur'?st.cur:st.total;
-      numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${mode==='cur'?diffFmt(st.cur-st.prevSame):''}</span></span>`;
+      const val=mode==='cur'?st.cur:(mode==='week'?st.week:st.total);
+      const diff=mode==='cur'?diffFmt(st.cur-st.prevSame):(mode==='week'?diffFmt(st.week-st.prevWeekSame):'');
+      numLine=`<span class="ov-num-line"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}${diff}</span></span>`;
     }
     return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
       <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
@@ -1838,7 +1853,7 @@ function renderHistoryOverview(){
       <div class="ov-detail">${subHtml(st,mode)}</div></div>`;
   };
   const cardHtml=(label,mode)=>`<div class="history-overview-card"><div class="history-overview-label">${label}</div><div class="history-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
-  box.innerHTML=cardHtml('累計','total')+cardHtml('今月','cur')+cardHtml('最終実施日','last');
+  box.innerHTML=cardHtml('累計','total')+cardHtml('今月','cur')+cardHtml('今週','week')+cardHtml('最終実施日','last');
   box.querySelectorAll('.ov-row').forEach(btn=>{
     btn.addEventListener('click',()=>{
       const block=btn.closest('.ov-block');
@@ -1972,7 +1987,7 @@ function drawLineChart(containerId,points,options={}){
   const color=options.color||'#28334A';
   const unit=options.unit||'';
   const digits=options.digits??1;
-  const W=340,H=155,padL=40,padR=16,padT=20,padB=28;
+  const W=340,H=175,padL=48,padR=18,padT=24,padB=32;
   const vals=points.map(p=>p.val);
   let rawMin=Math.min(...vals),rawMax=Math.max(...vals);
   if(options.floorZero) rawMin=Math.min(0,rawMin);
@@ -1991,7 +2006,7 @@ function drawLineChart(containerId,points,options={}){
   const gridLines=tickVals.map(v=>{
     const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
     const axisLabel=options.formatAxis?options.formatAxis(v):String(Math.round(v*10)/10);
-    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#D8D2C7" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#3C5169">${axisLabel}</text>`;
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#D8D2C7" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#3C5169">${axisLabel}</text>`;
   }).join('');
   const dots=coords.map((c,i)=>{
     const showLabel=(i===0 || i===coords.length-1 || coords.length<=6);
@@ -1999,11 +2014,11 @@ function drawLineChart(containerId,points,options={}){
     const tip=options.tipLabel?options.tipLabel(c):`${c.label}: ${valLabel}`;
     return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}"/>`+
       `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.4" fill="${color}" stroke="#FFFFFF" stroke-width="1.5" pointer-events="none"/>`+
-      (showLabel?`<text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="${color}">${valLabel}</text>`:'');
+      (showLabel?`<text x="${c.x.toFixed(1)}" y="${(c.y-7).toFixed(1)}" text-anchor="middle" font-size="12" font-weight="700" fill="${color}">${valLabel}</text>`:'');
   }).join('');
   const xLabels=xLabelIdx(coords.length).map(i=>{
     const c=coords[i], anchor=i===0?'start':(i===coords.length-1?'end':'middle');
-    return `<text x="${c.x.toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="9.5" fill="#3C5169">${c.label}</text>`;
+    return `<text x="${c.x.toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="12" fill="#3C5169">${c.label}</text>`;
   }).join('');
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${areaD?`<path d="${areaD}" fill="${color}" fill-opacity="0.08"/>`:''}<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>${dots}${xLabels}</svg>`;
   attachChartTips(containerId);
@@ -2020,14 +2035,14 @@ function drawDualHrChart(containerId,points){
   const nt=niceTicks(Math.min(...allVals),Math.max(...allVals),5);
   let minV=nt.lo, maxV=nt.hi; const tickVals=nt.ticks;
 
-  const W=340,H=160,padL=40,padR=16,padT=20,padB=28;
+  const W=340,H=180,padL=48,padR=18,padT=24,padB=32;
   const plotW=W-padL-padR,plotH=H-padT-padB;
   const toY=v=>padT+plotH-((v-minV)/(maxV-minV))*plotH;
   const toX=i=>valid.length===1?padL+plotW/2:padL+(plotW*(i/(valid.length-1)));
 
   const gridLines=tickVals.map(v=>{
     const y=padT+plotH-((v-minV)/(maxV-minV))*plotH;
-    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#D8D2C7" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+3).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#3C5169">${Math.round(v)}</text>`;
+    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W-padR}" y2="${y.toFixed(1)}" stroke="#D8D2C7" stroke-dasharray="3,3"/><text x="${padL-5}" y="${(y+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#3C5169">${Math.round(v)}</text>`;
   }).join('');
 
   const buildSeries=(key,color)=>{
@@ -2040,14 +2055,14 @@ function drawDualHrChart(containerId,points){
       const tip=`${c.label}: 平均${src.avgHr?Math.round(src.avgHr):'-'}bpm / 最大${src.maxHr?Math.round(src.maxHr):'-'}bpm`;
       return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="11" fill="transparent" data-tip="${tip}"/>`+
         `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3.2" fill="${color}" stroke="#FFFFFF" stroke-width="1.3" pointer-events="none"/>`+
-        (show?`<text x="${c.x.toFixed(1)}" y="${(c.y-(key==='maxHr'?7:-12)).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="700" fill="${color}">${Math.round(c.val)}</text>`:'');
+        (show?`<text x="${c.x.toFixed(1)}" y="${(c.y-(key==='maxHr'?7:-12)).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${color}">${Math.round(c.val)}</text>`:'');
     }).join('');
     return `<path d="${d}" fill="none" stroke="${color}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
   };
 
   const xLabels=xLabelIdx(valid.length).map(i=>{
     const anchor=i===0?'start':(i===valid.length-1?'end':'middle');
-    return `<text x="${toX(i).toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="9.5" fill="#3C5169">${valid[i].label}</text>`;
+    return `<text x="${toX(i).toFixed(1)}" y="${H-6}" text-anchor="${anchor}" font-size="12" fill="#3C5169">${valid[i].label}</text>`;
   }).join('');
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${gridLines}${buildSeries('maxHr','#B47F24')}${buildSeries('avgHr','#28334A')}${xLabels}</svg>`;
   attachChartTips(containerId);
