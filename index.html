@@ -216,30 +216,30 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .date-group .record{padding:12px 14px;border-top:1px solid #EEE7DA}
 .date-group .record:first-of-type{border-top:0}
 
-/* 履歴タブ概要 */
-.history-overview{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:12px}
-.history-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:12px;padding:9px 6px;font-weight:400;min-width:0;overflow:hidden}
-.history-overview-label{font-size:11px;letter-spacing:.08em;white-space:nowrap;color:var(--gold);margin-bottom:6px;font-weight:600}
-.history-overview-lines{font-variant-numeric:tabular-nums}
+/* 分析タブ共通概要 */
+.analysis-overview{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-bottom:12px}
+.analysis-overview-card{background:#FFFFFF;border:1px solid var(--border);border-radius:14px;padding:14px;font-weight:400;min-width:0;overflow:hidden}
+.analysis-overview-label{font-size:12px;letter-spacing:.1em;white-space:nowrap;color:var(--gold);margin-bottom:8px;font-weight:600}
+.analysis-overview-lines{font-variant-numeric:tabular-nums}
 .ov-block{border-top:1px solid #EFE9DD}
 .ov-block:first-child{border-top:0}
-.ov-row{display:block;width:100%;background:none;border:0;padding:6px 0;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
+.ov-row{display:block;width:100%;background:none;border:0;padding:8px 0;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left}
 .ov-row-top{display:flex;align-items:center;gap:5px}
 .ov-dot{width:7px;height:7px;border-radius:999px;flex-shrink:0}
-.ov-name{font-size:12px;color:var(--ink-sub);white-space:nowrap}
+.ov-name{font-size:14px;color:var(--ink);white-space:nowrap}
 .ov-chevron{color:var(--gold);font-size:11px;margin-left:auto;transition:transform .3s ease}
 .ov-block.open .ov-chevron{transform:rotate(180deg)}
 .ov-num-line{display:block;text-align:right;margin-top:1px}
-.ov-num{font-size:17px;line-height:1.15;font-weight:700;letter-spacing:.01em}
-.ov-unit{font-size:11px;color:var(--ink-sub)}
-.ov-date{display:block;text-align:right;font-size:11px;color:var(--ink-sub)}
-.ov-vol{display:block;text-align:right;font-size:11px;color:var(--ink-sub);margin-top:1px;overflow-wrap:anywhere}
+.ov-num{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:.01em}
+.ov-unit{font-size:12px;color:var(--ink-sub)}
+.ov-date{display:block;text-align:right;font-size:12px;color:var(--ink-sub)}
+.ov-vol{display:block;text-align:right;font-size:13px;color:var(--ink-sub);margin-top:1px;overflow-wrap:anywhere}
 .ov-vol b{color:var(--navy);font-weight:700}
 .ov-sub-vol{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub);overflow-wrap:anywhere}
-.history-overview-lines .diff{font-size:11px;color:var(--ink-sub);font-weight:400}
+.analysis-overview-lines .diff{font-size:12px;color:var(--ink-sub);font-weight:400}
 .ov-detail{margin-left:10px;border-left:2px solid #E6D9C4;padding-left:8px;overflow:hidden;max-height:0;transition:max-height .35s ease}
 .ov-block.open .ov-detail{max-height:480px}
-.ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:3px 0;font-size:11.5px;color:var(--ink-sub)}
+.ov-sub{display:flex;justify-content:space-between;align-items:baseline;gap:4px;flex-wrap:wrap;padding:4px 0;font-size:12.5px;color:var(--ink-sub)}
 .ov-sub b{color:var(--navy);font-weight:700;white-space:nowrap;margin-left:auto}
 .ov-sub-date{flex-basis:100%;text-align:right;font-size:10.5px;color:var(--ink-sub)}
 .history-section-head{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--gold);margin-bottom:10px}
@@ -457,16 +457,22 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <section id="analysis" class="hidden">
   <div class="card">
     <strong style="color:var(--navy);display:block;margin-bottom:4px">分析</strong>
-    <p class="hint" style="margin:0">累計・今月・前回は各タブ上部のサマリーで確認できます。ここでは種目ごとの推移、ラン種別、レッスン強度を見ます。</p>
-    <div class="subtabs">
-      <button type="button" class="subtab active" data-asub="a-strength">筋トレ</button>
+    <p class="hint" style="margin:0">共通では今週・今月・最終実施日・累計を見ます。種目ごとの推移、ラン種別、レッスン強度は各サブタブで見ます。</p>
+    <div class="subtabs4">
+      <button type="button" class="subtab active" data-asub="a-common">共通</button>
+      <button type="button" class="subtab" data-asub="a-strength">筋トレ</button>
       <button type="button" class="subtab" data-asub="a-running">ラン</button>
       <button type="button" class="subtab" data-asub="a-group">レッスン</button>
     </div>
   </div>
 
+  <!-- 共通分析 -->
+  <div id="a-common">
+    <div id="analysisOverview" class="analysis-overview"></div>
+  </div>
+
   <!-- 筋トレ分析 -->
-  <div id="a-strength" class="card">
+  <div id="a-strength" class="card hidden">
     <div class="row" style="gap:8px;align-items:flex-end">
       <div style="flex:1;min-width:0">
         <label for="analysisExercise" style="margin-top:0">分析する種目</label>
@@ -625,7 +631,6 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
         <span><i class="cal-dot g"></i>レッスン</span>
       </div>
     </div>
-    <div id="historyOverview" class="history-overview"></div>
     <div class="card">
       <div class="row">
         <strong id="selectedDateHeading" style="color:var(--navy)">選択日の履歴</strong>
@@ -697,7 +702,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v44';
+const APP_VERSION='v45';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -1135,7 +1140,7 @@ $('gearBtn').addEventListener('click',()=>switchTab(currentTab==='data'?'history
 
 document.querySelectorAll('.subtab').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x===b));
-  ['a-strength','a-running','a-group'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.asub));
+  ['a-common','a-strength','a-running','a-group'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.asub));
   renderAnalysis();
 }));
 
@@ -1773,8 +1778,8 @@ $('historyExerciseFilter').addEventListener('change',renderCategoryHistory);
 $('historyBodyPartFilter').addEventListener('change',renderCategoryHistory);
 $('historyRunClassFilter').addEventListener('change',renderCategoryHistory);
 
-function renderHistoryOverview(){
-  const box=$('historyOverview');
+function renderAnalysisOverview(){
+  const box=$('analysisOverview');
   if(!box) return;
   const cats=[
     {key:'ランニング',label:'ラン',color:'#B47F24',unit:'回',
@@ -1870,8 +1875,8 @@ function renderHistoryOverview(){
       ${numLine}</button>
       <div class="ov-detail">${subHtml(st,mode)}</div></div>`;
   };
-  const cardHtml=(label,mode)=>`<div class="history-overview-card"><div class="history-overview-label">${label}</div><div class="history-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
-  box.innerHTML=cardHtml('累計','total')+cardHtml('今月','cur')+cardHtml('今週','week')+cardHtml('最終実施日','last');
+  const cardHtml=(label,mode)=>`<div class="analysis-overview-card"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
+  box.innerHTML=cardHtml('今週','week')+cardHtml('今月','cur')+cardHtml('最終実施日','last')+cardHtml('累計','total');
   box.querySelectorAll('.ov-row').forEach(btn=>{
     btn.addEventListener('click',()=>{
       const block=btn.closest('.ov-block');
@@ -1885,7 +1890,6 @@ function renderHistory(){
   $('historyCommonView').classList.toggle('hidden',!isCommon);
   $('historyCategoryView').classList.toggle('hidden',isCommon);
   if(isCommon){
-    renderHistoryOverview();
     renderCalendar();
     renderSelectedDayRecords();
   }else{
@@ -2168,6 +2172,7 @@ function renderTabSummaries(){
 
 
 function renderAnalysis(){
+  renderAnalysisOverview();
   const d30=daysAgoStr(30),d60=daysAgoStr(60);
   renderStrengthAnalysis(d30,d60);
   renderRunningAnalysis(d30,d60);
