@@ -170,7 +170,10 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .cal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
 .cal-title{font-size:15px;font-weight:800;color:var(--navy);letter-spacing:.02em}
 .cal-nav-btn{padding:6px 12px;font-size:13px;border-radius:6px;background:var(--surface-muted);color:var(--navy);border:1px solid var(--border)}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 34px;gap:4px;text-align:center}
+.cal-week-count{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}
+.cal-total-label{grid-column:1/8;text-align:right;font-size:11px;color:var(--ink-sub);align-self:center;padding-right:2px}
+.cal-total{font-size:13px;font-weight:800;color:var(--gold);border-top:1px solid var(--border);padding-top:3px;font-variant-numeric:tabular-nums}
 .cal-dow{font-size:11px;font-weight:700;color:var(--ink-sub);padding:4px 0}
 .cal-dow.sun{color:#93402F}.cal-dow.sat{color:#3C5169}
 .cal-day{
@@ -194,11 +197,15 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .cal-day.today{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
 .cal-day.has-workout{background:var(--gold-soft);border-color:var(--gold-border);color:var(--navy);font-weight:800}
 .cal-day.selected{background:var(--gold)!important;border-color:var(--gold)!important;color:var(--navy)!important;font-weight:800}
-.cal-dots{display:flex;gap:2px;height:5px;align-items:center}
-.cal-dot{width:5px;height:5px;border-radius:50%}
-.cal-dot.s{background:var(--cat-strength)}
-.cal-dot.r{background:var(--cat-run)}
-.cal-dot.g{background:var(--cat-lesson)}
+.cal-dots{display:flex;gap:2px;height:12px;align-items:center}
+.cat-icon{display:inline-flex;flex-shrink:0;vertical-align:-2px}
+.cat-icon svg{display:block}
+.cat-icon.s{color:var(--cat-strength)}
+.cat-icon.r{color:var(--cat-run)}
+.cat-icon.g{color:var(--cat-lesson)}
+.cal-day.selected .cat-icon{color:var(--navy)}
+.tab .cat-icon,.subtab .cat-icon,.hsubtab .cat-icon{margin-right:3px}
+.tab.active .cat-icon,.subtab.active .cat-icon,.hsubtab.active .cat-icon{color:currentColor}
 .cal-legend{display:flex;gap:12px;justify-content:flex-end;margin-top:8px;font-size:11px;color:var(--ink-sub)}
 .cal-legend span{display:inline-flex;align-items:center;gap:4px}
 .set-chips{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
@@ -284,6 +291,16 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .ov-align-left .ov-sub>span.ov-sub-label-strength{flex:0 0 64px;white-space:nowrap}
 .ov-align-left .ov-sub-right{margin-left:0;justify-content:flex-start;gap:0;flex-wrap:nowrap}
 .history-results-card{margin-top:8px}
+.summary-chart{margin-top:10px;border-top:1px solid #EFE9DD;padding-top:8px}
+.summary-chart-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.summary-chart-title{font-size:12px;font-weight:700;color:var(--navy)}
+.summary-chart-sel{font-size:12px;font-weight:700;color:var(--navy);white-space:nowrap;font-variant-numeric:tabular-nums}
+.summary-chart-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--ink-sub);margin:4px 0 2px}
+.summary-chart-legend span{display:inline-flex;align-items:center;gap:3px}
+.summary-chart-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.summary-chart svg{width:100%;height:auto;display:block;touch-action:pan-y}
+.summary-chart-detail{font-size:11px;color:var(--ink-sub);font-variant-numeric:tabular-nums;margin-top:2px}
+.summary-chart-hint{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-sub);margin-top:2px}
 /* 分析タブ専用スタイル */
 .kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}
 .kpi-grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
@@ -336,12 +353,6 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 .run-detail-grid .detail-wide{grid-column:1/-1;white-space:nowrap}
 
 /* 種目色（筋トレ=藍鉄 / ラン=珊瑚 / レッスン=青磁） */
-.tab[data-tab="strength"]::before,.tab[data-tab="running"]::before,.tab[data-tab="group"]::before,
-.subtab[data-asub="a-strength"]::before,.subtab[data-asub="a-running"]::before,.subtab[data-asub="a-group"]::before,
-.hsubtab[data-hsub="strength"]::before,.hsubtab[data-hsub="running"]::before,.hsubtab[data-hsub="group"]::before{content:"● "}
-.tab[data-tab="strength"]::before,.subtab[data-asub="a-strength"]::before,.hsubtab[data-hsub="strength"]::before{color:var(--cat-strength)}
-.tab[data-tab="running"]::before,.subtab[data-asub="a-running"]::before,.hsubtab[data-hsub="running"]::before{color:var(--cat-run)}
-.tab[data-tab="group"]::before,.subtab[data-asub="a-group"]::before,.hsubtab[data-hsub="group"]::before{color:var(--cat-lesson)}
 .tab[data-tab="running"].active{background:var(--cat-run);border-color:var(--cat-run);color:var(--ink)}
 .tab[data-tab="group"].active{background:var(--cat-lesson);border-color:var(--cat-lesson);color:#FFFFFF}
 .subtab[data-asub="a-strength"].active,.hsubtab[data-hsub="strength"].active{background:var(--cat-strength);border-color:var(--cat-strength);color:#FFFFFF}
@@ -382,9 +393,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
   <div class="tab-group input">
     <div class="tab-group-label">入力</div>
     <div class="tab-group-btns">
-      <button class="tab" data-tab="strength">筋トレ</button>
-      <button class="tab" data-tab="running">ラン</button>
-      <button class="tab" data-tab="group">レッスン</button>
+      <button class="tab" data-tab="strength"><span class="cat-icon s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="9" width="2.6" height="6" rx="1"/><rect x="5.8" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="8.6" y="10.8" width="6.8" height="2.4"/><rect x="15.4" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="18.9" y="9" width="2.6" height="6" rx="1"/></svg></span>筋トレ</button>
+      <button class="tab" data-tab="running"><span class="cat-icon r"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="3.9" r="3.1" fill="currentColor" stroke="none"/><path d="M14.5 7.5L11.5 13.5" stroke-width="4.6"/><path d="M13.8 8.8L10 10.2 6.5 11.8" stroke-width="2.9"/><path d="M14.2 9l3 1.8 3.3-.3" stroke-width="2.9"/><path d="M11.5 13.5l4 2 .3 5" stroke-width="3.4"/><path d="M11.5 13.5l-4 3-4 .3" stroke-width="3.4"/></svg></span>ラン</button>
+      <button class="tab" data-tab="group"><span class="cat-icon g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.6" cy="4.5" r="3" fill="currentColor" stroke="none"/><path d="M11.8 7.8L9.8 13.8" stroke-width="4.6"/><path d="M11.5 9l5-.4" stroke-width="2.9"/><ellipse cx="19.2" cy="8.6" rx="2.6" ry="2.4" fill="currentColor" stroke="none"/><path d="M11.2 9.7l1.8 2.3" stroke-width="2.9"/><circle cx="13.8" cy="10.4" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1"/><path d="M9.8 13.8l4.2 2.7.5 4.8" stroke-width="3.4"/><path d="M9.8 13.8L5.8 17.5 3.8 21.3" stroke-width="3.4"/></svg></span>レッスン</button>
     </div>
   </div>
 </nav>
@@ -507,9 +518,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <section id="analysis" class="hidden">
   <div class="sticky-group">
     <div class="subtabs">
-      <button type="button" class="subtab active" data-asub="a-strength">筋トレ</button>
-      <button type="button" class="subtab" data-asub="a-running">ラン</button>
-      <button type="button" class="subtab" data-asub="a-group">レッスン</button>
+      <button type="button" class="subtab active" data-asub="a-strength"><span class="cat-icon s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="9" width="2.6" height="6" rx="1"/><rect x="5.8" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="8.6" y="10.8" width="6.8" height="2.4"/><rect x="15.4" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="18.9" y="9" width="2.6" height="6" rx="1"/></svg></span>筋トレ</button>
+      <button type="button" class="subtab" data-asub="a-running"><span class="cat-icon r"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="3.9" r="3.1" fill="currentColor" stroke="none"/><path d="M14.5 7.5L11.5 13.5" stroke-width="4.6"/><path d="M13.8 8.8L10 10.2 6.5 11.8" stroke-width="2.9"/><path d="M14.2 9l3 1.8 3.3-.3" stroke-width="2.9"/><path d="M11.5 13.5l4 2 .3 5" stroke-width="3.4"/><path d="M11.5 13.5l-4 3-4 .3" stroke-width="3.4"/></svg></span>ラン</button>
+      <button type="button" class="subtab" data-asub="a-group"><span class="cat-icon g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.6" cy="4.5" r="3" fill="currentColor" stroke="none"/><path d="M11.8 7.8L9.8 13.8" stroke-width="4.6"/><path d="M11.5 9l5-.4" stroke-width="2.9"/><ellipse cx="19.2" cy="8.6" rx="2.6" ry="2.4" fill="currentColor" stroke="none"/><path d="M11.2 9.7l1.8 2.3" stroke-width="2.9"/><circle cx="13.8" cy="10.4" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1"/><path d="M9.8 13.8l4.2 2.7.5 4.8" stroke-width="3.4"/><path d="M9.8 13.8L5.8 17.5 3.8 21.3" stroke-width="3.4"/></svg></span>レッスン</button>
     </div>
     <div class="filter-block" id="analysisFilterStrength">
       <div class="filter-row">
@@ -660,9 +671,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
     <div class="subtabs5">
       <button type="button" class="hsubtab active" data-hsub="calendar">カレンダー</button>
       <button type="button" class="hsubtab" data-hsub="summary">サマリ</button>
-      <button type="button" class="hsubtab" data-hsub="strength">筋トレ</button>
-      <button type="button" class="hsubtab" data-hsub="running">ラン</button>
-      <button type="button" class="hsubtab" data-hsub="group">レッスン</button>
+      <button type="button" class="hsubtab" data-hsub="strength"><span class="cat-icon s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="9" width="2.6" height="6" rx="1"/><rect x="5.8" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="8.6" y="10.8" width="6.8" height="2.4"/><rect x="15.4" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="18.9" y="9" width="2.6" height="6" rx="1"/></svg></span>筋トレ</button>
+      <button type="button" class="hsubtab" data-hsub="running"><span class="cat-icon r"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="3.9" r="3.1" fill="currentColor" stroke="none"/><path d="M14.5 7.5L11.5 13.5" stroke-width="4.6"/><path d="M13.8 8.8L10 10.2 6.5 11.8" stroke-width="2.9"/><path d="M14.2 9l3 1.8 3.3-.3" stroke-width="2.9"/><path d="M11.5 13.5l4 2 .3 5" stroke-width="3.4"/><path d="M11.5 13.5l-4 3-4 .3" stroke-width="3.4"/></svg></span>ラン</button>
+      <button type="button" class="hsubtab" data-hsub="group"><span class="cat-icon g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.6" cy="4.5" r="3" fill="currentColor" stroke="none"/><path d="M11.8 7.8L9.8 13.8" stroke-width="4.6"/><path d="M11.5 9l5-.4" stroke-width="2.9"/><ellipse cx="19.2" cy="8.6" rx="2.6" ry="2.4" fill="currentColor" stroke="none"/><path d="M11.2 9.7l1.8 2.3" stroke-width="2.9"/><circle cx="13.8" cy="10.4" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1"/><path d="M9.8 13.8l4.2 2.7.5 4.8" stroke-width="3.4"/><path d="M9.8 13.8L5.8 17.5 3.8 21.3" stroke-width="3.4"/></svg></span>レッスン</button>
     </div>
     <div class="filter-block hidden" id="categoryFilterBar">
       <div class="filter-row" id="strengthFilterRow">
@@ -700,9 +711,9 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
       </div>
       <div class="cal-grid" id="calGrid"></div>
       <div class="cal-legend">
-        <span><i class="cal-dot s"></i>筋トレ</span>
-        <span><i class="cal-dot r"></i>ラン</span>
-        <span><i class="cal-dot g"></i>レッスン</span>
+        <span><span class="cat-icon s"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="9" width="2.6" height="6" rx="1"/><rect x="5.8" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="8.6" y="10.8" width="6.8" height="2.4"/><rect x="15.4" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="18.9" y="9" width="2.6" height="6" rx="1"/></svg></span>筋トレ</span>
+        <span><span class="cat-icon r"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="3.9" r="3.1" fill="currentColor" stroke="none"/><path d="M14.5 7.5L11.5 13.5" stroke-width="4.6"/><path d="M13.8 8.8L10 10.2 6.5 11.8" stroke-width="2.9"/><path d="M14.2 9l3 1.8 3.3-.3" stroke-width="2.9"/><path d="M11.5 13.5l4 2 .3 5" stroke-width="3.4"/><path d="M11.5 13.5l-4 3-4 .3" stroke-width="3.4"/></svg></span>ラン</span>
+        <span><span class="cat-icon g"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.6" cy="4.5" r="3" fill="currentColor" stroke="none"/><path d="M11.8 7.8L9.8 13.8" stroke-width="4.6"/><path d="M11.5 9l5-.4" stroke-width="2.9"/><ellipse cx="19.2" cy="8.6" rx="2.6" ry="2.4" fill="currentColor" stroke="none"/><path d="M11.2 9.7l1.8 2.3" stroke-width="2.9"/><circle cx="13.8" cy="10.4" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1"/><path d="M9.8 13.8l4.2 2.7.5 4.8" stroke-width="3.4"/><path d="M9.8 13.8L5.8 17.5 3.8 21.3" stroke-width="3.4"/></svg></span>レッスン</span>
       </div>
     </div>
     <div class="card">
@@ -762,7 +773,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v53';
+const APP_VERSION='v54';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -780,6 +791,11 @@ const BODY_PART_MAP={
   'アブローラー':'体幹','パロフプレス':'体幹','ハンギングレッグレイズ':'体幹'
 };
 const BODY_PARTS=['胸','背中','肩','脚','臀部','体幹','その他'];
+const CAT_ICONS={
+  '筋トレ':'<span class="cat-icon s"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="2.5" y="9" width="2.6" height="6" rx="1"/><rect x="5.8" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="8.6" y="10.8" width="6.8" height="2.4"/><rect x="15.4" y="6.5" width="2.8" height="11" rx="1.2"/><rect x="18.9" y="9" width="2.6" height="6" rx="1"/></svg></span>',
+  'ランニング':'<span class="cat-icon r"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="3.9" r="3.1" fill="currentColor" stroke="none"/><path d="M14.5 7.5L11.5 13.5" stroke-width="4.6"/><path d="M13.8 8.8L10 10.2 6.5 11.8" stroke-width="2.9"/><path d="M14.2 9l3 1.8 3.3-.3" stroke-width="2.9"/><path d="M11.5 13.5l4 2 .3 5" stroke-width="3.4"/><path d="M11.5 13.5l-4 3-4 .3" stroke-width="3.4"/></svg></span>',
+  'グループレッスン':'<span class="cat-icon g"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="11.6" cy="4.5" r="3" fill="currentColor" stroke="none"/><path d="M11.8 7.8L9.8 13.8" stroke-width="4.6"/><path d="M11.5 9l5-.4" stroke-width="2.9"/><ellipse cx="19.2" cy="8.6" rx="2.6" ry="2.4" fill="currentColor" stroke="none"/><path d="M11.2 9.7l1.8 2.3" stroke-width="2.9"/><circle cx="13.8" cy="10.4" r="2.4" fill="currentColor" stroke="#fff" stroke-width="1"/><path d="M9.8 13.8l4.2 2.7.5 4.8" stroke-width="3.4"/><path d="M9.8 13.8L5.8 17.5 3.8 21.3" stroke-width="3.4"/></svg></span>'
+};
 function resolveBodyPart(exercise,part){
   if(BODY_PARTS.includes(part)) return part;
   return BODY_PART_MAP[String(exercise||'').trim()]||'その他';
@@ -1236,6 +1252,7 @@ document.querySelectorAll('.hsubtab').forEach(b=>b.addEventListener('click',()=>
   views.forEach(view=>{
     if(!view) return;
     view.addEventListener('touchstart',e=>{
+      if(e.target.closest&&e.target.closest('.summary-chart')){startX=null;return}
       if(e.touches.length!==1){startX=null;return}
       startX=e.touches[0].clientX;
       startY=e.touches[0].clientY;
@@ -1742,34 +1759,46 @@ function renderCalendar(){
 
   const dows=['月','火','水','木','金','土','日'].map((d,i)=>
     `<div class="cal-dow ${i===5?'sat':i===6?'sun':''}">${d}</div>`
-  ).join('');
+  ).join('')+'<div class="cal-dow">日数</div>';
 
   const firstDow=(new Date(calYear,calMonth,1).getDay()+6)%7;
   const daysInMonth=new Date(calYear,calMonth+1,0).getDate();
   const todayStr=today();
 
+  const dayCells=[];
+  for(let i=0;i<firstDow;i++) dayCells.push(null);
+  for(let day=1;day<=daysInMonth;day++) dayCells.push(day);
+  while(dayCells.length%7!==0) dayCells.push(null);
+
   let cells=dows;
-  for(let i=0;i<firstDow;i++){
-    cells+=`<div class="cal-day empty"></div>`;
+  let monthTotal=0;
+  for(let w=0;w<dayCells.length/7;w++){
+    let weekCount=0;
+    for(let i=0;i<7;i++){
+      const day=dayCells[w*7+i];
+      if(day===null){cells+=`<div class="cal-day empty"></div>`;continue}
+      const mStr=String(calMonth+1).padStart(2,'0');
+      const dStr=String(day).padStart(2,'0');
+      const dateStr=`${calYear}-${mStr}-${dStr}`;
+      const cats=dayCats.get(dateStr);
+      const hasW=!!cats && cats.size>0;
+      if(hasW) weekCount++;
+      const isSel=dateStr===selectedCalDate;
+      const isToday=dateStr===todayStr;
+      const dots=hasW?[
+        cats.has('筋トレ')?CAT_ICONS['筋トレ']:'',
+        cats.has('ランニング')?CAT_ICONS['ランニング']:'',
+        cats.has('グループレッスン')?CAT_ICONS['グループレッスン']:''
+      ].join(''):'';
+      cells+=`<button type="button" class="cal-day ${hasW?'has-workout':''} ${isSel?'selected':''} ${isToday?'today':''}" data-caldate="${dateStr}">
+        <span>${day}</span>
+        <span class="cal-dots">${dots}</span>
+      </button>`;
+    }
+    monthTotal+=weekCount;
+    cells+=`<div class="cal-week-count">${weekCount}日</div>`;
   }
-  for(let day=1;day<=daysInMonth;day++){
-    const mStr=String(calMonth+1).padStart(2,'0');
-    const dStr=String(day).padStart(2,'0');
-    const dateStr=`${calYear}-${mStr}-${dStr}`;
-    const cats=dayCats.get(dateStr);
-    const hasW=!!cats && cats.size>0;
-    const isSel=dateStr===selectedCalDate;
-    const isToday=dateStr===todayStr;
-    const dots=hasW?[
-      cats.has('筋トレ')?'<i class="cal-dot s"></i>':'',
-      cats.has('ランニング')?'<i class="cal-dot r"></i>':'',
-      cats.has('グループレッスン')?'<i class="cal-dot g"></i>':''
-    ].join(''):'';
-    cells+=`<button type="button" class="cal-day ${hasW?'has-workout':''} ${isSel?'selected':''} ${isToday?'today':''}" data-caldate="${dateStr}">
-      <span>${day}</span>
-      <span class="cal-dots">${dots}</span>
-    </button>`;
-  }
+  cells+=`<div class="cal-total-label">合計</div><div class="cal-total">${monthTotal}日</div>`;
   $('calGrid').innerHTML=cells;
   $('calGrid').querySelectorAll('[data-caldate]').forEach(btn=>{
     btn.addEventListener('click',()=>{
@@ -1987,11 +2016,11 @@ function renderAnalysisOverview(){
       numLine=`<span class="ov-right"><span class="ov-num-line"><span class="ov-count-col"><span class="ov-num" style="color:${st.color}">${val.toLocaleString()}</span> <span class="ov-unit">${st.unit}</span></span>${volHtml}</span></span>`;
     }
     return `<div class="ov-block"><button type="button" class="ov-row" aria-expanded="false">
-      <span class="ov-row-top"><span class="ov-dot" style="background:${st.color}"></span><span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
+      <span class="ov-row-top">${CAT_ICONS[st.key]||''}<span class="ov-name">${st.label}</span><span class="ov-chevron">▾</span></span>
       ${numLine}</button>
       <div class="ov-detail">${subHtml(st,mode)}</div></div>`;
   };
-  const cardHtml=(label,mode)=>`<div class="analysis-overview-card${mode!=='last'?' ov-align-left':''}"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div></div>`;
+  const cardHtml=(label,mode)=>`<div class="analysis-overview-card${mode!=='last'?' ov-align-left':''}"><div class="analysis-overview-label">${label}</div><div class="analysis-overview-lines">${stats.map(st=>blockHtml(st,mode)).join('')}</div>${mode==='week'?'<div class="summary-chart" id="summaryWeekChart"></div>':mode==='cur'?'<div class="summary-chart" id="summaryMonthChart"></div>':''}</div>`;
   const mdOf=d=>`${d.getMonth()+1}/${d.getDate()}`;
   const weekLabel=`今週（${mdOf(thisMon)}〜${mdOf(now)}、先週${mdOf(lastMon)}〜${mdOf(prevWeekEndDate)}との差）`;
   const prevMonthEndDay=Math.min(todayDay,new Date(now.getFullYear(),now.getMonth(),0).getDate());
@@ -2004,7 +2033,111 @@ function renderAnalysisOverview(){
       btn.setAttribute('aria-expanded',open?'true':'false');
     });
   });
+  renderSummaryCharts();
 }
+
+// サマリの部位別セット数グラフ（積み上げ棒＋境目の線）。今週カードは週別、今月カードは月別
+const PART_COLORS={'胸':'#E07A5F','背中':'#28334A','脚':'#5E8B9E','肩':'#B47F24','臀部':'#7A3B4F','体幹':'#CBA381','その他':'#9AA3AD'};
+const summaryChartState={week:{offset:0,sel:null},month:{offset:0,sel:null}};
+function summaryBuckets(kind){
+  const recs=records.filter(r=>r.category==='筋トレ'&&r.date);
+  if(!recs.length) return [];
+  const fmt=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  const parse=str=>{const p=normalizeDateStr(str).split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
+  const now=new Date();
+  let starts=[];
+  if(kind==='week'){
+    const mondayOf=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+    const first=mondayOf(parse(recs.map(r=>normalizeDateStr(r.date)).sort()[0]));
+    const last=mondayOf(now);
+    for(let d=new Date(first);d<=last;d.setDate(d.getDate()+7)) starts.push(new Date(d));
+  }else{
+    const firstStr=recs.map(r=>normalizeDateStr(r.date)).sort()[0];
+    let d=new Date(Number(firstStr.slice(0,4)),Number(firstStr.slice(5,7))-1,1);
+    const last=new Date(now.getFullYear(),now.getMonth(),1);
+    while(d<=last){starts.push(new Date(d));d=new Date(d.getFullYear(),d.getMonth()+1,1)}
+  }
+  return starts.map((start,i)=>{
+    const end=kind==='week'?new Date(start.getFullYear(),start.getMonth(),start.getDate()+7):new Date(start.getFullYear(),start.getMonth()+1,1);
+    const parts={};BODY_PARTS.forEach(p=>parts[p]=0);
+    recs.forEach(r=>{
+      const d=parse(r.date);
+      if(d>=start&&d<end) parts[recordBodyPart(r)]+=setsCountOf(r);
+    });
+    const total=BODY_PARTS.reduce((a,p)=>a+parts[p],0);
+    const label=kind==='week'?`${start.getMonth()+1}/${start.getDate()}`:(i===0?`${start.getFullYear()}/${start.getMonth()+1}`:`${start.getMonth()+1}`);
+    const fullLabel=kind==='week'?`${start.getMonth()+1}/${start.getDate()}週`:`${start.getFullYear()}/${start.getMonth()+1}`;
+    return {start:fmt(start),label,fullLabel,parts,total};
+  });
+}
+function renderSummaryChart(kind){
+  const box=$(kind==='week'?'summaryWeekChart':'summaryMonthChart');
+  if(!box) return;
+  const all=summaryBuckets(kind);
+  const title=kind==='week'?'週別セット数（部位別）':'月別セット数（部位別）';
+  if(!all.length){box.innerHTML=`<div class="summary-chart-head"><span class="summary-chart-title">${title}</span></div><p class="muted" style="margin:6px 0 2px">筋トレの記録はまだありません。</p>`;return}
+  const win=kind==='week'?7:6;
+  const st=summaryChartState[kind];
+  st.offset=Math.max(0,Math.min(st.offset,Math.max(0,all.length-win)));
+  const endIdx=all.length-st.offset;
+  const data=all.slice(Math.max(0,endIdx-win),endIdx);
+  if(st.sel===null||!data.some(d=>d.start===st.sel)) st.sel=data[data.length-1].start;
+  const sel=data.find(d=>d.start===st.sel);
+  const presentParts=BODY_PARTS.filter(p=>all.some(d=>d.parts[p]>0));
+  const maxTotal=Math.max(...data.map(d=>d.total),1);
+  const steps=[5,10,20,25,50,100,200,500];
+  const step=steps.find(v=>maxTotal/v<=4)||500;
+  const yMax=Math.ceil(maxTotal/step)*step;
+  const W=320,H=170,base=140,top=24,left=34,right=314;
+  const slot=(right-left)/data.length,bw=Math.min(28,slot*0.55);
+  const X=i=>left+slot*i+slot/2, Y=v=>base-(v/yMax)*(base-top);
+  let svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}">`;
+  for(let t=0;t<=yMax;t+=step){
+    svg+=`<line x1="${left}" y1="${Y(t)}" x2="${right}" y2="${Y(t)}" stroke="${t===0?'#d8d2c4':'#e6e1d4'}" stroke-width="0.5"/><text x="${left-4}" y="${Y(t)+3}" font-size="8" fill="#888" text-anchor="end">${t}</text>`;
+  }
+  const bounds=data.map(()=>[]);
+  data.forEach((d,i)=>{
+    const x=X(i)-bw/2;let y=base,cum=0;
+    const isCur=d.start===all[all.length-1].start;
+    presentParts.forEach(p=>{
+      const h=(d.parts[p]/yMax)*(base-top);y-=h;cum+=d.parts[p];
+      if(h>0) svg+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" fill="${PART_COLORS[p]}" opacity="${isCur?0.95:0.65}"/>`;
+      bounds[i].push(cum);
+    });
+    if(d.start===st.sel) svg+=`<rect x="${x}" y="${Y(d.total)}" width="${bw}" height="${base-Y(d.total)}" fill="none" stroke="${isCur?'#B47F24':'#28334A'}" stroke-width="2"/>`;
+    svg+=`<text x="${X(i)}" y="${Y(d.total)-4}" font-size="9" ${d.start===st.sel?'font-weight="700"':''} fill="#28334A" text-anchor="middle">${d.total}</text>`;
+    svg+=`<text x="${X(i)}" y="154" font-size="9" ${isCur?'font-weight="700" fill="#28334A"':'fill="#888"'} text-anchor="middle">${d.label}</text>`;
+    svg+=`<rect x="${left+slot*i}" y="${top-10}" width="${slot}" height="${base-top+24}" fill="transparent" data-bucket="${d.start}" style="cursor:pointer"/>`;
+  });
+  presentParts.forEach((p,j)=>{
+    const pts=data.map((d,i)=>`${X(i)},${Y(bounds[i][j])}`).join(' ');
+    svg+=`<polyline points="${pts}" fill="none" stroke="${PART_COLORS[p]}" stroke-width="2"/>`;
+    data.forEach((d,i)=>{svg+=`<circle cx="${X(i)}" cy="${Y(bounds[i][j])}" r="${d.start===st.sel?3.5:2.5}" fill="#fff" stroke="${PART_COLORS[p]}" stroke-width="2"/>`});
+  });
+  svg+='</svg>';
+  const detail=presentParts.map(p=>`${p}${sel.parts[p]}`).join('・');
+  box.innerHTML=`<div class="summary-chart-head"><span class="summary-chart-title">${title}</span><span class="summary-chart-sel">${sel.fullLabel}: ${sel.total}セット</span></div>`
+    +`<div class="summary-chart-legend">${presentParts.map(p=>`<span><i style="background:${PART_COLORS[p]}"></i>${p}</span>`).join('')}</div>`
+    +svg
+    +`<div class="summary-chart-detail">${detail}</div>`
+    +`<div class="summary-chart-hint"><span>← スワイプで前の${kind==='week'?'週':'月'}</span><span>棒タップでその${kind==='week'?'週':'月'}の内訳</span></div>`;
+  box.querySelectorAll('[data-bucket]').forEach(el=>{
+    el.addEventListener('click',()=>{st.sel=el.dataset.bucket;renderSummaryChart(kind)});
+  });
+  let sx=null,sy=null;
+  box.ontouchstart=e=>{if(e.touches.length===1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}};
+  box.ontouchend=e=>{
+    if(sx===null||!e.changedTouches.length) return;
+    const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+    sx=null;sy=null;
+    if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5) return;
+    if(dx<0) st.offset=Math.min(st.offset+win,Math.max(0,all.length-win));
+    else st.offset=Math.max(0,st.offset-win);
+    st.sel=null;
+    renderSummaryChart(kind);
+  };
+}
+function renderSummaryCharts(){renderSummaryChart('week');renderSummaryChart('month')}
 function renderHistory(){
   const isCalendar=historySubTab==='calendar';
   const isSummary=historySubTab==='summary';
