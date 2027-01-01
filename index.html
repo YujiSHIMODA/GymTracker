@@ -296,6 +296,7 @@ button.secondary,.filebtn.secondary{background:var(--surface-muted);color:#28334
 .summary-chart-legend{display:flex;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--ink-sub);margin:4px 0 2px}
 .summary-chart-legend span{display:inline-flex;align-items:center;gap:3px}
 .summary-chart-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.summary-chart-legend .lg-line{width:16px;height:0;border-top:3.5px solid;border-radius:2px;display:inline-block}
 .summary-chart svg{width:100%;height:auto;display:block;touch-action:pan-y}
 .summary-chart-detail{font-size:11px;color:var(--ink-sub);font-variant-numeric:tabular-nums;margin-top:2px}
 .summary-chart-hint{display:flex;justify-content:space-between;font-size:10px;color:var(--ink-sub);margin-top:2px}
@@ -771,7 +772,7 @@ details.run-details summary{font-size:13px;font-weight:700;color:var(--navy);cur
 <div id="toast" class="toast" role="status"><span id="toastMsg"></span><button type="button" id="toastHistory">履歴で見る</button><button type="button" id="toastClose" class="toast-close">続けて入力</button></div>
 <script>
 (() => {
-const APP_VERSION='v56';
+const APP_VERSION='v57';
 const KEY='gymTrackerRecords_v1';
 const PENDING_KEY='gymTrackerPendingIds_v1';
 const GAS_URL_KEY='gymTrackerGasUrl_v1';
@@ -2087,7 +2088,7 @@ function renderSummaryChart(kind){
   const niceMax=(max,steps)=>{const step=steps.find(v=>max/v<=4)||steps[steps.length-1];return{step,max:Math.ceil(max/step)*step}};
   const totScale=niceMax(maxTotal,[5,10,20,25,50,100,200,500]);
   const partScale=niceMax(maxPart,[2,5,10,20,25,50,100]);
-  const W=320,H=170,base=140,top=24,left=34,right=286;
+  const W=320,H=215,base=185,top=24,left=34,right=286;
   const slot=(right-left)/data.length,bw=Math.min(28,slot*0.55);
   const X=i=>left+slot*i+slot/2;
   const Yp=v=>base-(v/partScale.max)*(base-top);
@@ -2105,21 +2106,21 @@ function renderSummaryChart(kind){
     svg+=`<rect x="${x}" y="${y}" width="${bw}" height="${base-y}" rx="3" fill="#E8E0D0"/>`;
     if(d.start===st.sel) svg+=`<rect x="${x}" y="${y}" width="${bw}" height="${base-y}" rx="3" fill="none" stroke="${isCur?'#B47F24':'#28334A'}" stroke-width="2"/>`;
     svg+=`<text x="${X(i)}" y="${y-4}" font-size="9" ${d.start===st.sel?'font-weight="700"':''} fill="#8a7a5c" text-anchor="middle">${d.total}</text>`;
-    svg+=`<text x="${X(i)}" y="154" font-size="9" ${isCur?'font-weight="700" fill="#28334A"':'fill="#888"'} text-anchor="middle">${d.label}</text>`;
+    svg+=`<text x="${X(i)}" y="199" font-size="9" ${isCur?'font-weight="700" fill="#28334A"':'fill="#888"'} text-anchor="middle">${d.label}</text>`;
     svg+=`<rect x="${left+slot*i}" y="${top-10}" width="${slot}" height="${base-top+24}" fill="transparent" data-bucket="${d.start}" style="cursor:pointer"/>`;
   });
   presentParts.forEach(p=>{
     const pts=data.map((d,i)=>`${X(i)},${Yp(d.parts[p])}`).join(' ');
     svg+=`<polyline points="${pts}" fill="none" stroke="${PART_COLORS[p]}" stroke-width="2"/>`;
-    data.forEach((d,i)=>{svg+=`<circle cx="${X(i)}" cy="${Yp(d.parts[p])}" r="${d.start===st.sel?3.5:2.5}" fill="#fff" stroke="${PART_COLORS[p]}" stroke-width="2"/>`});
+    data.forEach((d,i)=>{svg+=`<circle cx="${X(i)}" cy="${Yp(d.parts[p])}" r="${d.start===st.sel?2.6:1.8}" fill="#fff" stroke="${PART_COLORS[p]}" stroke-width="2"/>`});
   });
   svg+='</svg>';
   const detail=presentParts.map(p=>`${p}${sel.parts[p]}`).join('・');
   box.innerHTML=`<div class="summary-chart-head"><span class="summary-chart-title">${title}</span><span class="summary-chart-sel">${sel.fullLabel}: ${sel.total}セット</span></div>`
-    +`<div class="summary-chart-legend"><span><i style="background:#E8E0D0"></i>合計（右軸）</span>${presentParts.map(p=>`<span><span style="color:${PART_COLORS[p]}">―</span>${p}</span>`).join('')}</div>`
+    +`<div class="summary-chart-legend"><span><i style="background:#E8E0D0"></i>合計（右軸）</span>${presentParts.map(p=>`<span><span class="lg-line" style="border-color:${PART_COLORS[p]}"></span>${p}</span>`).join('')}</div>`
     +svg
     +`<div class="summary-chart-detail">${detail}</div>`
-    +`<div class="summary-chart-hint"><span>← スワイプで前の${kind==='week'?'週':'月'}</span><span>棒タップでその${kind==='week'?'週':'月'}の内訳</span></div>`;
+    +`<div class="summary-chart-hint"><span>→ スワイプで前の${kind==='week'?'週':'月'}</span><span>棒タップでその${kind==='week'?'週':'月'}の内訳</span></div>`;
   box.querySelectorAll('[data-bucket]').forEach(el=>{
     el.addEventListener('click',()=>{st.sel=el.dataset.bucket;renderSummaryChart(kind)});
   });
@@ -2130,7 +2131,7 @@ function renderSummaryChart(kind){
     const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
     sx=null;sy=null;
     if(Math.abs(dx)<40||Math.abs(dx)<Math.abs(dy)*1.5) return;
-    if(dx<0) st.offset=Math.min(st.offset+win,Math.max(0,all.length-win));
+    if(dx>0) st.offset=Math.min(st.offset+win,Math.max(0,all.length-win));
     else st.offset=Math.max(0,st.offset-win);
     st.sel=null;
     renderSummaryChart(kind);
